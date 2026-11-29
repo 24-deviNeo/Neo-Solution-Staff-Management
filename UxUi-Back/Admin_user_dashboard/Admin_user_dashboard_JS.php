@@ -24,6 +24,7 @@ function Admin_user_dashboard_close_all() {
  setAdminDashboardSectionDisplay("Admin_user_dashboard_05_departments", "none");
  setAdminDashboardSectionDisplay("Admin_user_dashboard_06_job_roles", "none");
  setAdminDashboardSectionDisplay("Admin_user_dashboard_07_task_management", "none");
+ setAdminDashboardSectionDisplay("Admin_user_dashboard_11_daily_work_plan", "none");
  setAdminDashboardSectionDisplay("Admin_user_dashboard_08_leave_requests", "none");
  setAdminDashboardSectionDisplay("Admin_user_dashboard_09_notifications", "none");
  setAdminDashboardSectionDisplay("Admin_user_dashboard_10_settings", "none");
@@ -119,6 +120,13 @@ function Admin_user_dashboard_05_OPEN() {
   }
 }
 
+function Admin_user_dashboard_11_OPEN() {
+  Admin_user_dashboard_close_all();
+  setAdminDashboardSectionDisplay("Admin_user_dashboard_11_daily_work_plan", "block");
+  setSidebarActive('daily_work_plan');
+  if (typeof window.fetchDailyWorkActivities === 'function') window.fetchDailyWorkActivities();
+}
+
  function Admin_user_dashboard_08_OPEN() {
   Admin_user_dashboard_close_all();
   var el = document.getElementById("Admin_user_dashboard_08_leave_requests");
@@ -162,6 +170,7 @@ function Admin_user_dashboard_restore_active_page() {
     departments: Admin_user_dashboard_05_OPEN,
     job_roles: Admin_user_dashboard_06_OPEN,
     task_management: Admin_user_dashboard_07_OPEN,
+    daily_work_plan: Admin_user_dashboard_11_OPEN,
     leave_requests: Admin_user_dashboard_08_OPEN,
     notifications: Admin_user_dashboard_09_OPEN,
     settings: Admin_user_dashboard_10_OPEN,
