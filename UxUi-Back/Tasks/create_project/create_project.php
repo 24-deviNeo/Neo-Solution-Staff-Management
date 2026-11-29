@@ -13,11 +13,15 @@ try {
     $store = new ProjectTaskStore();
     $title = trim((string)($_POST['title'] ?? ''));
     $description = trim((string)($_POST['description'] ?? ''));
-    $projectId = $store->createProject($title, $description);
+    $deadline = trim((string)($_POST['deadline'] ?? ''));
+    $projectId = $store->createProject($title, $description, $deadline);
+    $employeeAccounts = $_POST['employees'] ?? [];
+    if (!is_array($employeeAccounts)) $employeeAccounts = [];
+    $members = $store->saveProjectEmployees($projectId, $employeeAccounts);
     echo json_encode([
         'status' => 'success',
         'message' => 'Project created successfully.',
-        'data' => ['id' => $projectId, 'title' => $title]
+        'data' => ['id' => $projectId, 'title' => $title, 'members' => $members]
     ]);
 } catch (InvalidArgumentException $error) {
     http_response_code(400);
