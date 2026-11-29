@@ -210,12 +210,17 @@
       taskTableContainer?.classList.toggle('task-view-content-hidden', showActivity || showProjects);
       taskBoardContainer?.classList.add('task-view-content-hidden');
       taskBoardProjectHeader?.classList.add('task-view-content-hidden');
+      if (!showProjects && projectDetailsPanel) {
+        projectDetailsPanel.hidden = true;
+        currentProjectDetails = null;
+        setProjectEditMode(false);
+      }
       if (showProjects) renderProjects();
       if (showActivity) window.fetchDailyWorkActivities();
     }
 
     projectsTab?.addEventListener('click', () => showTaskManagementView('projects'));
-    assignedTasksTab?.addEventListener('click', () => showTaskManagementView('assigned'));
+    assignedTasksTab?.addEventListener('click', () => window.openProjectTasks());
     dailyWorkActivitySearch?.addEventListener('input', renderDailyWorkActivities);
     dailyWorkEmployeeFilter?.addEventListener('change', renderDailyWorkActivities);
     dailyWorkDateFilter?.addEventListener('change', renderDailyWorkActivities);
@@ -534,7 +539,7 @@
         if(employeesNode) employeesNode.innerHTML=members.length?members.map(person=>`<div class="project-details-employee"><span>${escapeActivityText(person.name||'Employee')}</span><small>${escapeActivityText(person.email||'')}</small></div>`).join(''):'<p>No employees assigned yet.</p>';
         const projectTasks=Array.isArray(currentProjectDetails.tasks)?currentProjectDetails.tasks:[];
         if(projectTaskCountNode)projectTaskCountNode.textContent=`(${projectTasks.length})`;
-        if(projectTasksNode)projectTasksNode.innerHTML=projectTasks.length?projectTasks.map(task=>`<article class="project-details-task"><strong>${escapeActivityText(task.title||'Untitled task')}</strong><small class="project-details-task-deadline">Deadline: ${escapeActivityText(task.deadline||'Not set')}</small><p>${escapeActivityText(task.description||'No description')}</p><small>Assigned to: ${escapeActivityText(task.assigned_to||'Unassigned')}</small></article>`).join(''):'<p>No tasks assigned to this project yet.</p>';
+        if(projectTasksNode)projectTasksNode.innerHTML=projectTasks.length?projectTasks.map(task=>`<article class="project-details-task" data-project-task="${Number(task.id)||0}" role="button" tabindex="0" title="Open this project's task list"><strong>${escapeActivityText(task.title||'Untitled task')}</strong><small class="project-details-task-deadline">Deadline: ${escapeActivityText(task.deadline||'Not set')}</small><p>${escapeActivityText(task.description||'No description')}</p><small>Assigned to: ${escapeActivityText(task.assigned_to||'Unassigned')}</small></article>`).join(''):'<p>No tasks assigned to this project yet.</p>';
         setProjectEditMode(action==='edit');
         if(action==='task') openCreateModal();
       }).catch(error=>{if(titleNode)titleNode.textContent='Project details unavailable';showTaskMessage(error.message||'Unable to load project details.');});
@@ -555,6 +560,15 @@
     });
     document.getElementById('projectDetailsEditBtn')?.addEventListener('click',()=>setProjectEditMode(true));
     document.getElementById('projectDetailsAddTaskBtn')?.addEventListener('click',()=>openCreateModal());
+    document.getElementById('projectDetailsTasks')?.addEventListener('click', event => {
+      if (!event.target.closest('[data-project-task]')) return;
+      window.openProjectTasks();
+    });
+    document.getElementById('projectDetailsTasks')?.addEventListener('keydown', event => {
+      if ((event.key !== 'Enter' && event.key !== ' ') || !event.target.closest('[data-project-task]')) return;
+      event.preventDefault();
+      window.openProjectTasks();
+    });
     document.getElementById('cancelProjectDetailsEditBtn')?.addEventListener('click',()=>setProjectEditMode(false));
     document.getElementById('projectDetailsEditForm')?.addEventListener('submit',event=>{
       event.preventDefault(); if(!currentProjectDetails)return;
@@ -565,12 +579,11 @@
         window.loadProjectsAndEmployees(()=>{renderProjects();window.openProjectDetails(currentProjectDetails.id);});
       }).catch(error=>showTaskMessage(error.message||'Unable to update project.'));
     });
-    window.openProjectTasks = function(projectId) {
-      activeProjectId = String(projectId || '');
+    window.openProjectTasks = function() {
+      activeProjectId = '';
       showTaskManagementView('assigned');
-      if (taskProjectFilter) { taskProjectFilter.value = String(projectId); renderTaskTable(); }
+      if (taskProjectFilter) { taskProjectFilter.value = 'all'; renderTaskTable(); }
       else renderTaskTable();
-      openCreateTaskBtn?.click();
     };
 
     function populateTaskEmployeeFilter() {
@@ -1020,11 +1033,9 @@
 
       const el = id => document.getElementById(id);
       if (el('viewTaskTitle')) el('viewTaskTitle').textContent = task.title || 'Untitled Task';
-      if (el('viewTaskProject')) el('viewTaskProject').textContent = task.project_title || 'No project';
+      if (el('viewTaskProjectHeader')) el('viewTaskProjectHeader').textContent = task.project_title || 'Project';
       if (el('viewTaskEmployee')) el('viewTaskEmployee').textContent = task.employee || task.assigned_to || 'Staff';
-      if (el('viewTaskDept')) el('viewTaskDept').textContent = task.dept || task.department || 'General';
       if (el('viewTaskDeadline')) el('viewTaskDeadline').textContent = task.deadline || '—';
-      if (el('viewTaskId')) el('viewTaskId').textContent = '#' + (task.id || '—');
 
       const priorityPill = el('viewTaskPriorityPill');
       if (priorityPill) {
@@ -1047,6 +1058,28 @@
       const descEl = el('viewTaskDesc');
       if (descEl) {
         descEl.textContent = task.description || 'No additional details provided.';
+      }
+
+      const attachmentsEl = el('viewTaskAttachments');
+      const attachments = Array.isArray(task.attachments) ? task.attachments : [];
+      if (attachmentsEl) {
+        attachmentsEl.replaceChildren();
+        if (!attachments.length) {
+          const empty = document.createElement('span');
+          empty.textContent = 'No photos or PDF files have been added.';
+          empty.style.cssText = 'color:#64748b; font-size:13px;';
+          attachmentsEl.appendChild(empty);
+        }
+        attachments.forEach(attachment => {
+          const link = document.createElement('a');
+          const basePath = typeof window.pth !== 'undefined' ? window.pth : '../';
+          link.href = basePath + String(attachment.file_path || '').replace(/^\/+/, '');
+          link.target = '_blank';
+          link.rel = 'noopener';
+          link.textContent = attachment.original_name || 'Open attachment';
+          link.style.cssText = 'display:block; padding:9px 11px; border:1px solid #dbe3ee; border-radius:8px; background:#f8fafc; color:#1d4ed8; font-size:13px; font-weight:700; text-decoration:none; overflow-wrap:anywhere;';
+          attachmentsEl.appendChild(link);
+        });
       }
 
       const editBtn = el('editFromViewModalBtn');
