@@ -24,6 +24,7 @@ function Super_Admin_user_dashboard_close_all() {
  setSuperAdminDashboardSectionDisplay("Super_Admin_user_dashboard_05_departments", "none");
  setSuperAdminDashboardSectionDisplay("Super_Admin_user_dashboard_06_job_roles", "none");
  setSuperAdminDashboardSectionDisplay("Super_Admin_user_dashboard_07_task_management", "none");
+ setSuperAdminDashboardSectionDisplay("Super_Admin_user_dashboard_11_daily_work_plan", "none");
  setSuperAdminDashboardSectionDisplay("Super_Admin_user_dashboard_08_leave_requests", "none");
  setSuperAdminDashboardSectionDisplay("Super_Admin_user_dashboard_09_notifications", "none");
  setSuperAdminDashboardSectionDisplay("Super_Admin_user_dashboard_10_settings", "none");
@@ -119,6 +120,13 @@ function Super_Admin_user_dashboard_06_OPEN() {
   }
 }
 
+function Super_Admin_user_dashboard_11_OPEN() {
+  Super_Admin_user_dashboard_close_all();
+  setSuperAdminDashboardSectionDisplay("Super_Admin_user_dashboard_11_daily_work_plan", "block");
+  setSidebarActive('daily_work_plan');
+  if (typeof window.fetchDailyWorkActivities === 'function') window.fetchDailyWorkActivities();
+}
+
  function Super_Admin_user_dashboard_08_OPEN() {
   Super_Admin_user_dashboard_close_all();
   var el = document.getElementById("Super_Admin_user_dashboard_08_leave_requests");
@@ -162,6 +170,7 @@ function Super_Admin_user_dashboard_restore_active_page() {
     departments: Super_Admin_user_dashboard_05_OPEN,
     job_roles: Super_Admin_user_dashboard_06_OPEN,
     task_management: Super_Admin_user_dashboard_07_OPEN,
+    daily_work_plan: Super_Admin_user_dashboard_11_OPEN,
     leave_requests: Super_Admin_user_dashboard_08_OPEN,
     notifications: Super_Admin_user_dashboard_09_OPEN,
     settings: Super_Admin_user_dashboard_10_OPEN,
