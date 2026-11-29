@@ -76,6 +76,9 @@ require_login(['admin']);
     include_once __DIR__ . '/../UxUi-Back/Admin_user_dashboard/Admin_user_dashboard_06_job_roles/JS/Admin_user_dashboard_06_job_roles_JS.php';
 
     include_once __DIR__ . '/../UxUi-Back/Admin_user_dashboard/Admin_user_dashboard_07_task_management/Admin_user_dashboard_07_task_management.php';
+    $dailyWorkPageId = 'Admin_user_dashboard_11_daily_work_plan';
+    include_once __DIR__ . '/../UxUi-Back/Includes/daily_work_plan_page.php';
+    unset($dailyWorkPageId);
     include_once __DIR__ . '/../UxUi-Back/Admin_user_dashboard/Admin_user_dashboard_07_task_management/JS/Admin_user_dashboard_07_task_management_JS.php';
 
     include_once __DIR__ . '/../UxUi-Back/Admin_user_dashboard/Admin_user_dashboard_08_leave_requests/Admin_user_dashboard_08_leave_requests.php';
@@ -101,7 +104,7 @@ require_login(['admin']);
         </button>
         <button type="button" class="admin-bottom-nav-link" data-page="task_management"
             onclick="Admin_user_dashboard_07_OPEN();">
-            <i class="fa-solid fa-clipboard-check"></i><span>Tasks</span>
+            <i class="fa-solid fa-diagram-project"></i><span>Projects</span>
         </button>
         <button type="button" class="admin-bottom-nav-link" data-page="staff_info"
             onclick="Admin_user_dashboard_12_OPEN();">
