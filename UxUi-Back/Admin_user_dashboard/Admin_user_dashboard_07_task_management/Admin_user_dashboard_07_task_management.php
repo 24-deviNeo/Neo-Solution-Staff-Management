@@ -38,6 +38,31 @@
       min-height: 0;
     }
 
+    /* Task details: clear information hierarchy for the database task record. */
+    #Admin_user_dashboard_07_task_management .task-details-modal-card { width:min(720px, calc(100vw - 32px)); max-width:720px; border-radius:18px; overflow:hidden; }
+    #Admin_user_dashboard_07_task_management .task-details-modal-card .w3-modal-header { padding:18px 22px; background:linear-gradient(135deg,#14204d 0%,#1d4ed8 100%); border:0; color:#fff; }
+    #Admin_user_dashboard_07_task_management .task-details-heading { display:flex; align-items:center; gap:11px; }
+    #Admin_user_dashboard_07_task_management .task-details-heading i { display:grid; place-items:center; width:32px; height:32px; border-radius:9px; background:rgba(255,255,255,.16); font-size:14px; }
+    #Admin_user_dashboard_07_task_management .task-details-heading h3 { margin:0; color:#fff; font-size:18px; font-weight:800; }
+    #Admin_user_dashboard_07_task_management .task-details-modal-card .w3-modal-close { color:#fff; opacity:.9; }
+    #Admin_user_dashboard_07_task_management .task-details-body { gap:18px; padding:22px; background:#fbfcff; }
+    #Admin_user_dashboard_07_task_management .task-topic-card { padding:16px 18px; border:1px solid #dbe7ff; border-radius:14px; background:#fff; box-shadow:0 4px 14px rgba(30,58,138,.06); }
+    #Admin_user_dashboard_07_task_management .task-field-label { display:block; margin-bottom:6px; color:#7b8eab; font-size:10px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; }
+    #Admin_user_dashboard_07_task_management .task-topic-card h4 { margin:0; color:#14204d; font-size:20px; line-height:1.35; overflow-wrap:anywhere; }
+    #Admin_user_dashboard_07_task_management .task-status-row { display:flex; flex-wrap:wrap; gap:8px; }
+    #Admin_user_dashboard_07_task_management .task-details-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+    #Admin_user_dashboard_07_task_management .task-detail-item { min-width:0; padding:13px 14px; border:1px solid #e5ebf4; border-radius:12px; background:#fff; }
+    #Admin_user_dashboard_07_task_management .task-detail-item.is-wide { grid-column:1 / -1; }
+    #Admin_user_dashboard_07_task_management .task-detail-value { display:block; color:#25324a; font-size:14px; font-weight:750; line-height:1.35; overflow-wrap:anywhere; }
+    #Admin_user_dashboard_07_task_management .task-description-card,#Admin_user_dashboard_07_task_management .task-attachments-card { padding:16px; border:1px solid #e5ebf4; border-radius:14px; background:#fff; }
+    #Admin_user_dashboard_07_task_management .task-section-heading { display:flex; align-items:center; gap:8px; margin:0 0 10px; color:#14204d; font-size:13px; font-weight:800; }
+    #Admin_user_dashboard_07_task_management .task-section-heading i { color:#2563eb; }
+    #Admin_user_dashboard_07_task_management .task-description-content { min-height:52px; padding:12px 14px; border-radius:10px; background:#f7faff; color:#3a4a63; font-size:13.5px; line-height:1.55; white-space:pre-wrap; }
+    #Admin_user_dashboard_07_task_management .task-attachment-upload { display:flex; align-items:center; gap:10px; flex-wrap:wrap; padding-top:10px; border-top:1px dashed #d6e0ef; }
+    #Admin_user_dashboard_07_task_management .task-attachment-upload input[type="file"] { max-width:100%; color:#64748b; font-size:12px; }
+    #Admin_user_dashboard_07_task_management .task-details-modal-card .w3-modal-footer { padding:15px 22px; background:#fff; border-top:1px solid #e7edf5; }
+    @media (max-width:560px) { #Admin_user_dashboard_07_task_management .task-details-modal-card { width:calc(100vw - 20px); } #Admin_user_dashboard_07_task_management .task-details-body { padding:15px; } #Admin_user_dashboard_07_task_management .task-details-grid { grid-template-columns:1fr; } #Admin_user_dashboard_07_task_management .task-detail-item.is-wide { grid-column:auto; } }
+
     #Admin_user_dashboard_07_task_management > .topbar {
       display: flex;
       align-items: center;
@@ -254,7 +279,8 @@
     .project-details-employee { display:flex; flex:1 1 220px; min-width:0; justify-content:space-between; gap:10px; padding:9px 10px; border:1px solid #e2eaf6; border-radius:9px; background:#fff; color:#26354c; font-size:13px; }
     .project-details-employee small { color:#718096; overflow-wrap:anywhere; text-align:right; }
     #projectDetailsTasks { display:grid; gap:10px; }
-    .project-details-task { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:6px 14px; padding:12px; border:1px solid #e7edf5; border-radius:10px; background:#fff; }
+    .project-details-task { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:6px 14px; padding:12px; border:1px solid #e7edf5; border-radius:10px; background:#fff; cursor:pointer; transition:border-color .15s ease, box-shadow .15s ease; }
+    .project-details-task:hover, .project-details-task:focus { border-color:#93c5fd; box-shadow:0 3px 10px rgba(37,99,235,.10); outline:0; }
     .project-details-task strong { color:#14204d; font-size:14px; overflow-wrap:anywhere; }
     .project-details-task p { grid-column:1/-1; color:#52617a; white-space:pre-wrap; }
     .project-details-task small { color:#64748b; overflow-wrap:anywhere; }
@@ -2119,7 +2145,7 @@
           <h3>Edit Task</h3>
           <button type="button" class="w3-modal-close" id="closeEditTaskModal">&times;</button>
         </div>
-        <form id="editTaskForm" style="display: flex; flex-direction: column; flex: 1; overflow: hidden; margin: 0;">
+        <form id="editTaskForm" enctype="multipart/form-data" style="display: flex; flex-direction: column; flex: 1; overflow: hidden; margin: 0;">
           <div class="w3-modal-body">
             <input type="hidden" name="id" id="editTaskId">
             <div class="w3-form-group">
@@ -2168,6 +2194,11 @@
               </div>
             </div>
             <div class="w3-form-group">
+              <label>Add Photos or PDF</label>
+              <input type="file" name="attachments[]" accept="image/jpeg,image/png,image/gif,image/webp,application/pdf" multiple>
+              <small>New files will be saved when you update this task.</small>
+            </div>
+            <div class="w3-form-group">
               <label>Status</label>
               <select name="status" id="editTaskStatus">
                 <option value="Pending">Pending</option>
@@ -2185,49 +2216,31 @@
     </div>
 
     <div class="w3-modal-overlay" id="viewTaskModal">
-      <div class="w3-modal-card" style="max-width: 580px;">
+      <div class="w3-modal-card task-details-modal-card">
         <div class="w3-modal-header">
-          <h3>Task Details</h3>
+          <div class="task-details-heading"><i class="fa-solid fa-folder-open"></i><h3 id="viewTaskProjectHeader">Project</h3></div>
           <button type="button" class="w3-modal-close" id="closeViewTaskModal">&times;</button>
         </div>
-        <div class="w3-modal-body" style="gap: 16px;">
-          <div>
-            <div style="font-size: 11.5px; font-weight: 800; text-transform: uppercase; color: #64748b; margin-bottom: 4px;">Task Title</div>
-            <h4 id="viewTaskTitle" style="margin: 0; font-size: 17px; font-weight: 800; color: #14204d; line-height: 1.35;"></h4>
-          </div>
-
-          <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
-            <span id="viewTaskStatusPill" class="task-pill pill-pending">Pending</span>
-            <span id="viewTaskPriorityPill" class="task-pill pill-medium">Medium</span>
-            <span id="viewTaskModePill" class="task-pill pill-online">Completed</span>
-          </div>
-
-          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; background: #f8fafc; padding: 12px 14px; border-radius: 10px; border: 1px solid #f1f5f9;">
-            <div>
-              <span style="display: block; font-size: 11px; font-weight: 700; color: #94a3b8; text-transform: uppercase;">Project</span>
-              <span id="viewTaskProject" style="font-size: 13.5px; font-weight: 700; color: #1e293b;"></span>
+        <div class="w3-modal-body task-details-body">
+          <div class="task-details-grid">
+            <div class="task-detail-item"><span class="task-field-label">Assigned Employees</span><span id="viewTaskEmployee" class="task-detail-value"></span>
             </div>
-            <div>
-              <span style="display: block; font-size: 11px; font-weight: 700; color: #94a3b8; text-transform: uppercase;">Assigned Employee</span>
-              <span id="viewTaskEmployee" style="font-size: 13.5px; font-weight: 700; color: #1e293b;"></span>
-            </div>
-            <div>
-              <span style="display: block; font-size: 11px; font-weight: 700; color: #94a3b8; text-transform: uppercase;">Department</span>
-              <span id="viewTaskDept" style="font-size: 13.5px; font-weight: 700; color: #1e293b;"></span>
-            </div>
-            <div>
-              <span style="display: block; font-size: 11px; font-weight: 700; color: #94a3b8; text-transform: uppercase;">Deadline</span>
-              <span id="viewTaskDeadline" style="font-size: 13.5px; font-weight: 700; color: #1e293b;"></span>
-            </div>
-            <div>
-              <span style="display: block; font-size: 11px; font-weight: 700; color: #94a3b8; text-transform: uppercase;">Task ID</span>
-              <span id="viewTaskId" style="font-size: 13.5px; font-weight: 700; color: #1e293b;"></span>
+            <div class="task-detail-item"><span class="task-field-label">Task Deadline</span><span id="viewTaskDeadline" class="task-detail-value"></span>
             </div>
           </div>
 
-          <div id="viewTaskDescSection">
-            <div style="font-size: 11.5px; font-weight: 800; text-transform: uppercase; color: #64748b; margin-bottom: 6px;">Description & Work Plan</div>
-            <div id="viewTaskDesc" style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px 14px; font-size: 13.5px; color: #334155; line-height: 1.5; white-space: pre-wrap;"></div>
+          <div class="task-topic-card">
+            <span class="task-field-label">Task Topic</span>
+            <h4 id="viewTaskTitle"></h4>
+          </div>
+
+          <div id="viewTaskDescSection" class="task-description-card">
+            <h4 class="task-section-heading"><i class="fa-regular fa-file-lines"></i>Task Description</h4>
+            <div id="viewTaskDesc" class="task-description-content"></div>
+          </div>
+          <div id="viewTaskAttachmentsSection" class="task-attachments-card">
+            <h4 class="task-section-heading"><i class="fa-solid fa-paperclip"></i>Photos or PDF Files</h4>
+            <div id="viewTaskAttachments" style="display:grid; gap:8px; margin-bottom:10px;"></div>
           </div>
         </div>
         <div class="w3-modal-footer">
