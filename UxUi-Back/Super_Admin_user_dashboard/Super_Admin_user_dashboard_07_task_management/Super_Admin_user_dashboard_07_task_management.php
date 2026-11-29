@@ -1976,7 +1976,7 @@
           <button class="menu-btn" id="menuBtn_07" aria-label="Open menu" onclick="typeof openAdminSidebar === 'function' ? openAdminSidebar() : null">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18"/><path d="M3 6h18"/><path d="M3 18h18"/></svg>
           </button>
-          <h2>Project Management</h2>
+          <h2>Projects</h2>
         </div>
         <div class="topbar-right">
           <div class="icon-btn" onclick="Super_Admin_user_dashboard_09_OPEN();" title="Notifications">
