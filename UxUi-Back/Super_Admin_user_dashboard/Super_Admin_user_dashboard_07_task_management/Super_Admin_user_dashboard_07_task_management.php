@@ -37,6 +37,90 @@
       box-sizing: border-box;
     }
 
+    #Super_Admin_user_dashboard_07_task_management > .topbar {
+      display: flex !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      width: 100% !important;
+      height: 64px !important;
+      min-height: 64px !important;
+      max-height: 64px !important;
+      margin: 0 0 16px !important;
+      padding: 0 24px !important;
+      box-sizing: border-box !important;
+      background: #ffffff !important;
+      border-bottom: 1px solid #e2e8f0 !important;
+      visibility: visible !important;
+      opacity: 1 !important;
+      position: relative !important;
+      z-index: 100 !important;
+    }
+
+    #Super_Admin_user_dashboard_07_task_management > .topbar .topbar-left,
+    #Super_Admin_user_dashboard_07_task_management > .topbar .topbar-right {
+      display: flex !important;
+      align-items: center !important;
+      min-width: 0 !important;
+    }
+
+    #Super_Admin_user_dashboard_07_task_management > .topbar .topbar-left {
+      flex: 1 1 auto !important;
+      gap: 8px !important;
+    }
+
+    #Super_Admin_user_dashboard_07_task_management > .topbar .topbar-right {
+      flex: 0 0 auto !important;
+      gap: 10px !important;
+    }
+
+    #Super_Admin_user_dashboard_07_task_management > .topbar h2 {
+      margin: 0 !important;
+      min-width: 0 !important;
+      color: #14204d !important;
+      font-size: 20px !important;
+      font-weight: 800 !important;
+      line-height: 1.2 !important;
+      white-space: nowrap !important;
+      overflow: hidden !important;
+      text-overflow: ellipsis !important;
+    }
+
+    #Super_Admin_user_dashboard_07_task_management > .topbar .menu-btn {
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      flex: 0 0 auto !important;
+      width: 38px !important;
+      height: 38px !important;
+    }
+
+    @media (max-width: 900px) {
+      #Super_Admin_user_dashboard_07_task_management > .topbar {
+        height: 58px !important;
+        min-height: 58px !important;
+        max-height: 58px !important;
+        padding: 0 12px !important;
+      }
+      #Super_Admin_user_dashboard_07_task_management > .topbar h2 {
+        font-size: 16px !important;
+      }
+      #Super_Admin_user_dashboard_07_task_management > .topbar .topbar-right {
+        gap: 8px !important;
+      }
+      #Super_Admin_user_dashboard_07_task_management > .topbar .admin-pill {
+        padding: 4px !important;
+      }
+      #Super_Admin_user_dashboard_07_task_management > .topbar .admin-pill > span {
+        display: none !important;
+      }
+    }
+
+    @media (max-width: 480px) {
+      #Super_Admin_user_dashboard_07_task_management > .topbar {
+        padding: 0 10px !important;
+      }
+    }
+
     #Super_Admin_user_dashboard_07_task_management .main-task-wrapper {
       width: 100%;
       display: flex;
@@ -66,6 +150,56 @@
       font-weight: 600;
       margin: 0;
     }
+
+    #Super_Admin_user_dashboard_07_task_management .task-header-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-left: auto;
+    }
+
+    #Super_Admin_user_dashboard_07_task_management .task-action-feedback {
+      display:flex; align-items:center; justify-content:space-between; gap:12px;
+      margin:0 0 12px; padding:11px 14px; border:1px solid #fecaca; border-radius:10px;
+      background:#fff7f7; color:#991b1b; font-size:13px; font-weight:600;
+    }
+    #Super_Admin_user_dashboard_07_task_management .task-action-feedback[hidden] { display:none; }
+    #Super_Admin_user_dashboard_07_task_management .task-action-feedback[data-type="confirm"] { border-color:#fde68a; background:#fffbeb; color:#713f12; }
+    #Super_Admin_user_dashboard_07_task_management .task-action-feedback-actions { display:flex; gap:8px; flex-shrink:0; }
+    #Super_Admin_user_dashboard_07_task_management .task-action-feedback button { border:1px solid #cbd5e1; border-radius:7px; background:#fff; padding:6px 10px; color:#334155; font:inherit; cursor:pointer; }
+    #Super_Admin_user_dashboard_07_task_management .task-action-feedback button:last-child { border-color:#b91c1c; background:#b91c1c; color:#fff; }
+    .project-card { cursor:pointer; }
+    .project-card-actions { display:flex; gap:8px; margin-top:14px; }
+    .project-card-actions button { cursor:pointer; }
+    .project-card-actions button, .project-detail-actions button, .project-details-back { border:1px solid #dbe3ee; border-radius:9px; background:#fff; color:#14204d; padding:9px 13px; font:inherit; font-size:12px; font-weight:700; cursor:pointer; }
+    .project-card-actions button:last-child, .project-detail-actions button:last-child { border-color:#14204d; background:#14204d; color:#fff; }
+    #projectDetailsPanel { grid-column:1/-1; padding:20px; border:1px solid #e2e8f0; border-radius:16px; background:#fff; box-shadow:0 3px 12px rgba(20,32,77,.05); }
+    #projectDetailsDisplay { min-width:0; }
+    #projectDetailsDisplay .project-details-grid { display:block; }
+    #projectDetailsDisplay .project-details-grid .project-details-block { width:min(100%,240px); margin:0 0 14px auto; padding:12px; border-color:#dbe8fb; background:#f4f8ff; }
+    #projectDetailsDisplay .project-details-grid .project-details-block h3 { color:#64748b; }
+    #projectDetailsDisplay .project-details-grid .project-details-block p { color:#1d4ed8; font-weight:800; }
+    #projectDetailsDisplay > .project-details-block { min-width:0; }
+    .project-details-header { display:flex; align-items:flex-start; justify-content:space-between; gap:16px; margin:14px 0 18px; }
+    .project-details-header h2 { margin:0 0 6px; color:#14204d; font-size:22px; }
+    .project-details-header p { margin:0; color:#64748b; white-space:pre-wrap; }
+    .project-detail-actions { display:flex; gap:8px; flex-wrap:wrap; }
+    .project-details-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+    .project-details-block { min-width:0; padding:15px; border:1px solid #e7edf5; border-radius:12px; background:#f9fbff; }
+    .project-details-block h3 { margin:0 0 10px; color:#52617a; font-size:12px; text-transform:uppercase; letter-spacing:.04em; }
+    .project-details-block p { margin:0; color:#1e293b; font-size:14px; overflow-wrap:anywhere; }
+    #projectDetailsEmployees { display:flex; flex-wrap:wrap; gap:9px; }
+    .project-details-employee { display:flex; flex:1 1 220px; min-width:0; justify-content:space-between; gap:10px; padding:9px 10px; border:1px solid #e2eaf6; border-radius:9px; background:#fff; color:#26354c; font-size:13px; }
+    .project-details-employee small { color:#718096; overflow-wrap:anywhere; text-align:right; }
+    #projectDetailsTasks { display:grid; gap:10px; }
+    .project-details-task { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:6px 14px; padding:12px; border:1px solid #e7edf5; border-radius:10px; background:#fff; }
+    .project-details-task strong { color:#14204d; font-size:14px; overflow-wrap:anywhere; }
+    .project-details-task p { grid-column:1/-1; color:#52617a; white-space:pre-wrap; }
+    .project-details-task small { color:#64748b; overflow-wrap:anywhere; }
+    .project-details-task-deadline { color:#52617a; text-align:right; }
+    @media(max-width:650px){ .project-details-grid{grid-template-columns:1fr;} .project-details-header{flex-direction:column;} #projectDetailsPanel{padding:14px;} }
+    @media(max-width:650px){ #projectDetailsDisplay .project-details-grid .project-details-block{width:100%; box-sizing:border-box;} }
 
     .btn-create-task {
       background: #14204d;
@@ -143,6 +277,47 @@
       gap: 8px;
       align-items: center;
     }
+
+    .project-controls-row {
+      display: grid;
+      grid-template-columns: minmax(220px, 1fr) minmax(190px, 260px);
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      margin-top: 2px;
+    }
+    .project-search-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      padding: 10px 14px;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      background: #fff;
+      box-shadow: 0 1px 2px rgba(20,25,60,.03);
+    }
+    .project-search-box svg { width:16px; height:16px; flex:0 0 auto; color:#94a3b8; }
+    .project-search-box input,
+    .project-employee-filter {
+      width: 100%;
+      min-width: 0;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      background: #fff;
+      color: #334155;
+      font: inherit;
+      font-size: 13px;
+      box-sizing: border-box;
+    }
+    .project-search-box input {
+      padding: 0;
+      border: 0;
+      outline: 0;
+      background: transparent;
+    }
+    .project-search-box input::placeholder { color:#94a3b8; }
+    .project-employee-filter { padding: 10px 12px; cursor:pointer; }
 
     .filter-pill {
       padding: 8px 18px;
@@ -352,6 +527,9 @@
       -webkit-overflow-scrolling: touch;
       width: 100%;
       max-width: 100vw;
+      min-width: 0;
+      box-sizing: border-box;
+      overflow-x: hidden;
     }
 
     .task-layout-toolbar { display:grid; grid-template-columns:minmax(150px,1fr) minmax(180px,auto); align-items:center; gap:14px; padding:13px 15px; border:1px solid #e4e9f2; border-radius:14px; background:linear-gradient(120deg,#fff,#f8faff); box-shadow:0 3px 10px rgba(20,32,77,.04); }
@@ -364,6 +542,11 @@
     .task-layout-tab { border:0; border-radius:8px; padding:9px 13px; background:transparent; color:#64748b; font:inherit; font-size:12px; font-weight:700; cursor:pointer; transition:background .15s,color .15s,box-shadow .15s; }
     .task-layout-tab.active { background:#14204d; color:#fff; }
     .task-board-container { width:100%; min-width:0; }
+    .task-board-project-header { display:flex; align-items:center; justify-content:space-between; gap:14px; margin:0 0 12px; padding:14px 16px; border:1px solid #e2e8f0; border-radius:12px; background:#fff; }
+    .task-board-project-header h3 { margin:0 0 4px; color:#14204d; font-size:15px; }
+    .task-board-project-header p { margin:0; color:#64748b; font-size:12px; }
+    .task-board-project-header strong { color:#14204d; white-space:nowrap; }
+    @media(max-width:600px){ .task-board-project-header{align-items:flex-start;} }
     .task-board-columns { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; align-items:start; }
     .task-board-columns.is-single-lane { grid-template-columns:minmax(0,1fr); }
     .task-board-columns.is-two-lanes { grid-template-columns:repeat(2,minmax(0,1fr)); }
@@ -401,10 +584,164 @@
     .task-board-status-select { width:100%; min-width:0; margin-top:11px; padding:9px 10px; border:1px solid #e2e8f0; border-radius:9px; background:#f8fafc; color:#334155; font:inherit; font-size:11px; }
     .task-board-empty { padding:20px 10px; border:1px dashed #d7dfeb; border-radius:10px; background:rgba(255,255,255,.65); color:#94a3b8; text-align:center; font-size:11px; }
 
+    /* Project cards: make the information hierarchy obvious at a glance. */
+    .project-card {
+      position: relative;
+      border-top: 4px solid #2d63ed;
+      padding: 18px;
+      background: linear-gradient(180deg, #ffffff 0%, #fbfdff 100%);
+    }
+    .project-card .task-board-card-title {
+      max-width: calc(100% - 118px);
+      margin-bottom: 7px;
+      color: #102a72;
+      font-size: 17px;
+      font-weight: 900;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+    }
+    .project-card .task-board-card-description {
+      margin-bottom: 14px;
+      color: #3b6fb6;
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.5;
+    }
+    .project-card-deadline {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 104px;
+      min-height: 48px;
+      flex-direction: column;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 3px;
+      padding: 6px 8px;
+      border: 1px solid #dbe8fb;
+      border-radius: 9px;
+      background: #f4f8ff;
+      color: #52617a;
+      font-size: 10px;
+      font-weight: 700;
+      box-sizing: border-box;
+    }
+    .project-card-deadline span {
+      color: #64748b;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+    }
+    .project-card-deadline strong {
+      color: #1d4ed8;
+      font-size: 12px;
+      font-weight: 900;
+      text-align: right;
+      overflow-wrap: anywhere;
+    }
+    .project-card-members {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-top: 12px;
+      padding: 10px 11px;
+      border: 1px solid #e2eaf6;
+      border-radius: 10px;
+      background: #f8fbff;
+      color: #64748b;
+    }
+    .project-card-members span {
+      color: #64748b;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+    }
+    .project-card-members strong {
+      color: #334155;
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1.45;
+      overflow-wrap: anywhere;
+    }
+    .project-card .task-board-card-meta {
+      margin-bottom: 12px;
+      color: #52617a;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .project-card .task-board-card-meta strong {
+      color: #14204d;
+      font-size: 14px;
+      font-weight: 900;
+    }
+    .project-card .daily-work-activity-subtext {
+      margin-top: 6px;
+      padding-top: 9px;
+      border-top: 1px solid #e5edf8;
+      color: #64748b;
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.45;
+    }
+    .project-card-click-hint {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 11px;
+      color: #2563eb;
+      font-size: 11px;
+      font-weight: 800;
+    }
+    .project-card-click-hint span {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #e8f0ff;
+      color: #1d4ed8;
+      font-size: 14px;
+    }
+    .project-card:hover .project-card-click-hint span,
+    .project-card:focus-visible .project-card-click-hint span {
+      background: #2d63ed;
+      color: #fff;
+    }
+    .project-card:focus-visible {
+      outline: 3px solid rgba(45, 99, 237, .28);
+      outline-offset: 2px;
+    }
+    @media (max-width: 600px) {
+      .project-card { padding: 14px; }
+      .project-card .task-board-card-title { max-width: 100%; padding-right: 0; }
+      .project-card-deadline {
+        position: static;
+        width: 100%;
+        min-height: 0;
+        margin: 0 0 12px;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
     .task-table {
       width: 100%;
+      min-width: 0;
+      table-layout: fixed;
       border-collapse: collapse;
       text-align: left;
+    }
+    .task-table th, .task-table td {
+      min-width: 0;
+      box-sizing: border-box;
+      overflow-wrap: anywhere;
     }
 
     .task-table th {
@@ -476,6 +813,8 @@
       justify-content: center;
       margin: 0 auto;
       gap: 8px;
+      min-width: 0;
+      max-width: 100%;
     }
 
     .task-action-btn {
@@ -503,12 +842,15 @@
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      justify-content: center;
+      min-width: 0;
+      box-sizing: border-box;
+      white-space: nowrap;
       transition: all 0.15s ease;
     }
     .task-btn-view:hover { background: #dcfce7; color: #15803d; transform: translateY(-1px); }
     .task-btn-edit {
-      width: 32px;
+      width: auto;
       height: 32px;
       border-radius: 8px;
       border: 1px solid #bfdbfe;
@@ -517,6 +859,10 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      padding: 6px 12px;
+      min-width: 0;
+      box-sizing: border-box;
+      white-space: nowrap;
       cursor: pointer;
       transition: all 0.15s ease;
     }
@@ -625,6 +971,30 @@
     }
     .employee-search-option:hover,
     .employee-search-option:focus { background: #eff6ff; outline: none; }
+    .project-employee-picker { position: relative; }
+    .project-employee-dropdown { position: relative; }
+    .project-employee-dropdown > summary { list-style: none; width: 100%; min-height: 42px; padding: 10px 36px 10px 12px; border: 1px solid #dbe3ee; border-radius: 10px; background: #fff; color: #334155; cursor: pointer; }
+    .project-employee-dropdown > summary::-webkit-details-marker { display: none; }
+    .project-employee-dropdown > summary::after { content: '▾'; float: right; margin-right: -23px; color: #64748b; }
+    .project-employee-dropdown[open] > summary { border-color: #93a4f5; }
+    .project-employee-dropdown-panel { position: static; width: 100%; box-sizing: border-box; margin-top: 6px; padding: 10px; border: 1px solid #dbe3ee; border-radius: 10px; background: #fff; box-shadow: 0 8px 18px rgba(15,23,42,.08); }
+    .project-employee-dropdown-panel input[type="search"] { display: block; width: 100%; min-width: 0; box-sizing: border-box; padding: 9px 10px; border: 1px solid #dbe3ee; border-radius: 8px; }
+    .project-employee-dropdown-options { width: 100%; max-height: min(220px, 30vh); overflow-x: hidden; overflow-y: auto; margin-top: 8px; }
+    .project-employee-dropdown-option { display: flex; align-items: center; justify-content: flex-start; gap: 10px; width: 100%; min-width: 0; box-sizing: border-box; padding: 9px 8px; border-radius: 7px; cursor: pointer; }
+    .project-employee-dropdown-option input[type="checkbox"] { flex: 0 0 18px; width: 18px !important; min-width: 18px; height: 18px; margin: 0; padding: 0 !important; }
+    .project-employee-dropdown-option:hover { background: #f1f5f9; }
+    .project-employee-dropdown-option span { display: flex; flex: 1 1 auto; flex-direction: column; min-width: 0; overflow-wrap: anywhere; }
+    .project-employee-dropdown-option strong { color: #334155; font-size: 13px; line-height: 1.35; overflow-wrap: anywhere; }
+    .project-employee-dropdown-option small { color: #64748b; font-size: 11px; line-height: 1.35; overflow-wrap: anywhere; }
+    .project-employee-picker-button { width: 100%; min-height: 42px; padding: 10px 12px; border: 1px solid #dbe3ee; border-radius: 10px; background: #fff; color: #334155; text-align: left; cursor: pointer; }
+    .project-employee-picker-panel { position: absolute; z-index: 20; top: calc(100% + 5px); left: 0; right: 0; padding: 10px; border: 1px solid #dbe3ee; border-radius: 10px; background: #fff; box-shadow: 0 12px 28px rgba(15,23,42,.16); }
+    .project-employee-picker-panel[hidden] { display: none; }
+    .project-employee-picker-panel input[type="search"] { width: 100%; padding: 9px 10px; border: 1px solid #dbe3ee; border-radius: 8px; }
+    .project-employee-picker-options { max-height: 220px; overflow-y: auto; margin-top: 8px; }
+    .project-employee-picker-option { display: flex; align-items: center; gap: 9px; padding: 8px 6px; border-radius: 7px; cursor: pointer; }
+    .project-employee-picker-option:hover { background: #f1f5f9; }
+    .project-employee-picker-option span { display: flex; flex-direction: column; min-width: 0; }
+    .project-employee-picker-option small { color: #64748b; overflow-wrap: anywhere; }
     .employee-search-option span { color: #64748b; font-size: 12px; }
     .w3-form-row { 
       display: grid; 
@@ -673,6 +1043,9 @@
         width: 100%;
         overflow-x: auto;
         padding-bottom: 5px;
+      }
+      .project-controls-row {
+        grid-template-columns: minmax(0, 1fr) minmax(180px, 1fr);
       }
     }
 
@@ -843,6 +1216,7 @@
         grid-template-columns: 1fr 1fr !important;
         grid-template-areas:
           "task task"
+          "description description"
           "employee deadline"
           "mode status"
           "actions actions" !important;
@@ -894,6 +1268,30 @@
         padding: 0 !important;
         border: none !important;
         min-width: 0 !important;
+      }
+
+      .task-table td.col-description {
+        grid-area: description !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 4px !important;
+        min-width: 0 !important;
+        padding: 0 !important;
+        border: none !important;
+        color: #475569 !important;
+        font-size: 12px !important;
+        line-height: 1.45 !important;
+        overflow-wrap: anywhere !important;
+      }
+
+      .task-table td.col-description::before {
+        content: "Description" !important;
+        color: #94a3b8 !important;
+        font-size: 10.5px !important;
+        font-weight: 700 !important;
+        text-transform: uppercase !important;
+        letter-spacing: .04em !important;
       }
 
       .task-table td.col-employee::before {
@@ -985,6 +1383,7 @@
       .task-table td.col-actions {
         grid-area: actions !important;
         display: flex !important;
+        min-width: 0 !important;
         border-top: 1px solid #f1f5f9 !important;
         padding: 12px 0 0 0 !important;
         margin-top: 4px !important;
@@ -995,16 +1394,16 @@
       .task-table td.col-actions .task-action-group {
         display: flex !important;
         width: 100% !important;
+        min-width: 0 !important;
         gap: 8px !important;
         margin: 0 !important;
       }
 
       .task-table td.col-actions .task-btn-view {
-        flex: 1 !important;
+        flex: 1 1 0 !important;
         display: inline-flex !important;
         align-items: center !important;
         justify-content: center !important;
-        gap: 6px !important;
         height: 38px !important;
         padding: 0 14px !important;
         background: #eff6ff !important;
@@ -1014,14 +1413,20 @@
         font-size: 13px !important;
         font-weight: 700 !important;
         cursor: pointer !important;
+        min-width: 0 !important;
+        box-sizing: border-box !important;
       }
 
       .task-table td.col-actions .task-btn-edit {
+        flex: 1 1 0 !important;
         display: inline-flex !important;
         align-items: center !important;
         justify-content: center !important;
         height: 38px !important;
-        width: 44px !important;
+        width: auto !important;
+        min-width: 0 !important;
+        padding: 0 14px !important;
+        box-sizing: border-box !important;
         background: #f8fafc !important;
         color: #334155 !important;
         border: 1px solid #cbd5e1 !important;
@@ -1069,12 +1474,24 @@
       #Super_Admin_user_dashboard_07_task_management .task-header-row {
         gap: 8px !important;
       }
+      #Super_Admin_user_dashboard_07_task_management .task-header-actions {
+        gap: 7px !important;
+        flex-wrap: wrap;
+      }
       #Super_Admin_user_dashboard_07_task_management .task-layout-toolbar { grid-template-columns:1fr; gap:10px; padding:12px; }
       #Super_Admin_user_dashboard_07_task_management .task-layout-title { gap:2px; }
       #Super_Admin_user_dashboard_07_task_management .task-project-picker { display:grid; grid-template-columns:1fr; gap:5px; }
       #Super_Admin_user_dashboard_07_task_management .task-project-picker select { width:100%; min-width:0; }
       #Super_Admin_user_dashboard_07_task_management .task-layout-tabs { width:100%; }
       #Super_Admin_user_dashboard_07_task_management .task-layout-tab { flex:1; }
+      #Super_Admin_user_dashboard_07_task_management .project-controls-row {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+      #Super_Admin_user_dashboard_07_task_management .project-search-box,
+      #Super_Admin_user_dashboard_07_task_management .project-employee-filter {
+        min-height: 42px;
+      }
       #Super_Admin_user_dashboard_07_task_management .task-board-columns { grid-template-columns:1fr; gap:10px; }
       #Super_Admin_user_dashboard_07_task_management .task-board-lane { padding:10px; }
       #Super_Admin_user_dashboard_07_task_management .task-board-card { padding:11px; }
@@ -1145,7 +1562,7 @@
       }
 
       #Super_Admin_user_dashboard_07_task_management .task-table td.col-actions .task-action-group {
-        flex-wrap: wrap !important;
+        flex-wrap: nowrap !important;
       }
 
       #Super_Admin_user_dashboard_07_task_management .task-table td.col-actions .task-btn-view {
@@ -1439,6 +1856,48 @@
       }
       #Super_Admin_user_dashboard_07_task_management #taskEmployeeFilter { grid-column: 2 !important; }
       #Super_Admin_user_dashboard_07_task_management #taskStatusFilter { grid-column: 3 !important; }
+      @media (max-width: 600px) {
+        #Super_Admin_user_dashboard_07_task_management .task-controls-row {
+          grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+          gap: 8px !important;
+          align-items: stretch !important;
+        }
+        #Super_Admin_user_dashboard_07_task_management .task-controls-row > .task-search-box {
+          grid-column: 1 !important;
+          grid-row: 1 !important;
+          padding: 0 10px !important;
+          box-sizing: border-box !important;
+        }
+        #Super_Admin_user_dashboard_07_task_management #taskEmployeeFilter {
+          grid-column: 2 !important;
+          grid-row: 1 !important;
+        }
+        #Super_Admin_user_dashboard_07_task_management .task-project-picker {
+          display: block !important;
+          grid-column: 1 !important;
+          grid-row: 2 !important;
+          width: 100% !important;
+          min-width: 0 !important;
+        }
+        #Super_Admin_user_dashboard_07_task_management .task-project-picker > span {
+          display: none !important;
+        }
+        #Super_Admin_user_dashboard_07_task_management #taskStatusFilter {
+          grid-column: 2 !important;
+          grid-row: 2 !important;
+        }
+        #Super_Admin_user_dashboard_07_task_management #taskProjectFilter,
+        #Super_Admin_user_dashboard_07_task_management #taskStatusFilter,
+        #Super_Admin_user_dashboard_07_task_management .task-filter-select {
+          width: 100% !important;
+          min-width: 0 !important;
+          height: 44px !important;
+          min-height: 44px !important;
+          box-sizing: border-box !important;
+          padding: 0 8px !important;
+          font-size: 11px !important;
+        }
+      }
       #Super_Admin_user_dashboard_07_task_management .task-controls-row > .task-search-box input { min-width: 0 !important; width: 100% !important; font-size: 11px !important; }
       #Super_Admin_user_dashboard_07_task_management .task-board-columns,
       #Super_Admin_user_dashboard_07_task_management .daily-work-board-columns { grid-template-columns: minmax(0, 1fr) !important; gap: 10px !important; }
@@ -1512,12 +1971,12 @@
 <div id="Super_Admin_user_dashboard_07_task_management" class="w3-container" style="display: none; padding: 0;"> 
 
     <!-- Topbar Header -->
-    <div class="topbar">
+    <header class="topbar dashboard-page-header" style="display:flex !important;">
         <div class="topbar-left">
           <button class="menu-btn" id="menuBtn_07" aria-label="Open menu" onclick="typeof openAdminSidebar === 'function' ? openAdminSidebar() : null">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18"/><path d="M3 6h18"/><path d="M3 18h18"/></svg>
           </button>
-          <h2>Task Management</h2>
+          <h2>Project Management</h2>
         </div>
         <div class="topbar-right">
           <div class="icon-btn" onclick="Super_Admin_user_dashboard_09_OPEN();" title="Notifications">
@@ -1529,33 +1988,71 @@
             <span>Super Admin</span>
           </div>
         </div>
-    </div>
+    </header>
         
     <div class="main-task-wrapper">
         <div class="task-header-row">
           <p class="task-count-text" id="taskCount"></p>
-          <button class="btn-create-task" id="openCreateTaskBtn" type="button">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
-            Create Task
-          </button>
+          <div class="task-header-actions">
+            <button class="btn-create-task" id="openCreateTaskBtn" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+              Create Task
+            </button>
+            <button class="btn-create-task" id="openCreateProjectPageBtn" type="button"><i class="fa-solid fa-plus"></i> Create Project</button>
+          </div>
         </div>
 
-        <div class="task-view-tabs" role="tablist" aria-label="Task management views">
-          <button type="button" class="task-view-tab active" id="assignedTasksTab" role="tab" aria-selected="true">Assigned Tasks</button>
-          <button type="button" class="task-view-tab" id="dailyWorkActivityTab" role="tab" aria-selected="false">Daily Work Plans &amp; Updates</button>
+        <div class="task-view-tabs" role="tablist" aria-label="Project management views">
+          <button type="button" class="task-view-tab active" id="projectsTab" role="tab" aria-selected="true">Projects</button>
+          <button type="button" class="task-view-tab" id="assignedTasksTab" role="tab" aria-selected="false">Project Tasks</button>
         </div>
+
+        <div class="project-controls-row" id="projectControlsRow" aria-label="Project filters">
+          <label class="project-search-box" for="projectSearchInput">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="search" id="projectSearchInput" name="project_lookup" placeholder="Search projects..." autocomplete="off" autocapitalize="off" spellcheck="false" data-form-type="other" data-lpignore="true" data-1p-ignore="true">
+          </label>
+          <select id="projectEmployeeFilter" class="project-employee-filter" aria-label="Filter projects by employee">
+            <option value="All">All Employees</option>
+          </select>
+        </div>
+
+        <section id="projectListPanel" class="task-board-columns" aria-label="Projects"></section>
+        <section id="projectDetailsPanel" hidden aria-label="Project details">
+          <button type="button" class="project-details-back" id="backToProjectsBtn">← Projects</button>
+          <div id="projectDetailsDisplay">
+            <div class="project-details-header">
+              <div><h2 id="projectDetailsTitle">Project details</h2><p id="projectDetailsDescription"></p></div>
+              <div class="project-detail-actions"><button type="button" id="projectDetailsEditBtn">Edit</button><button type="button" id="projectDetailsAddTaskBtn">Add Task</button></div>
+            </div>
+            <div class="project-details-grid">
+              <section class="project-details-block"><h3>Deadline</h3><p id="projectDetailsDeadline">Not set</p></section>
+            </div>
+            <section class="project-details-block" style="margin-top:14px;"><h3>Assigned employees</h3><div id="projectDetailsEmployees"></div></section>
+            <section class="project-details-block project-details-tasks" style="margin-top:14px;"><h3>Project tasks <span id="projectDetailsTaskCount">(0)</span></h3><div id="projectDetailsTasks"></div></section>
+          </div>
+          <form id="projectDetailsEditForm" hidden>
+            <input type="hidden" name="employees[]" value="">
+            <div class="w3-form-group"><label for="projectDetailsEditTitle">Project name</label><input id="projectDetailsEditTitle" name="title" maxlength="100" required></div>
+            <div class="w3-form-group"><label for="projectDetailsEditDescription">Description</label><textarea id="projectDetailsEditDescription" name="description" rows="4" maxlength="250"></textarea></div>
+            <div class="w3-form-group"><label for="projectDetailsEditDeadline">Deadline</label><input id="projectDetailsEditDeadline" name="deadline" type="date"></div>
+            <div class="w3-form-group"><label>Project employees</label><details class="project-employee-dropdown" id="projectDetailsEmployeeDropdown"><summary id="projectDetailsEmployeeDropdownButton">Search and select employees</summary><div class="project-employee-dropdown-panel"><input type="search" id="projectDetailsEmployeeSearch" placeholder="Search employees by name or email" autocomplete="off"><div class="project-employee-dropdown-options" id="projectDetailsEmployeeOptions" role="group" aria-label="Project employees"></div></div></details><small id="projectDetailsEmployeeSelection"></small></div>
+            <div class="project-detail-actions"><button type="button" id="cancelProjectDetailsEditBtn">Cancel</button><button type="submit">Save Changes</button></div>
+          </form>
+        </section>
 
         <!-- Toolbar  -->
         <div class="task-controls-row">
           <div class="task-search-box">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-            <input type="search" id="taskSearchInput" name="portal_task_lookup" autocomplete="new-password" autocorrect="off" spellcheck="false" readonly placeholder="Search tasks...">
+            <input type="search" id="taskSearchInput" name="task_lookup" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" readonly placeholder="Search tasks..." data-form-type="other" data-lpignore="true" data-1p-ignore="true">
           </div>
 
           <div class="task-filter-group" id="taskFilterGroup">
             <select id="taskEmployeeFilter" class="filter-pill task-filter-select" aria-label="Filter tasks by employee" style="display: block; appearance: auto; pointer-events: auto; position: relative; z-index: 2; padding: 7px 14px; outline: none; margin-left: auto; cursor: pointer; background-color: #fff; border: 1px solid #e2e8f0; border-radius: 999px;">
               <option value="All">All Employees</option>
             </select>
+            <label class="task-project-picker"><span>Project</span><select id="taskProjectFilter" aria-label="Filter tasks by project"><option value="all">All projects</option></select></label>
             <select id="taskStatusFilter" class="filter-pill task-filter-select" aria-label="Filter tasks by work status">
               <option value="All">All statuses</option>
               <option value="Pending">To do</option>
@@ -1565,24 +2062,18 @@
           </div>
         </div>
 
-        <div class="task-layout-toolbar" id="assignedTaskLayoutToolbar">
-          <div class="task-layout-title"><strong>Project task board</strong><span>Choose a project to view and organize its tasks.</span></div>
-          <label class="task-project-picker">Project
-            <select id="taskProjectFilter"><option value="all">All projects</option></select>
-          </label>
-        </div>
-
         <!-- Dynamic Responsive Table -->
         <div class="task-table-container task-view-content-hidden">
           <table class="task-table">
             <thead>
               <tr>
-                <th style="min-width: 200px;">Task</th>
-                <th style="min-width: 140px;">Employee</th>
-                <th style="min-width: 90px;">Mode</th>
-                <th style="min-width: 110px;">Deadline</th>
-                <th style="min-width: 100px;">Status</th>
-                <th style="min-width: 90px; text-align: center;">Actions</th>
+                <th style="width:18%;">Task</th>
+                <th style="width:25%;">Description</th>
+                <th style="width:16%;">Employee</th>
+                <th style="width:8%;">Mode</th>
+                <th style="width:12%;">Deadline</th>
+                <th style="width:11%;">Status</th>
+                <th style="width:10%; text-align: center;">Actions</th>
               </tr>
             </thead>
             <tbody id="taskTableBody">
@@ -1595,27 +2086,11 @@
           </table>
         </div>
 
+        <div class="task-board-project-header" id="taskBoardProjectHeader"><div><h3>Project task board</h3><p>View tasks, descriptions, assignees, and deadlines by project.</p></div><strong id="taskBoardProjectTaskCount">0 tasks</strong></div>
         <section class="task-board-container" id="taskBoardContainer" aria-label="Project task board">
           <div class="task-board-columns" id="taskBoardColumns"></div>
         </section>
 
-        <section class="daily-work-activity-panel" id="dailyWorkActivityPanel" style="display:none;" aria-label="Daily work plans and updates">
-          <div class="daily-work-activity-toolbar">
-            <p class="task-count-text" id="dailyWorkActivityCount">Loading daily work activity...</p>
-            <div class="daily-work-activity-controls" aria-label="Filter daily work records">
-              <div class="task-search-box">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-                <input type="search" id="dailyWorkActivitySearch" autocomplete="off" placeholder="Search employees, plans, updates, or status...">
-              </div>
-              <label class="daily-work-filter-field">Employee<select id="dailyWorkEmployeeFilter" aria-label="Filter by employee"><option value="">All employees</option></select></label>
-              <label class="daily-work-filter-field">Plan date<input type="date" id="dailyWorkDateFilter" aria-label="Filter by plan date"></label>
-              <button type="button" id="clearDailyWorkActivityFilters">Clear filters</button>
-            </div>
-          </div>
-          <div class="daily-work-board-columns" id="dailyWorkActivityBoard" aria-live="polite">
-            <div class="daily-work-board-loading">Loading daily work plans...</div>
-          </div>
-        </section>
     </div>
 
     <!-- Create Task Modal -->
@@ -1627,15 +2102,7 @@
         </div>
         <form id="createTaskForm" style="display: flex; flex-direction: column; flex: 1; overflow: hidden; margin: 0;">
           <div class="w3-modal-body">
-            <div class="w3-form-group">
-              <label>Project</label>
-              <div style="display: flex; gap: 8px; align-items: center;">
-                <select name="project_id" id="createTaskProject" required style="flex: 1;">
-                  <option value="">Select Project</option>
-                </select>
-                <button type="button" class="w3-btn-cancel" id="openCreateProjectBtn" style="white-space: nowrap;">+ Create Project</button>
-              </div>
-            </div>
+            <input type="hidden" name="project_id" id="createTaskProject">
             <div class="w3-form-group">
               <label>Task Title</label>
               <input type="text" name="title" required placeholder="e.g. Redesign Employee Portal UI">
@@ -1645,10 +2112,16 @@
               <textarea name="description" rows="3" placeholder="Task details"></textarea>
             </div>
             <div class="w3-form-group">
-              <label>Assign Employee</label>
-              <div class="employee-search-control">
-                <input type="search" name="employee" id="createTaskEmployeeSearch" placeholder="Search employees..." autocomplete="off" required>
-                <div class="employee-search-results" id="createTaskEmployeeResults" role="listbox" hidden></div>
+              <label>Assign Employees</label>
+              <div class="project-employee-picker">
+                <details class="project-employee-dropdown" id="createTaskEmployeeDropdown">
+                  <summary id="createTaskEmployeeDropdownButton">Search and select employees</summary>
+                  <div class="project-employee-dropdown-panel">
+                    <input type="search" id="createTaskEmployeeSearch" name="task_assignee_lookup" placeholder="Search employees by name or email" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Search task assignees" data-form-type="other" data-lpignore="true" data-1p-ignore="true">
+                    <div class="project-employee-dropdown-options" id="createTaskEmployees" role="group" aria-label="Task assignees"></div>
+                  </div>
+                </details>
+                <small id="createTaskEmployeeSelection">No employees selected. A task will be created for each selected employee.</small>
               </div>
             </div>
             <div class="w3-form-row">
@@ -1694,6 +2167,7 @@
         </div>
         <form id="createProjectForm" style="display: flex; flex-direction: column; flex: 1; overflow: hidden; margin: 0;">
           <div class="w3-modal-body">
+            <input type="hidden" name="id" id="projectFormId">
             <div class="w3-form-group">
               <label>Project Name</label>
               <input type="text" name="title" maxlength="100" required placeholder="Enter project name">
@@ -1702,6 +2176,8 @@
               <label>Description</label>
               <textarea name="description" rows="3" maxlength="250" placeholder="Optional project details"></textarea>
             </div>
+            <div class="w3-form-group"><label>Deadline</label><input type="date" name="deadline" id="projectFormDeadline"></div>
+            <div class="w3-form-group"><label>Assign employees to project</label><details class="project-employee-dropdown" id="createProjectEmployeeDropdown"><summary id="createProjectEmployeeDropdownButton">Search and select employees</summary><div class="project-employee-dropdown-panel"><input type="search" id="createProjectEmployeeSearch" placeholder="Search employees by name or email" autocomplete="off"><div class="project-employee-dropdown-options" id="createProjectEmployees" role="group" aria-label="Project employees"></div></div></details><small id="createProjectEmployeeSelection">Select employees who can receive tasks in this project.</small></div>
           </div>
           <div class="w3-modal-footer">
             <button type="button" class="w3-btn-cancel" id="cancelCreateProjectModal">Cancel</button>
@@ -1738,7 +2214,7 @@
             <div class="w3-form-group">
               <label>Assign Employee</label>
               <div class="employee-search-control">
-                <input type="search" name="employee" id="editTaskEmployeeSearch" placeholder="Search employees..." autocomplete="off" required>
+                <input type="search" name="task_assignee_search" id="editTaskEmployeeSearch" placeholder="Search employees..." autocomplete="off" autocapitalize="off" spellcheck="false" required data-form-type="other" data-lpignore="true" data-1p-ignore="true">
                 <div class="employee-search-results" id="editTaskEmployeeResults" role="listbox" hidden></div>
               </div>
             </div>
