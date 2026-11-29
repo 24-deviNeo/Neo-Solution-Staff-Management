@@ -46,8 +46,12 @@ try {
                 : (int)$existing['progress'])
     ];
     $updaterRole = trim((string)($_POST['updater_role'] ?? ''));
+    $attachmentOnlyUpdate = isset($_FILES['attachments'])
+        && !isset($_POST['title'], $_POST['project_id'], $_POST['description'], $_POST['status']);
     if ($updaterRole === 'employee' && isset($_POST['status'])) {
         $task = $store->updateTaskStatus($id, $task['status']);
+    } elseif ($attachmentOnlyUpdate) {
+        $task = $existing;
     } else {
         if ($task['project_id'] > 0 && $task['employee_user_id'] > 0) {
             $projectAssigneeIds = array_map(
@@ -63,7 +67,30 @@ try {
         $store->saveTask($task);
     }
 
-    if (!empty($_POST['status']) && $updaterRole !== 'admin') {
+    $files = $_FILES['attachments'] ?? null;
+    if ($files && is_array($files['name'] ?? null)) {
+        $allowedMimeTypes = ['image/jpeg', 'image/png', 'image/gif', 'image/webp', 'application/pdf'];
+        $uploadDirectory = __DIR__ . '/../../../uploads/task_attachments/';
+        if (!is_dir($uploadDirectory) && !mkdir($uploadDirectory, 0755, true) && !is_dir($uploadDirectory)) {
+            throw new RuntimeException('Unable to create the task attachment folder.');
+        }
+        foreach ($files['name'] as $index => $originalName) {
+            if (($files['error'][$index] ?? UPLOAD_ERR_NO_FILE) === UPLOAD_ERR_NO_FILE) continue;
+            if (($files['error'][$index] ?? UPLOAD_ERR_OK) !== UPLOAD_ERR_OK) throw new InvalidArgumentException('One of the selected files could not be uploaded.');
+            $fileSize = (int)($files['size'][$index] ?? 0);
+            if ($fileSize <= 0 || $fileSize > 10 * 1024 * 1024) throw new InvalidArgumentException('Each attachment must be no larger than 10 MB.');
+            $temporaryPath = (string)($files['tmp_name'][$index] ?? '');
+            $mimeType = (new finfo(FILEINFO_MIME_TYPE))->file($temporaryPath) ?: '';
+            if (!in_array($mimeType, $allowedMimeTypes, true)) throw new InvalidArgumentException('Attachments must be images or PDF files.');
+            $extension = strtolower(pathinfo((string)$originalName, PATHINFO_EXTENSION));
+            $storedName = bin2hex(random_bytes(16)) . ($extension ? '.' . $extension : '');
+            if (!move_uploaded_file($temporaryPath, $uploadDirectory . $storedName)) throw new RuntimeException('Unable to save a task attachment.');
+            $store->addTaskAttachment($id, basename((string)$originalName), $storedName, 'uploads/task_attachments/' . $storedName, $mimeType, $fileSize);
+        }
+        $task = $store->getTask($id) ?? $task;
+    }
+
+    if (!$attachmentOnlyUpdate && !empty($_POST['status']) && $updaterRole !== 'admin') {
         try {
             $notificationSaved = SystemNotifications::create(
                 'Task Status Updated: ' . $task['title'],
@@ -79,7 +106,7 @@ try {
             error_log('Unable to save task status notification for task ' . $id . ': ' . $notificationError->getMessage());
         }
     }
-    if ($task['assigned_to'] !== '' && $updaterRole !== 'employee') {
+    if (!$attachmentOnlyUpdate && $task['assigned_to'] !== '' && $updaterRole !== 'employee') {
         SystemNotifications::create(
             'Task Updated: ' . $task['title'],
             "Your task '" . $task['title'] . "' has been updated.",
