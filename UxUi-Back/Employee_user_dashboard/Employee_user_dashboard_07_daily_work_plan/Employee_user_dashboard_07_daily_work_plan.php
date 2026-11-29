@@ -166,6 +166,82 @@
   }
 
   /* Topbar */
+  #Employee_user_dashboard_07_daily_work_plan .topbar {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    height: 64px !important;
+    min-height: 64px !important;
+    max-height: 64px !important;
+    margin: 0 0 16px !important;
+    padding: 0 24px !important;
+    border-bottom: 1px solid #e2e8f0 !important;
+    background: #ffffff !important;
+    position: relative !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    z-index: 100 !important;
+    box-sizing: border-box !important;
+    gap: 12px !important;
+  }
+
+  #Employee_user_dashboard_07_daily_work_plan .topbar-left {
+    display: flex !important;
+    align-items: center !important;
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    gap: 8px !important;
+  }
+
+  #Employee_user_dashboard_07_daily_work_plan .topbar-left h2 {
+    min-width: 0 !important;
+    margin: 0 !important;
+    color: var(--navy, #14204d) !important;
+    font-size: 20px !important;
+    font-weight: 800 !important;
+    line-height: 1.2 !important;
+    letter-spacing: -0.3px !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+  }
+
+  #Employee_user_dashboard_07_daily_work_plan .topbar-right {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    flex: 0 0 auto !important;
+    min-width: 0 !important;
+    gap: 10px !important;
+  }
+
+  #Employee_user_dashboard_07_daily_work_plan .menu-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex: 0 0 auto !important;
+    width: 38px !important;
+    height: 38px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 10px !important;
+    background: #eef4ff !important;
+    color: var(--navy, #14204d) !important;
+    cursor: pointer !important;
+  }
+
+  #Employee_user_dashboard_07_daily_work_plan .menu-btn svg {
+    width: 20px !important;
+    height: 20px !important;
+  }
+
+  #Employee_user_dashboard_07_daily_work_plan .icon-btn,
+  #Employee_user_dashboard_07_daily_work_plan .admin-pill {
+    flex: 0 0 auto !important;
+  }
+
   .workplan-topbar {
     display: flex;
     align-items: center;
@@ -879,7 +955,11 @@
   @media (max-width: 900px) {
     #Employee_user_dashboard_07_daily_work_plan .topbar {
       gap: 10px;
-      padding: 12px 14px;
+      height: 58px !important;
+      min-height: 58px !important;
+      max-height: 58px !important;
+      padding: 0 12px !important;
+      margin-bottom: 16px !important;
     }
 
     #Employee_user_dashboard_07_daily_work_plan .topbar-left {
@@ -895,9 +975,19 @@
       font-size: 16px !important;
     }
 
+    #Employee_user_dashboard_07_daily_work_plan .menu-btn {
+      display: inline-flex !important;
+      width: 36px !important;
+      height: 36px !important;
+    }
+
     #Employee_user_dashboard_07_daily_work_plan .topbar-right {
       flex: 0 0 auto;
       gap: 8px;
+    }
+
+    #Employee_user_dashboard_07_daily_work_plan .admin-pill {
+      padding: 4px !important;
     }
 
     #Employee_user_dashboard_07_daily_work_plan .admin-pill span {
@@ -1160,8 +1250,8 @@
     }
 
     #Employee_user_dashboard_07_daily_work_plan .topbar {
-      padding-left: 0;
-      padding-right: 0;
+      padding-left: 10px !important;
+      padding-right: 10px !important;
     }
 
     #Employee_user_dashboard_07_daily_work_plan .workplan-step-card,
@@ -1525,14 +1615,14 @@
   <div class="workplan-container">
 
     <!-- Topbar -->
-    <div class="topbar">
+    <header class="topbar workplan-page-header" style="display:flex !important;">
       <div class="topbar-left">
         <button class="menu-btn" id="menuBtn_07" aria-label="Open menu" onclick="typeof openEmployeeSidebar === 'function' ? openEmployeeSidebar() : null">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M3 12h18"/><path d="M3 6h18"/><path d="M3 18h18"/>
           </svg>
         </button>
-        <h2>Daily Work Plan</h2>
+        <h2>Daily Work Plans</h2>
       </div>
 
       <div class="topbar-right">
@@ -1549,7 +1639,7 @@
           <span id="topEmpPlanName"><?php echo htmlspecialchars(!empty($logged_user_first_name) && $logged_user_first_name !== 'Guest' ? $logged_user_first_name : 'Employee'); ?></span>
         </div>
       </div>
-    </div>
+    </header>
 
     <!-- Main Navigation Tabs: Separate Views -->
     <div class="workplan-main-tabs">
