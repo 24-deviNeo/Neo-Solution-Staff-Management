@@ -33,7 +33,14 @@ $current_page = basename($_SERVER['PHP_SELF']);
            data-page="task_management"
            class="sidebar-link">
             <i class="fa-solid fa-clipboard-check"></i>
-            <span>Task Management</span>
+            <span>Project Management</span>
+        </a>
+
+        <a role="button" tabindex="0" onclick="if(typeof Super_Admin_user_dashboard_11_OPEN==='function'){ Super_Admin_user_dashboard_11_OPEN(); } else if(typeof Admin_user_dashboard_11_OPEN==='function'){ Admin_user_dashboard_11_OPEN(); } if(typeof closeAdminSidebar==='function'){ closeAdminSidebar(); }"
+           data-page="daily_work_plan"
+           class="sidebar-link">
+            <i class="fa-solid fa-list-check"></i>
+            <span>Daily Work Plans</span>
         </a>
 
         <!-- Staff Info Button: Opens Staff Info Hub Page -->
