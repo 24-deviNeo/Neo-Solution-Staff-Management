@@ -8,7 +8,7 @@
   .leave-main-wrapper {
     width: 100%;
     box-sizing: border-box;
-    padding: 0 20px 36px 20px;
+    padding: 0 0 36px 0;
   }
 
   /* Topbar */
@@ -21,13 +21,14 @@
   .topbar-left {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
   }
   .topbar h2 {
     font-size: 22px;
     font-weight: 800;
     color: #14204d;
     margin: 0;
+    letter-spacing: -0.3px;
   }
 
   .topbar-right {
@@ -47,8 +48,67 @@
     border: none;
     cursor: pointer;
     color: #14204d;
+    margin-right: 6px;
   }
-  .menu-btn svg { width: 20px; height: 20px; }
+  .topbar .menu-btn svg,
+  .menu-btn svg {
+    width: 20px !important;
+    height: 20px !important;
+    max-width: 20px !important;
+    max-height: 20px !important;
+    display: inline-block !important;
+  }
+
+  #Admin_user_dashboard_08_leave_requests .menu-btn {
+    width: 38px !important;
+    height: 38px !important;
+    min-width: 38px !important;
+    min-height: 38px !important;
+    max-width: 38px !important;
+    max-height: 38px !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  .icon-btn {
+    background: #eef2ff;
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    position: relative;
+  }
+  .icon-btn svg { width: 18px; height: 18px; color: #14204d; }
+
+  .admin-pill {
+    background: #eef2ff;
+    padding: 5px 14px 5px 5px;
+    border-radius: 999px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #14204d;
+    cursor: pointer;
+  }
+
+  .avatar {
+    width: 30px;
+    height: 30px;
+    background: #14204d;
+    color: #ffffff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11.5px;
+    font-weight: 700;
+  }
 
   /* Header & Filter Buttons */
   .header-row {

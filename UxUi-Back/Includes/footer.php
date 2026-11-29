@@ -7,7 +7,9 @@
        PAGE FOOTER (NATURAL SCROLL FLOW AT PAGE BOTTOM)
        ========================================================= */
     .erp-footer {
-        position: relative;
+        position: fixed;
+        bottom: 0;
+        left: 0;
         margin-left: 260px;
         width: calc(100% - 260px);
         margin-top: auto !important;
@@ -28,7 +30,17 @@
         transition: margin-left 0.3s ease, width 0.3s ease;
     }
 
+    /* Keep page content clear of the viewport-pinned footer. */
+    html:not(.app-view) body {
+        padding-bottom: 40px !important;
+    }
+
     body.admin-sidebar-hidden .erp-footer {
+        margin-left: 0 !important;
+        width: 100% !important;
+    }
+
+    body.employee-sidebar-hidden .erp-footer {
         margin-left: 0 !important;
         width: 100% !important;
     }
@@ -38,15 +50,6 @@
         align-items: center;
         gap: 10px;
         color: #cbd5e1;
-    }
-
-    .erp-footer__left .status-dot {
-        width: 8px;
-        height: 8px;
-        border-radius: 50%;
-        background: #10b981;
-        box-shadow: 0 0 8px #10b981;
-        display: inline-block;
     }
 
     .erp-footer__brand {
@@ -80,6 +83,18 @@
             gap: 6px;
             text-align: center;
         }
+
+        html:not(.app-view) body {
+            padding-bottom: 64px !important;
+        }
+    }
+
+    /* Keep the footer on mobile web; app view reserves space for its bottom navigation. */
+    @media (max-width: 900px) {
+        html.app-view body:has(.employee-bottom-nav) .erp-footer,
+        html.app-view body:has(.admin-bottom-nav) .erp-footer {
+            display: none !important;
+        }
     }
 
     @media print {
@@ -92,7 +107,6 @@
 <!-- ================= PAGE FOOTER ================= -->
 <footer class="erp-footer">
     <div class="erp-footer__left">
-        <span class="status-dot" title="System Online"></span>
         <span class="erp-footer__brand">NEO Solution</span>
         <span>© <span id="currentYear"><?php echo date('Y'); ?></span> • All Rights Reserved</span>
     </div>

@@ -335,7 +335,7 @@
     }
 
     #Employee_user_dashboard_04_documents .docs-container {
-      padding: 0 10px 64px !important;
+      padding: 0 0 64px !important;
     }
 
     #Employee_user_dashboard_04_documents .topbar {
@@ -505,8 +505,8 @@
 <div id="Employee_user_dashboard_04_documents" class="emp-main" style="display:none; padding:0;">
   <div class="docs-container" style="width:100%; box-sizing:border-box;">
 
-    <!-- Topbar -->
-    <div class="topbar">
+    <!-- Topbar (hidden to avoid duplicate headers) -->
+    <div class="topbar" style="display: none !important;">
       <div class="topbar-left">
         <button class="menu-btn" id="menuBtn_04" aria-label="Open menu" onclick="if(typeof openEmployeeSidebar==='function'){ openEmployeeSidebar(); }">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -982,6 +982,7 @@
       }
     });
   }
+  window.loadUploadedEmployeeDocs = loadUploadedEmployeeDocs;
 
   function previewDocFile(input, key) {
     if (!input.files || !input.files[0]) return;
@@ -1033,9 +1034,9 @@
 
   function saveEmployeeDoc(key, docType) {
     var formData = new FormData();
-    var empName = (typeof window.userProfileData !== 'undefined' && window.userProfileData.full_name) ? window.userProfileData.full_name : '';
-    var empId = (typeof window.userProfileData !== 'undefined' && window.userProfileData.employee_id_code) ? window.userProfileData.employee_id_code : 'EMP-001';
-    var currentUid = (typeof window.empSessionUserId !== 'undefined' && window.empSessionUserId > 0) ? window.empSessionUserId : 1;
+    var empName = (typeof window.userProfileData !== 'undefined' && window.userProfileData.full_name) ? window.userProfileData.full_name : (window.currentEmployeeName || '');
+    var empId = (typeof window.userProfileData !== 'undefined' && window.userProfileData.employee_id_code) ? window.userProfileData.employee_id_code : (window.currentEmployeeCode || '');
+    var currentUid = (typeof window.empSessionUserId !== 'undefined' && window.empSessionUserId > 0) ? window.empSessionUserId : 0;
 
     formData.append('doc_type', docType);
     formData.append('category', docType);
@@ -1043,7 +1044,7 @@
       formData.append('employee_name', empName);
       formData.append('employee', empName);
     }
-    formData.append('employee_id', empId);
+    if (empId) formData.append('employee_id', empId);
     formData.append('user_id', currentUid);
     if (window._pendingRequestId) {
       formData.append('request_id', window._pendingRequestId);
@@ -1133,7 +1134,7 @@
             window.loadEmpPendingDocRequests();
           }
 
-          alert(docType + ' saved and uploaded to database successfully!');
+          
         } else {
           alert('Upload failed: ' + (response.message || 'Error occurred.'));
           if (tag) {
@@ -1226,7 +1227,7 @@
           if (viewBtn) viewBtn.disabled = true;
           if (delBtn) delBtn.disabled = true;
 
-          alert(docType + ' deleted permanently from database.');
+          
         } else {
           if (delBtn) delBtn.disabled = false;
           alert('Delete failed: ' + (res.message || 'Error occurred.'));

@@ -8,6 +8,11 @@ if (!in_array($current_msg, $public_messages) && !is_logged_in()) {
     require_login();
 }
 
+if ($current_msg === 'User-Login-Successful' && is_logged_in()) {
+    header('Location: ' . get_dashboard_redirect_url());
+    exit;
+}
+
 $is_auth_page = true;
 $role_str = strtolower($_SESSION['user_role'] ?? '');
 $is_super_admin = (strpos($role_str, 'super') !== false || (isset($_SESSION['main_user_account_access_level_list_id']) && (int)$_SESSION['main_user_account_access_level_list_id'] === 1));
@@ -24,6 +29,7 @@ if (empty($target_dashboard_url)) {
         $target_dashboard_url = rtrim($home_page, '/') . '/UxUi/Employee_user_dashboard' . $online_offline_extention;
     }
 }
+
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -32,7 +38,7 @@ if (empty($target_dashboard_url)) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, nofollow">
-    <?php if (!empty($target_dashboard_url) && is_logged_in() && $current_msg !== 'Admin-Registration-Pending-Approval'): ?>
+    <?php if (!empty($target_dashboard_url) && is_logged_in() && $current_msg !== 'Admin-Registration-Pending-Approval' && $current_msg !== 'User-Login-Successful'): ?>
     <meta http-equiv="refresh" content="3;url=<?php echo htmlspecialchars($target_dashboard_url); ?>">
     <?php endif; ?>
     <link rel="icon" type="image/png" href="https://www.svgrepo.com/show/373594/favicon.svg">

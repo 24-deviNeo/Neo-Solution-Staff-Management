@@ -1,10 +1,12 @@
 <script type="text/javascript">
  function setSidebarActive(pageName) {
-   document.querySelectorAll('.wwjm-sidebar-nav-item, .sidebar-link').forEach(function(item){
+   document.querySelectorAll('.wwjm-sidebar-nav-item, .sidebar-link, .sidebar-sublink, .admin-bottom-nav-link').forEach(function(item){
      var isMatch = item.getAttribute('data-page') === pageName;
      item.classList.toggle('active', isMatch);
      item.classList.toggle('wwjm-sidebar-active', isMatch);
    });
+
+   sessionStorage.setItem('adminPortalActivePage', pageName);
  }
 
  function setSuperAdminDashboardSectionDisplay(id, displayValue) {
@@ -22,9 +24,11 @@ function Super_Admin_user_dashboard_close_all() {
  setSuperAdminDashboardSectionDisplay("Super_Admin_user_dashboard_05_departments", "none");
  setSuperAdminDashboardSectionDisplay("Super_Admin_user_dashboard_06_job_roles", "none");
  setSuperAdminDashboardSectionDisplay("Super_Admin_user_dashboard_07_task_management", "none");
+ setSuperAdminDashboardSectionDisplay("Super_Admin_user_dashboard_11_daily_work_plan", "none");
  setSuperAdminDashboardSectionDisplay("Super_Admin_user_dashboard_08_leave_requests", "none");
  setSuperAdminDashboardSectionDisplay("Super_Admin_user_dashboard_09_notifications", "none");
  setSuperAdminDashboardSectionDisplay("Super_Admin_user_dashboard_10_settings", "none");
+ setSuperAdminDashboardSectionDisplay("Super_Admin_user_dashboard_12_staff_info", "none");
 
  }
 
@@ -102,13 +106,25 @@ function Super_Admin_user_dashboard_06_OPEN() {
   }
 }
 
- function Super_Admin_user_dashboard_07_OPEN() {
+ function Super_Admin_user_dashboard_07_OPEN(statusFilter) {
   Super_Admin_user_dashboard_close_all();
   setSuperAdminDashboardSectionDisplay("Super_Admin_user_dashboard_07_task_management", "block");
   setSidebarActive('task_management');
+  var statusSelect = document.getElementById('taskStatusFilter');
+  if (statusSelect) {
+    statusSelect.value = statusFilter || 'All';
+    statusSelect.dispatchEvent(new Event('change', { bubbles: true }));
+  }
   if (typeof window.fetchAdminTasks === 'function') {
     window.fetchAdminTasks();
   }
+}
+
+function Super_Admin_user_dashboard_11_OPEN() {
+  Super_Admin_user_dashboard_close_all();
+  setSuperAdminDashboardSectionDisplay("Super_Admin_user_dashboard_11_daily_work_plan", "block");
+  setSidebarActive('daily_work_plan');
+  if (typeof window.fetchDailyWorkActivities === 'function') window.fetchDailyWorkActivities();
 }
 
  function Super_Admin_user_dashboard_08_OPEN() {
@@ -139,6 +155,34 @@ function Super_Admin_user_dashboard_10_OPEN() {
  }
 }
 
+function Super_Admin_user_dashboard_12_OPEN() {
+ Super_Admin_user_dashboard_close_all();
+ setSuperAdminDashboardSectionDisplay("Super_Admin_user_dashboard_12_staff_info", "block");
+ setSidebarActive('staff_info');
+}
+
+function Super_Admin_user_dashboard_restore_active_page() {
+  var pageOpeners = {
+    dashboard: Super_Admin_user_dashboard_01_OPEN,
+    employees: Super_Admin_user_dashboard_02_OPEN,
+    documents: Super_Admin_user_dashboard_03_OPEN,
+    bank_details: Super_Admin_user_dashboard_04_OPEN,
+    departments: Super_Admin_user_dashboard_05_OPEN,
+    job_roles: Super_Admin_user_dashboard_06_OPEN,
+    task_management: Super_Admin_user_dashboard_07_OPEN,
+    daily_work_plan: Super_Admin_user_dashboard_11_OPEN,
+    leave_requests: Super_Admin_user_dashboard_08_OPEN,
+    notifications: Super_Admin_user_dashboard_09_OPEN,
+    settings: Super_Admin_user_dashboard_10_OPEN,
+    staff_info: Super_Admin_user_dashboard_12_OPEN
+  };
+  var openPage = pageOpeners[sessionStorage.getItem('adminPortalActivePage')];
+  if (typeof openPage !== 'function') {
+    openPage = Super_Admin_user_dashboard_01_OPEN;
+  }
+  openPage();
+}
+
  
 // Backward compatibility bridge for sidebar & existing calls
 window.Admin_user_dashboard_close_all = Super_Admin_user_dashboard_close_all;
@@ -153,4 +197,5 @@ window.Admin_user_dashboard_07_OPEN = Super_Admin_user_dashboard_07_OPEN;
 window.Admin_user_dashboard_08_OPEN = Super_Admin_user_dashboard_08_OPEN;
 window.Admin_user_dashboard_09_OPEN = Super_Admin_user_dashboard_09_OPEN;
 window.Admin_user_dashboard_10_OPEN = Super_Admin_user_dashboard_10_OPEN;
+window.Admin_user_dashboard_12_OPEN = Super_Admin_user_dashboard_12_OPEN;
 </script>

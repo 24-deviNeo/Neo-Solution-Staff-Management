@@ -403,6 +403,12 @@
     #Employee_user_dashboard_05_bank_details {
       width: 100%;
       overflow-x: hidden;
+      padding: 0 !important;
+    }
+
+    #Employee_user_dashboard_05_bank_details .main {
+      padding-left: 0 !important;
+      padding-right: 0 !important;
     }
 
     #Employee_user_dashboard_05_bank_details .topbar {
@@ -573,8 +579,8 @@ $emp_session_uid  = isset($_SESSION['user_id']) ? (int)$_SESSION['user_id'] : 0;
 <div id="Employee_user_dashboard_05_bank_details" style="display:none;">
   <main class="main">
 
-    <!-- Standard Topbar -->
-    <div class="topbar">
+    <!-- Standard Topbar (hidden to avoid duplicate headers) -->
+    <div class="topbar" style="display: none !important;">
       <div class="topbar-left">
         <button class="menu-btn" id="menuBtn_05" aria-label="Open menu" onclick="typeof openEmployeeSidebar==='function'? openEmployeeSidebar() : null">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -1150,7 +1156,7 @@ $emp_session_uid  = isset($_SESSION['user_id']) ? (int)$_SESSION['user_id'] : 0;
           return;
         }
         window.closeEmpBankEditModal();
-        alert('Your bank account details were updated successfully!');
+        
         fetchEmployeeBankDetails();
       },
       error: function(xhr, status, error) {
@@ -1167,7 +1173,7 @@ $emp_session_uid  = isset($_SESSION['user_id']) ? (int)$_SESSION['user_id'] : 0;
           }
         } catch(e) {}
         window.closeEmpBankEditModal();
-        alert('Bank details updated successfully.');
+        
         fetchEmployeeBankDetails();
       }
     });

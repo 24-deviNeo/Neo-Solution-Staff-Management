@@ -9,7 +9,100 @@
     min-width: 0;
   }
 
+  /* Main Navigation Tabs (Separate Views) */
+  .workplan-main-tabs {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 22px;
+    border-bottom: 2px solid #e2e8f0;
+    padding-bottom: 0;
+    box-sizing: border-box;
+  }
+
+  .workplan-tab-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 20px;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: #64748b;
+    background: transparent;
+    border: none;
+    border-bottom: 3px solid transparent;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    margin-bottom: -2px;
+    border-radius: 8px 8px 0 0;
+    user-select: none;
+  }
+
+  .workplan-tab-btn i, .workplan-tab-btn svg {
+    font-size: 16px;
+    transition: transform 0.2s ease;
+  }
+
+  .workplan-tab-btn:hover {
+    color: #1e293b;
+    background: #f1f5f9;
+  }
+
+  .workplan-tab-btn.active {
+    color: #2563eb;
+    border-bottom-color: #2563eb;
+    background: #eff6ff;
+  }
+
+  .workplan-tab-btn.active i, .workplan-tab-btn.active svg {
+    color: #2563eb;
+    transform: scale(1.08);
+  }
+
+  .workplan-tab-badge {
+    padding: 2px 8px;
+    font-size: 11px;
+    font-weight: 800;
+    border-radius: 999px;
+    background: #e2e8f0;
+    color: #475569;
+  }
+
+  .workplan-tab-btn.active .workplan-tab-badge {
+    background: #2563eb;
+    color: #ffffff;
+  }
+
+  /* Step 2 Locked Overlay / State */
+  .step-2-card.locked {
+    position: relative;
+    opacity: 0.65;
+    pointer-events: none;
+    user-select: none;
+    filter: grayscale(0.2);
+  }
+
+  .step-locked-banner {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 16px;
+    background: #fffbeb;
+    border: 1.5px solid #fde68a;
+    border-radius: 10px;
+    margin-bottom: 14px;
+    color: #b45309;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .step-locked-banner svg {
+    flex-shrink: 0;
+    color: #d97706;
+  }
+
   @media (min-width: 901px) {
+    #Employee_user_dashboard_07_daily_work_plan .workplan-main-tabs,
     #Employee_user_dashboard_07_daily_work_plan .workplan-header-row,
     #Employee_user_dashboard_07_daily_work_plan .workplan-filters,
     #Employee_user_dashboard_07_daily_work_plan .workplan-tasks-grid,
@@ -22,6 +115,7 @@
   }
 
   @media (max-width: 900px) {
+    #Employee_user_dashboard_07_daily_work_plan .workplan-main-tabs,
     #Employee_user_dashboard_07_daily_work_plan .workplan-header-row,
     #Employee_user_dashboard_07_daily_work_plan .workplan-filters,
     #Employee_user_dashboard_07_daily_work_plan .workplan-tasks-grid,
@@ -30,6 +124,13 @@
       padding-left: 0 !important;
       padding-right: 0 !important;
       box-sizing: border-box;
+    }
+
+    .workplan-tab-btn {
+      padding: 10px 14px;
+      font-size: 13px;
+      flex: 1;
+      justify-content: center;
     }
   }
 
@@ -65,6 +166,82 @@
   }
 
   /* Topbar */
+  #Employee_user_dashboard_07_daily_work_plan .topbar {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    height: 64px !important;
+    min-height: 64px !important;
+    max-height: 64px !important;
+    margin: 0 0 16px !important;
+    padding: 0 24px !important;
+    border-bottom: 1px solid #e2e8f0 !important;
+    background: #ffffff !important;
+    position: relative !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    z-index: 100 !important;
+    box-sizing: border-box !important;
+    gap: 12px !important;
+  }
+
+  #Employee_user_dashboard_07_daily_work_plan .topbar-left {
+    display: flex !important;
+    align-items: center !important;
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    gap: 8px !important;
+  }
+
+  #Employee_user_dashboard_07_daily_work_plan .topbar-left h2 {
+    min-width: 0 !important;
+    margin: 0 !important;
+    color: var(--navy, #14204d) !important;
+    font-size: 20px !important;
+    font-weight: 800 !important;
+    line-height: 1.2 !important;
+    letter-spacing: -0.3px !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+  }
+
+  #Employee_user_dashboard_07_daily_work_plan .topbar-right {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    flex: 0 0 auto !important;
+    min-width: 0 !important;
+    gap: 10px !important;
+  }
+
+  #Employee_user_dashboard_07_daily_work_plan .menu-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex: 0 0 auto !important;
+    width: 38px !important;
+    height: 38px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 10px !important;
+    background: #eef4ff !important;
+    color: var(--navy, #14204d) !important;
+    cursor: pointer !important;
+  }
+
+  #Employee_user_dashboard_07_daily_work_plan .menu-btn svg {
+    width: 20px !important;
+    height: 20px !important;
+  }
+
+  #Employee_user_dashboard_07_daily_work_plan .icon-btn,
+  #Employee_user_dashboard_07_daily_work_plan .admin-pill {
+    flex: 0 0 auto !important;
+  }
+
   .workplan-topbar {
     display: flex;
     align-items: center;
@@ -188,11 +365,12 @@
     background: #ffffff;
     border: 1px solid #e2e8f0;
     border-radius: 999px;
-    padding: 10px 16px 10px 38px;
+    padding: 10px 16px 10px 38px !important;
     font-size: 13.5px;
     color: #1e293b;
     outline: none;
     box-sizing: border-box;
+    line-height: 1.25 !important;
     transition: border-color 0.2s;
   }
 
@@ -207,7 +385,28 @@
     flex: 1 1 auto;
   }
 
+  .filter-select-wrap {
+    position: relative;
+    flex: 0 1 170px;
+    min-width: 145px;
+  }
+
+  .filter-select-wrap::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: 15px;
+    width: 8px;
+    height: 8px;
+    border-right: 2px solid #64748b;
+    border-bottom: 2px solid #64748b;
+    transform: translateY(-70%) rotate(45deg);
+    pointer-events: none;
+  }
+
   .filter-pill-select {
+    display: block;
+    width: 100%;
     background: #ffffff;
     border: 1px solid #e2e8f0;
     border-radius: 999px;
@@ -218,10 +417,7 @@
     outline: none;
     cursor: pointer;
     appearance: none;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2364748b' stroke-width='2'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
-    background-repeat: no-repeat;
-    background-position: right 12px center;
-    background-size: 14px;
+    background-image: none !important;
   }
 
   /* Tasks Grid: 2 Columns on Desktop, 1 Column on Mobile */
@@ -478,6 +674,36 @@
     flex-wrap: wrap;
   }
 
+  .daily-plan-timestamps {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+  }
+
+  .daily-plan-timestamps > div {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+    padding: 10px 12px;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    background: #f8fafc;
+  }
+
+  .daily-plan-timestamps span {
+    color: #64748b;
+    font-size: 11px;
+    font-weight: 700;
+  }
+
+  .daily-plan-timestamps strong {
+    color: #14204d;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+  }
+
   .start-work-btn {
     border: 0;
     border-radius: 10px;
@@ -502,7 +728,7 @@
     background: #dcfce7;
     color: #15803d;
     border: 1px solid #bbf7d0;
-    cursor: default;
+    cursor: pointer;
     transform: none;
   }
 
@@ -729,7 +955,11 @@
   @media (max-width: 900px) {
     #Employee_user_dashboard_07_daily_work_plan .topbar {
       gap: 10px;
-      padding: 12px 14px;
+      height: 58px !important;
+      min-height: 58px !important;
+      max-height: 58px !important;
+      padding: 0 12px !important;
+      margin-bottom: 16px !important;
     }
 
     #Employee_user_dashboard_07_daily_work_plan .topbar-left {
@@ -745,9 +975,19 @@
       font-size: 16px !important;
     }
 
+    #Employee_user_dashboard_07_daily_work_plan .menu-btn {
+      display: inline-flex !important;
+      width: 36px !important;
+      height: 36px !important;
+    }
+
     #Employee_user_dashboard_07_daily_work_plan .topbar-right {
       flex: 0 0 auto;
       gap: 8px;
+    }
+
+    #Employee_user_dashboard_07_daily_work_plan .admin-pill {
+      padding: 4px !important;
     }
 
     #Employee_user_dashboard_07_daily_work_plan .admin-pill span {
@@ -789,6 +1029,10 @@
       justify-content: center;
     }
 
+    #Employee_user_dashboard_07_daily_work_plan .daily-plan-timestamps {
+      grid-template-columns: 1fr;
+    }
+
     #Employee_user_dashboard_07_daily_work_plan .daily-plan-status {
       width: 100%;
     }
@@ -797,6 +1041,38 @@
       flex-direction: column;
       align-items: stretch;
       gap: 10px;
+    }
+
+    #Employee_user_dashboard_07_daily_work_plan .shift-status-alert {
+      align-items: flex-start;
+      flex-wrap: wrap;
+      min-width: 0;
+      overflow-wrap: anywhere;
+      line-height: 1.45;
+    }
+
+    #Employee_user_dashboard_07_daily_work_plan .step-locked-banner {
+      align-items: flex-start;
+      padding: 10px 12px;
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    #Employee_user_dashboard_07_daily_work_plan .step-locked-banner span {
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    #Employee_user_dashboard_07_daily_work_plan .shift-status-alert > div {
+      flex: 1 1 100% !important;
+      min-width: 0;
+    }
+
+    #Employee_user_dashboard_07_daily_work_plan .shift-status-alert .shift-view-task-btn {
+      width: 100%;
+      margin-left: 0 !important;
+      justify-content: center;
+      white-space: normal;
     }
 
     #Employee_user_dashboard_07_daily_work_plan .shift-ctrls-row > div,
@@ -864,16 +1140,25 @@
     }
 
     #Employee_user_dashboard_07_daily_work_plan .filter-dropdowns-row .filter-pill-select {
-      flex: 1 1 0 !important;
-      width: 50% !important;
+      flex: 1 1 auto !important;
+      width: 100% !important;
       min-width: 0 !important;
       max-width: none !important;
       box-sizing: border-box !important;
-      padding: 10px 28px 10px 14px !important;
+      padding: 10px 42px 10px 14px !important;
       font-size: 13px !important;
-      background-position: right 10px center !important;
       text-overflow: ellipsis;
       white-space: nowrap;
+    }
+
+    #Employee_user_dashboard_07_daily_work_plan .filter-dropdowns-row .filter-select-wrap {
+      flex: 1 1 0 !important;
+      width: calc(50% - 4px) !important;
+      min-width: 0 !important;
+    }
+
+    #Employee_user_dashboard_07_daily_work_plan .filter-select-wrap::after {
+      right: 14px;
     }
 
     #Employee_user_dashboard_07_daily_work_plan .workplan-tasks-grid {
@@ -965,8 +1250,8 @@
     }
 
     #Employee_user_dashboard_07_daily_work_plan .topbar {
-      padding-left: 0;
-      padding-right: 0;
+      padding-left: 10px !important;
+      padding-right: 10px !important;
     }
 
     #Employee_user_dashboard_07_daily_work_plan .workplan-step-card,
@@ -1330,14 +1615,14 @@
   <div class="workplan-container">
 
     <!-- Topbar -->
-    <div class="topbar">
+    <header class="topbar workplan-page-header" style="display:flex !important;">
       <div class="topbar-left">
         <button class="menu-btn" id="menuBtn_07" aria-label="Open menu" onclick="typeof openEmployeeSidebar === 'function' ? openEmployeeSidebar() : null">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M3 12h18"/><path d="M3 6h18"/><path d="M3 18h18"/>
           </svg>
         </button>
-        <h2>Daily Work Plan</h2>
+        <h2>Daily Work Plans</h2>
       </div>
 
       <div class="topbar-right">
@@ -1354,193 +1639,234 @@
           <span id="topEmpPlanName"><?php echo htmlspecialchars(!empty($logged_user_first_name) && $logged_user_first_name !== 'Guest' ? $logged_user_first_name : 'Employee'); ?></span>
         </div>
       </div>
-    </div>
+    </header>
 
-    <!-- 1. My Assigned & Daily Tasks (Upper Section) -->
-    <div class="workplan-header-row">
-      <div class="workplan-head-left">
-        <h1>My Assigned & Daily Tasks</h1>
-        <p id="empActiveTasksCount">Loading tasks from database...</p>
-      </div>
-    </div>
-
-    <!-- Search Bar & Filters -->
-    <div class="workplan-filters">
-      <div class="search-pill-wrap">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="11" cy="11" r="8"/>
-          <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+    <!-- Main Navigation Tabs: Separate Views -->
+    <div class="workplan-main-tabs">
+      <button type="button" class="workplan-tab-btn active" id="tabBtnDailyPlan" onclick="switchWorkplanSectionTab('daily_plan')">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+          <polyline points="14 2 14 8 20 8"></polyline>
+          <line x1="16" y1="13" x2="8" y2="13"></line>
+          <line x1="16" y1="17" x2="8" y2="17"></line>
+          <polyline points="10 9 9 9 8 9"></polyline>
         </svg>
-        <input type="text" class="search-pill-input" id="workplanSearch" placeholder="Search tasks..." onkeyup="filterWorkplanTasks()">
-      </div>
+        <span>Daily Work Plan &amp; Updates</span>
+      </button>
 
-      <div class="filter-dropdowns-row">
-        <select class="filter-pill-select" id="workplanCategoryFilter" onchange="filterWorkplanTasks()">
-          <option value="all">All Modes</option>
-          <option value="Online">Online</option>
-          <option value="Onsite">Onsite</option>
-        </select>
-
-        <select class="filter-pill-select" id="workplanStatusFilter" onchange="filterWorkplanTasks()">
-          <option value="all">All Statuses</option>
-          <option value="Pending">Pending</option>
-          <option value="In Progress">In Progress</option>
-          <option value="Completed">Completed</option>
-        </select>
-      </div>
+      <button type="button" class="workplan-tab-btn" id="tabBtnAssignedTasks" onclick="switchWorkplanSectionTab('assigned_tasks')">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <path d="M9 11l3 3L22 4"></path>
+          <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+        </svg>
+        <span>Assigned Tasks &amp; Status Updates</span>
+        <span class="workplan-tab-badge" id="tabBadgeTaskCount">0</span>
+      </button>
     </div>
 
-    <!-- Tasks Grid / Cards List -->
-    <div class="workplan-tasks-grid" id="workplanTasksGrid">
-      <div style="text-align:center; padding: 40px 16px; color:#64748b; background:#fff; border-radius:16px; grid-column: 1 / -1; border:1px solid #e8eaf0;">
-        Loading your tasks...
+    <!-- SECTION A: Assigned Tasks View -->
+    <div id="sectionAssignedTasks" style="display: none;">
+      <!-- 1. My Assigned & Daily Tasks (Upper Section) -->
+      <div class="workplan-header-row">
+        <div class="workplan-head-left">
+          <h1>My Assigned Tasks</h1>
+          <p id="empActiveTasksCount">Loading tasks from database...</p>
+        </div>
       </div>
-    </div>
 
-    <!-- 2. Daily Shift Steps (Lower Section) -->
-    <div class="workplan-shift-title-row" style="margin: 28px 0 16px; padding-top: 20px; border-top: 1.5px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
-      <div>
-        <h2 style="font-size: 18px; font-weight: 800; color: var(--navy, #14204d); margin: 0 0 4px 0;">Daily Shift Plan &amp; Execution</h2>
-        <p style="font-size: 13px; color: var(--muted, #64748b); margin: 0; font-weight: 500;">Plan your shift tasks in the morning and submit your completed update at end-of-shift</p>
-      </div>
-    </div>
-
-    <div class="workplan-step-container">
-      
-      <section class="workplan-step-card step-1-card">
-        <div class="step-header-wrap">
-          <div class="step-title-group">
-            <span class="step-badge step-1">Step 1</span>
-            <h3>Plan Today's Work</h3>
-          </div>
-          <span id="morningPlanStatusBadge" class="shift-wrapup-badge pending">Shift Not Started</span>
-        </div>
-        <p class="step-subtext">Write down the tasks you plan to accomplish today. Click <b>Start Work</b> to activate your shift for the day.</p>
-        
-        <textarea id="dailyWorkPlanText" class="daily-plan-input" placeholder="Enter today's planned tasks:"></textarea>
-
-        <!-- Step 1 File Upload Section -->
-        <div class="workplan-upload-section" id="step1UploadSection">
-          <div class="workplan-upload-header">
-            <span class="upload-title">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
-              Plan Documents & Photos (Optional)
-            </span>
-            <span class="upload-hint">Upload task specs, reference docs, or photos (JPG, PNG, PDF, DOCX up to 15MB)</span>
-          </div>
-
-          <div class="workplan-dropzone" id="step1Dropzone" onclick="document.getElementById('step1FileInput').click()">
-            <input type="file" id="step1FileInput" multiple accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.csv,image/*" style="display:none;" onchange="handleStepFileSelect('step1', this.files)">
-            <div class="dropzone-content">
-              <div class="dropzone-icon">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-              </div>
-              <div class="dropzone-text">
-                <strong>Click to browse</strong> or drag &amp; drop plan documents &amp; photos here
-              </div>
-            </div>
-          </div>
-
-          <!-- Pending Files Tray -->
-          <div class="workplan-pending-tray" id="step1PendingTray" style="display:none;"></div>
-
-          <!-- Saved Attachments Gallery -->
-          <div class="workplan-saved-gallery" id="step1SavedGallery"></div>
-        </div>
-        
-        <div class="daily-plan-actions">
-          <button type="button" id="saveDailyPlanBtn" class="save-plan-btn">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
-            <span>Save Plan</span>
-          </button>
-          <button type="button" id="startWorkBtn" class="start-work-btn">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-            <span>Start Work — Active Today</span>
-          </button>
-          <span id="dailyPlanStatus" class="daily-plan-status"></span>
-        </div>
-      </section>
-
-      <section class="workplan-step-card step-2-card">
-        <div class="step-header-wrap">
-          <div class="step-title-group">
-            <span class="step-badge step-2">Step 2</span>
-            <h3>Update on Planned Work</h3>
-          </div>
-          <span class="shift-wrapup-badge" id="shiftStatusBadge"> Shift In Progress</span>
-        </div>
-        <p class="step-subtext">When ending your shift, review your plan below and provide an update on what was accomplished:</p>
-
-        <div class="plan-ref-box">
-          <div class="plan-ref-title">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-            Today's Plan:
-          </div>
-          <div id="morningPlanPreviewText" class="plan-ref-content">No plan entered yet. Write your plan in Step 1 above.</div>
+      <!-- Search Bar & Filters -->
+      <div class="workplan-filters">
+        <div class="search-pill-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"/>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          <input type="text" class="search-pill-input" id="workplanSearch" placeholder="Search tasks..." onkeyup="filterWorkplanTasks()">
         </div>
 
-        <label style="font-size:13px; font-weight:700; color:#334155; display:block; margin-bottom:6px;">
-          What did you complete from this plan?:
-        </label>
-        <textarea id="shiftEndNotes" class="daily-plan-input" placeholder="Write what you finished from the morning plan, what remains pending, or any end-of-shift notes..."></textarea>
-
-        <!-- Step 2 File Upload Section -->
-        <div class="workplan-upload-section" id="step2UploadSection">
-          <div class="workplan-upload-header">
-            <span class="upload-title">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
-              Work Proof, Photos &amp; Documents (Optional)
-            </span>
-            <span class="upload-hint">Upload completed work proof photos, receipts, or summary PDFs</span>
-          </div>
-
-          <div class="workplan-dropzone" id="step2Dropzone" onclick="document.getElementById('step2FileInput').click()">
-            <input type="file" id="step2FileInput" multiple accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.csv,image/*" style="display:none;" onchange="handleStepFileSelect('step2', this.files)">
-            <div class="dropzone-content">
-              <div class="dropzone-icon">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-              </div>
-              <div class="dropzone-text">
-                <strong>Click to browse</strong> or drag &amp; drop proof photos &amp; completion documents here
-              </div>
-            </div>
-          </div>
-
-          <!-- Pending Files Tray -->
-          <div class="workplan-pending-tray" id="step2PendingTray" style="display:none;"></div>
-
-          <!-- Saved Attachments Gallery -->
-          <div class="workplan-saved-gallery" id="step2SavedGallery"></div>
-        </div>
-
-        <div class="shift-ctrls-row">
-          <div style="display: flex; align-items: center; gap: 8px;">
-            <label style="font-size: 13px; font-weight: 700; color: #334155;">Work Status:</label>
-            <select id="shiftEndTaskStatus" class="filter-pill-select" style="min-width: 150px; font-weight: 700;">
-              <option value="Completed" selected>Completed</option>
-              <option value="Pending">Pending</option>
+        <div class="filter-dropdowns-row">
+          <div class="filter-select-wrap">
+            <select class="filter-pill-select" id="workplanCategoryFilter" onchange="filterWorkplanTasks()">
+              <option value="all">All Modes</option>
+              <option value="Online">Online</option>
+              <option value="Onsite">Onsite</option>
             </select>
           </div>
 
-          <button type="button" id="submitShiftEndBtn" class="shift-end-submit-btn">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
-              <polyline points="22 4 12 14.01 9 11.01"/>
-            </svg>
-            <span>Submit Update</span>
-          </button>
-
-          <button type="button" id="viewShiftTaskBtn" class="shift-view-task-btn" style="display: none;" onclick="openShiftWorkTaskModal()">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
-            </svg>
-            <span>View Task</span>
-          </button>
+          <div class="filter-select-wrap">
+            <select class="filter-pill-select" id="workplanStatusFilter" onchange="filterWorkplanTasks()">
+              <option value="all">All Statuses</option>
+              <option value="Pending">Pending</option>
+              <option value="In Progress">In Progress</option>
+              <option value="Completed">Completed</option>
+            </select>
+          </div>
         </div>
+      </div>
 
-        <div id="shiftEndStatusMsg" class="shift-status-alert success" style="display: none;"></div>
-      </section>
+      <!-- Tasks Grid / Cards List -->
+      <div class="workplan-tasks-grid" id="workplanTasksGrid">
+        <div style="text-align:center; padding: 40px 16px; color:#64748b; background:#fff; border-radius:16px; grid-column: 1 / -1; border:1px solid #e8eaf0;">
+          Loading your tasks...
+        </div>
+      </div>
+    </div>
 
+    <!-- SECTION B: Daily Work Plan & Updates View -->
+    <div id="sectionDailyWorkPlan">
+      <!-- 2. Daily Shift Steps (Lower Section) -->
+      <div class="workplan-shift-title-row" style="margin: 0 0 16px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
+        <!-- <div>
+          <h2 style="font-size: 18px; font-weight: 800; color: var(--navy, #14204d); margin: 0 0 4px 0;">Daily Shift Plan &amp; Execution</h2>
+          <p style="font-size: 13px; color: var(--muted, #64748b); margin: 0; font-weight: 500;">Plan your shift tasks in the morning (editable during the day) and submit your completed update at end-of-shift</p>
+        </div> -->
+      </div>
+
+      <div class="workplan-step-container">
+        
+        <section class="workplan-step-card step-1-card">
+          <div class="step-header-wrap">
+            <div class="step-title-group">
+              <span class="step-badge step-1">Step 1</span>
+              <h3>Plan Today's Work</h3>
+            </div>
+            <span id="morningPlanStatusBadge" class="shift-wrapup-badge pending">Shift Not Started</span>
+          </div>
+          
+          <textarea id="dailyWorkPlanText" class="daily-plan-input" placeholder="Enter today's planned tasks:"></textarea>
+
+          <!-- Step 1 File Upload Section -->
+          <div class="workplan-upload-section" id="step1UploadSection">
+            <div class="workplan-upload-header">
+              <span class="upload-title">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+                Plan Documents & Photos (Optional)
+              </span>
+              <span class="upload-hint">Upload task specs, reference docs, or photos (JPG, PNG, PDF, DOCX up to 15MB)</span>
+            </div>
+
+            <div class="workplan-dropzone" id="step1Dropzone" onclick="document.getElementById('step1FileInput').click()">
+              <input type="file" id="step1FileInput" multiple accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.csv,image/*" style="display:none;" onchange="handleStepFileSelect('step1', this.files)">
+              <div class="dropzone-content">
+                <div class="dropzone-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                </div>
+                <div class="dropzone-text">
+                  <strong>Click to browse</strong> or drag &amp; drop plan documents &amp; photos here
+                </div>
+              </div>
+            </div>
+
+            <!-- Pending Files Tray -->
+            <div class="workplan-pending-tray" id="step1PendingTray" style="display:none;"></div>
+
+            <!-- Saved Attachments Gallery -->
+            <div class="workplan-saved-gallery" id="step1SavedGallery"></div>
+          </div>
+          
+          <div class="daily-plan-actions">
+            <button type="button" id="saveDailyPlanBtn" class="save-plan-btn">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+              <span id="savePlanBtnText">Save Plan</span>
+            </button>
+            <button type="button" id="startWorkBtn" class="start-work-btn">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <span>Submit Plan &amp; Start Work</span>
+            </button>
+            <span id="dailyPlanStatus" class="daily-plan-status"></span>
+          </div>
+          <div class="daily-plan-timestamps" id="dailyPlanTimestamps" style="display:none;">
+            <div><span>Plan first submitted</span><strong id="dailyPlanSubmittedAt">—</strong></div>
+            <div><span>Work update submitted</span><strong id="dailyWorkUpdateSubmittedAt">—</strong></div>
+          </div>
+        </section>
+
+        <!-- Step 2: Hidden completely until Step 1 plan is submitted -->
+        <section class="workplan-step-card step-2-card" id="step2CardContainer" style="display: none;">
+          <div class="step-header-wrap">
+            <div class="step-title-group">
+              <span class="step-badge step-2">Step 2</span>
+              <h3>Update on Planned Work</h3>
+            </div>
+            <span class="shift-wrapup-badge" id="shiftStatusBadge">Shift Not Started</span>
+          </div>
+
+          <!-- Lock message if plan not submitted yet -->
+          <div class="step-locked-banner" id="step2LockedBanner">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+            <span>Please submit your daily work plan in Step 1 first to unlock shift update submission.</span>
+          </div>
+
+          <div id="step2ActiveContent">
+            <p class="step-subtext">When ending your shift, review your plan below and provide an update on what was accomplished:</p>
+
+            <div class="plan-ref-box">
+              <div class="plan-ref-title">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                Today's Plan:
+              </div>
+              <div id="morningPlanPreviewText" class="plan-ref-content">No plan entered yet. Write your plan in Step 1 above.</div>
+            </div>
+
+            <label style="font-size:13px; font-weight:700; color:#334155; display:block; margin-bottom:6px;">
+              What did you complete from this plan?:
+            </label>
+            <textarea id="shiftEndNotes" class="daily-plan-input" placeholder="Write what you finished from the morning plan, what remains pending, or any end-of-shift notes..."></textarea>
+
+            <!-- Step 2 File Upload Section -->
+            <div class="workplan-upload-section" id="step2UploadSection">
+              <div class="workplan-upload-header">
+                <span class="upload-title">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                  Work Proof, Photos &amp; Documents (Optional)
+                </span>
+                <span class="upload-hint">Upload completed work proof photos, receipts, or summary PDFs</span>
+              </div>
+
+              <div class="workplan-dropzone" id="step2Dropzone" onclick="document.getElementById('step2FileInput').click()">
+                <input type="file" id="step2FileInput" multiple accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.csv,image/*" style="display:none;" onchange="handleStepFileSelect('step2', this.files)">
+                <div class="dropzone-content">
+                  <div class="dropzone-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                  </div>
+                  <div class="dropzone-text">
+                    <strong>Click to browse</strong> or drag &amp; drop proof photos &amp; completion documents here
+                  </div>
+                </div>
+              </div>
+
+              <!-- Pending Files Tray -->
+              <div class="workplan-pending-tray" id="step2PendingTray" style="display:none;"></div>
+
+              <!-- Saved Attachments Gallery -->
+              <div class="workplan-saved-gallery" id="step2SavedGallery"></div>
+            </div>
+
+            <div class="shift-ctrls-row">
+              <button type="button" id="submitShiftEndBtn" class="shift-end-submit-btn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                  <polyline points="22 4 12 14.01 9 11.01"/>
+                </svg>
+                <span>Submit Update</span>
+              </button>
+
+              <button type="button" id="viewShiftTaskBtn" class="shift-view-task-btn" style="display: none;" onclick="openShiftWorkTaskModal()">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
+                </svg>
+                <span>View Task</span>
+              </button>
+            </div>
+
+            <div id="shiftEndStatusMsg" class="shift-status-alert success" style="display: none;"></div>
+          </div>
+        </section>
+
+      </div>
     </div>
 
   </div>
@@ -1617,6 +1943,26 @@
 (function () {
   let employeeTasks = [];
 
+  // Tab switching between Daily Work Plan and Assigned Tasks
+  window.switchWorkplanSectionTab = function (tab) {
+    const tabDaily = document.getElementById('tabBtnDailyPlan');
+    const tabTasks = document.getElementById('tabBtnAssignedTasks');
+    const secDaily = document.getElementById('sectionDailyWorkPlan');
+    const secTasks = document.getElementById('sectionAssignedTasks');
+
+    if (tab === 'assigned_tasks') {
+      if (tabTasks) tabTasks.classList.add('active');
+      if (tabDaily) tabDaily.classList.remove('active');
+      if (secTasks) secTasks.style.display = 'block';
+      if (secDaily) secDaily.style.display = 'none';
+    } else {
+      if (tabDaily) tabDaily.classList.add('active');
+      if (tabTasks) tabTasks.classList.remove('active');
+      if (secDaily) secDaily.style.display = 'block';
+      if (secTasks) secTasks.style.display = 'none';
+    }
+  };
+
   const dailyPlanUrl = () => (typeof window.pth !== 'undefined' ? window.pth : '../') + 'UxUi-Back/Employee/daily_work_plan/daily_work_plan.php';
   const planText = document.getElementById('dailyWorkPlanText');
   const planStatus = document.getElementById('dailyPlanStatus');
@@ -1626,10 +1972,60 @@
   const morningStatusBadge = document.getElementById('morningPlanStatusBadge');
 
   const shiftEndNotes = document.getElementById('shiftEndNotes');
-  const shiftEndTaskStatus = document.getElementById('shiftEndTaskStatus');
   const submitShiftEndBtn = document.getElementById('submitShiftEndBtn');
   const shiftEndStatusMsg = document.getElementById('shiftEndStatusMsg');
   const shiftStatusBadge = document.getElementById('shiftStatusBadge');
+  const step2CardContainer = document.getElementById('step2CardContainer');
+  const step2LockedBanner = document.getElementById('step2LockedBanner');
+  const step2ActiveContent = document.getElementById('step2ActiveContent');
+  let dailyWorkPlanSubmitted = false;
+
+  function formatPlanDateTime(value) {
+    const raw = String(value || '').trim();
+    if (!raw) return '—';
+    const parts = raw.replace('T', ' ').split(' ');
+    const time = parts[1] ? formatTimeStr(parts[0] && parts[1] ? parts.join(' ') : parts[1]) : '';
+    return [parts[0], time].filter(Boolean).join(' · ');
+  }
+
+  function renderDailyPlanTimestamps(data) {
+    const wrap = document.getElementById('dailyPlanTimestamps');
+    const submittedAt = document.getElementById('dailyPlanSubmittedAt');
+    const updateAt = document.getElementById('dailyWorkUpdateSubmittedAt');
+    if (submittedAt) submittedAt.textContent = formatPlanDateTime(data?.started_at);
+    if (updateAt) updateAt.textContent = formatPlanDateTime(data?.shift_ended_at);
+    if (wrap) wrap.style.display = data?.started_at ? 'grid' : 'none';
+  }
+
+  // Keep the update section locked until the plan is submitted with Start Work.
+  function setStep2LockedState(isLocked) {
+    if (step2CardContainer) {
+      step2CardContainer.style.display = isLocked ? 'none' : 'block';
+      step2CardContainer.classList.toggle('locked', isLocked);
+    }
+    if (step2LockedBanner) {
+      step2LockedBanner.style.display = isLocked ? 'flex' : 'none';
+    }
+    if (step2ActiveContent) {
+      step2ActiveContent.style.display = isLocked ? 'none' : 'block';
+    }
+    if (shiftEndNotes) {
+      shiftEndNotes.disabled = isLocked;
+    }
+    if (submitShiftEndBtn) {
+      submitShiftEndBtn.disabled = isLocked;
+    }
+  }
+
+  function clearPlanStatusWhileEditing() {
+    if (planStatus) {
+      planStatus.textContent = '';
+      planStatus.style.color = '';
+    }
+  }
+
+  planText?.addEventListener('input', clearPlanStatusWhileEditing);
+  document.getElementById('step1FileInput')?.addEventListener('change', clearPlanStatusWhileEditing);
 
   function escapeHtml(str) {
     return (str || '').toString().replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' })[m]);
@@ -1906,11 +2302,14 @@
       .then(res => res.json())
       .then(res => {
         if (!res.data) {
+          dailyWorkPlanSubmitted = false;
+          renderDailyPlanTimestamps(null);
           updatePlanPreviewText('');
           currentPlanAttachments = [];
           currentShiftAttachments = [];
           renderSavedGallery('step1', []);
           renderSavedGallery('step2', []);
+          setStep2LockedState(true);
           if (morningStatusBadge) {
             morningStatusBadge.className = 'shift-wrapup-badge pending';
             morningStatusBadge.textContent = '⚪ Shift Not Started';
@@ -1919,11 +2318,16 @@
             shiftStatusBadge.className = 'shift-wrapup-badge';
             shiftStatusBadge.textContent = '⏳ Shift Not Started';
           }
+          const saveBtnTextEl = document.getElementById('savePlanBtnText');
+          if (saveBtnTextEl) saveBtnTextEl.textContent = 'Save Plan';
           return;
         }
 
         const currentPlan = res.data.plan_text || '';
-        if (planText) planText.value = currentPlan;
+        if (planText) {
+          planText.value = currentPlan;
+          planText.readOnly = false; // Always editable throughout the day
+        }
         updatePlanPreviewText(currentPlan);
 
         currentPlanAttachments = res.data.plan_attachments || [];
@@ -1931,10 +2335,23 @@
         renderSavedGallery('step1', currentPlanAttachments);
         renderSavedGallery('step2', currentShiftAttachments);
 
+        // A saved/submitted plan is required before shift updates can be sent.
+        const planStatus = String(res.data.status || '').toLowerCase();
+        dailyWorkPlanSubmitted = !!currentPlan.trim() && ['active', 'completed'].includes(planStatus);
+        renderDailyPlanTimestamps(res.data);
+        setStep2LockedState(!dailyWorkPlanSubmitted);
+
+        const saveBtnTextEl = document.getElementById('savePlanBtnText');
+        if (saveBtnTextEl) {
+          saveBtnTextEl.textContent = dailyWorkPlanSubmitted ? 'Update Plan' : 'Save Plan';
+        }
+
         if (res.data.started_at && startWorkBtn) {
-          startWorkBtn.textContent = 'Active Today';
+          const startWorkLabel = startWorkBtn.querySelector('span');
+          if (startWorkLabel) startWorkLabel.textContent = 'Update & Submit Plan';
           startWorkBtn.classList.add('active');
-          startWorkBtn.disabled = true;
+          startWorkBtn.disabled = false; // Allow re-saving or updating plan
+          startWorkBtn.title = 'Shift is active. You can continue updating your plan throughout the day.';
           if (morningStatusBadge) {
             morningStatusBadge.className = 'shift-wrapup-badge completed';
             morningStatusBadge.innerHTML = '🟢 Active Shift (' + formatTimeStr(res.data.started_at) + ')';
@@ -1952,10 +2369,6 @@
         if (shiftEndNotes && res.data.evening_update) {
           shiftEndNotes.value = res.data.evening_update;
         }
-        if (shiftEndTaskStatus && res.data.task_status) {
-          shiftEndTaskStatus.value = res.data.task_status;
-        }
-
         if (res.data.task_id && viewShiftTaskBtn) {
           viewShiftTaskBtn.style.display = 'inline-flex';
           viewShiftTaskBtn.setAttribute('data-task-id', res.data.task_id);
@@ -1965,20 +2378,19 @@
 
         if (res.data.shift_ended_at) {
           const endedTime = formatTimeStr(res.data.shift_ended_at);
-          const stVal = res.data.task_status || 'Completed';
           if (viewShiftTaskBtn) {
             viewShiftTaskBtn.style.display = 'inline-flex';
             if (res.data.task_id) viewShiftTaskBtn.setAttribute('data-task-id', res.data.task_id);
           }
           if (shiftStatusBadge) {
-            shiftStatusBadge.textContent = `Shift Ended (${endedTime})`;
-            shiftStatusBadge.className = 'shift-wrapup-badge ' + (stVal === 'Completed' ? 'completed' : 'pending');
+            shiftStatusBadge.textContent = `Shift update submitted at ${endedTime}`;
+            shiftStatusBadge.className = 'shift-wrapup-badge completed';
           }
           if (shiftEndStatusMsg) {
             shiftEndStatusMsg.style.display = 'flex';
             shiftEndStatusMsg.className = 'shift-status-alert success';
             shiftEndStatusMsg.innerHTML = `
-              <div style="flex:1;">Shift ended at <b>${endedTime}</b> (Status: <b>${stVal}</b> — Synced to Tasks)</div>
+            <div style="flex:1;">Shift update submitted at <b>${endedTime}</b>.</div>
               <button type="button" class="shift-view-task-btn" style="padding: 6px 14px; font-size: 12px; margin-left: auto;" onclick="openShiftWorkTaskModal()">
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
                 <span>View Task</span>
@@ -2016,6 +2428,10 @@
       .then(res => {
         if (res.status !== 'success') throw new Error(res.message || 'Unable to save plan');
 
+        const savedPlanStatus = String(res.data?.status || '').toLowerCase();
+        dailyWorkPlanSubmitted = startWork || ['active', 'completed'].includes(savedPlanStatus);
+        renderDailyPlanTimestamps(res.data);
+
         step1SelectedFiles = [];
         renderPendingTray('step1');
         const fileInp = document.getElementById('step1FileInput');
@@ -2026,17 +2442,28 @@
         }
         if (planStatus) {
           planStatus.style.color = '#15803d';
-          planStatus.textContent = startWork ? 'Work started! You are active today.' : 'Daily plan saved.';
+          planStatus.textContent = startWork
+            ? 'Daily work plan submitted successfully. You can now add your work update.'
+            : dailyWorkPlanSubmitted
+              ? 'Plan changes saved. Submit the plan to confirm them.'
+              : 'Daily plan saved. Submit Plan & Start Work to unlock the work update.';
         }
+        // Saving keeps the update locked; only Start Work submits the plan.
+        setStep2LockedState(!dailyWorkPlanSubmitted);
+
+        const saveBtnTextEl = document.getElementById('savePlanBtnText');
+        if (saveBtnTextEl) saveBtnTextEl.textContent = 'Update Plan';
+
         if (startWorkBtn && startWork) {
-          startWorkBtn.textContent = 'Active Today';
+          const startWorkLabel = startWorkBtn.querySelector('span');
+          if (startWorkLabel) startWorkLabel.textContent = 'Update & Submit Plan';
           startWorkBtn.classList.add('active');
-          startWorkBtn.disabled = true;
+          startWorkBtn.disabled = false; // Still allows updating
           if (morningStatusBadge) {
             morningStatusBadge.className = 'shift-wrapup-badge completed';
             morningStatusBadge.innerHTML = '🟢 Active Shift Today';
           }
-          if (shiftStatusBadge) {
+          if (shiftStatusBadge && !res.data?.shift_ended_at) {
             shiftStatusBadge.className = 'shift-wrapup-badge';
             shiftStatusBadge.textContent = '⏳ Shift In Progress';
           }
@@ -2051,14 +2478,22 @@
   }
 
   function submitShiftEndUpdate() {
-    const notes = (shiftEndNotes?.value || '').trim();
-    const statusVal = shiftEndTaskStatus?.value || 'Completed';
+    if (!dailyWorkPlanSubmitted) {
+      if (planStatus) {
+        planStatus.style.color = '#dc2626';
+        planStatus.textContent = 'Submit your daily work plan before sending a shift update.';
+      }
+      setStep2LockedState(true);
+      return;
+    }
 
-    if (!notes && !(planText?.value || '').trim()) {
+    const notes = (shiftEndNotes?.value || '').trim();
+
+    if (!notes) {
       if (shiftEndStatusMsg) {
         shiftEndStatusMsg.style.display = 'flex';
         shiftEndStatusMsg.className = 'shift-status-alert error';
-        shiftEndStatusMsg.textContent = 'Please enter your shift update notes first.';
+        shiftEndStatusMsg.textContent = 'Please enter your work update notes before submitting the shift.';
       }
       return;
     }
@@ -2071,7 +2506,6 @@
     const body = new FormData();
     body.append('action', 'shift_end_update');
     body.append('evening_update', notes);
-    body.append('task_status', statusVal);
     step2SelectedFiles.forEach(f => {
       body.append('shift_files[]', f);
     });
@@ -2095,6 +2529,7 @@
           currentShiftAttachments = res.data.shift_attachments;
           renderSavedGallery('step2', currentShiftAttachments);
         }
+        renderDailyPlanTimestamps(res.data);
 
         const viewShiftTaskBtn = document.getElementById('viewShiftTaskBtn');
         if (viewShiftTaskBtn) {
@@ -2106,7 +2541,7 @@
           shiftEndStatusMsg.style.display = 'flex';
           shiftEndStatusMsg.className = 'shift-status-alert success';
           shiftEndStatusMsg.innerHTML = `
-            <div style="flex:1;">🎉 <b>${res.message}</b> Added to your tasks as <b>${statusVal}</b>!</div>
+            <div style="flex:1;">🎉 <b>${res.message}</b> Your work update has been recorded.</div>
             <button type="button" class="shift-view-task-btn" style="padding: 6px 14px; font-size: 12px; margin-left: auto;" onclick="openShiftWorkTaskModal()">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
               <span>View Task</span>
@@ -2115,8 +2550,9 @@
         }
 
         if (shiftStatusBadge) {
-          shiftStatusBadge.textContent = 'Shift Ended (' + statusVal + ')';
-          shiftStatusBadge.className = 'shift-wrapup-badge ' + (statusVal === 'Completed' ? 'completed' : 'pending');
+          const submittedAt = res.data?.shift_ended_at ? formatTimeStr(res.data.shift_ended_at) : formatTimeStr(new Date().toISOString().replace('T', ' '));
+          shiftStatusBadge.textContent = 'Shift update submitted at ' + submittedAt;
+          shiftStatusBadge.className = 'shift-wrapup-badge completed';
         }
 
         // Immediately reload task list below
@@ -2253,9 +2689,14 @@
       || (document.getElementById('empSidebarName') && document.getElementById('empSidebarName').textContent.trim()) 
       || (document.getElementById('dashTopEmpName') && document.getElementById('dashTopEmpName').textContent.trim()) 
       || '';
+    const employeeUserId = Number(window.userProfileData?.user_id || window.empSessionUserId || 0);
+    const params = new URLSearchParams();
+    if (employeeUserId > 0) params.set('employee_user_id', String(employeeUserId));
     if (empName && empName !== 'Loading...' && empName !== 'Employee') {
-      fetchUrl += '?employee=' + encodeURIComponent(empName);
+      params.set('employee', empName);
     }
+    const query = params.toString();
+    if (query) fetchUrl += '?' + query;
 
     fetch(fetchUrl)
       .then(res => res.json())
@@ -2291,6 +2732,11 @@
 
     if (countEl) {
       countEl.textContent = `${filtered.length} active task${filtered.length === 1 ? '' : 's'}`;
+    }
+
+    const tabBadge = document.getElementById('tabBadgeTaskCount');
+    if (tabBadge) {
+      tabBadge.textContent = employeeTasks.length;
     }
 
     if (filtered.length === 0) {
@@ -2362,13 +2808,21 @@
     formData.append('updater_role', 'employee');
 
     fetch(updateUrl, { method: 'POST', body: formData })
-      .then(res => res.json())
-      .then(res => {
-        if (res.status === 'success') {
-          window.fetchEmployeeWorkplanTasks();
+      .then(async res => {
+        const result = await res.json();
+        if (!res.ok || result.status !== 'success') {
+          throw new Error(result.message || 'Unable to update the task.');
         }
+        return result;
       })
-      .catch(() => window.fetchEmployeeWorkplanTasks());
+      .then(res => {
+        window.fetchEmployeeWorkplanTasks();
+      })
+      .catch(error => {
+        console.error('Unable to update task status:', error);
+        window.alert(error.message || 'Unable to update the task. Please try again.');
+        window.fetchEmployeeWorkplanTasks();
+      });
   };
 
   window.setWorkplanView = function (view, btn) {

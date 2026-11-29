@@ -32,29 +32,29 @@ $safeEmail = addslashes($userEmail);
 $profile = null;
 
 try {
-    // 1. Try to find in employee_profiles table
-    $whereClauses = [];
-    if (!empty($safeEmail)) {
-        $whereClauses[] = "(`email` != '' AND `email` = '{$safeEmail}')";
+    // Resolve the profile by account identity before using the profile-row id.
+    $p = null;
+    $profileUserIds = array_values(array_unique(array_filter([$userId, $mainUserId])));
+    foreach ($profileUserIds as $profileUserId) {
+        $c = $conn->query("SELECT * FROM `employee_profiles` WHERE `user_id` = '{$profileUserId}' ORDER BY `id` DESC LIMIT 1");
+        if ($c && $c->num_rows > 0) $p = $c->fetch_assoc();
+        if ($p) break;
     }
-    if ($empProfileId > 0) {
-        $whereClauses[] = "`id` = '{$empProfileId}'";
+    if (!$p && !empty($safeEmail)) {
+        $c = $conn->query("SELECT * FROM `employee_profiles` WHERE `email` = '{$safeEmail}' ORDER BY `id` DESC LIMIT 1");
+        if ($c && $c->num_rows > 0) $p = $c->fetch_assoc();
     }
-    if (!empty($_SESSION['employee_id_code'])) {
+    if (!$p && $empProfileId > 0) {
+        $c = $conn->query("SELECT * FROM `employee_profiles` WHERE `id` = '{$empProfileId}' LIMIT 1");
+        if ($c && $c->num_rows > 0) $p = $c->fetch_assoc();
+    }
+    if (!$p && !empty($_SESSION['employee_id_code'])) {
         $safeCode = addslashes((string)$_SESSION['employee_id_code']);
-        $whereClauses[] = "`employee_id_code` = '{$safeCode}'";
-    }
-    if ($mainUserId > 0) {
-        $whereClauses[] = "(`user_id` = '{$mainUserId}'" . (!empty($safeEmail) ? " AND (`email` = '' OR `email` IS NULL OR `email` = '{$safeEmail}')" : "") . ")";
-    } elseif ($userId > 0) {
-        $whereClauses[] = "(`user_id` = '{$userId}'" . (!empty($safeEmail) ? " AND (`email` = '' OR `email` IS NULL OR `email` = '{$safeEmail}')" : "") . ")";
+        $c = $conn->query("SELECT * FROM `employee_profiles` WHERE `employee_id_code` = '{$safeCode}' ORDER BY `id` DESC LIMIT 1");
+        if ($c && $c->num_rows > 0) $p = $c->fetch_assoc();
     }
 
-    if (!empty($whereClauses)) {
-        $whereSql = implode(' OR ', $whereClauses);
-    $check = $conn->query("SELECT * FROM `employee_profiles` WHERE {$whereSql} ORDER BY `id` ASC LIMIT 1");
-    if ($check && $check->num_rows > 0) {
-        $p = $check->fetch_assoc();
+    if ($p) {
         $name = !empty($p['full_name']) ? $p['full_name'] : '';
 
         // Dynamic Daily Work Mode Calculation for Today
@@ -138,11 +138,15 @@ try {
             'today_work_mode'         => $dailyWorkMode,
             'today_mode_type'         => $dailyModeType,
             'today_day'               => $todayDay,
-            'probation_status'        => !empty($p['probation_status']) ? $p['probation_status'] : 'In Progress',
+            'probation_status'        => (int)($p['probation_required'] ?? 0) === 1 ? (!empty($p['probation_status']) ? $p['probation_status'] : 'In Progress') : 'Not Required',
+            'probation_required'      => isset($p['probation_required']) ? (int)$p['probation_required'] : 0,
+            'probation_period_days'   => isset($p['probation_period_days']) ? max(1, (int)$p['probation_period_days']) : 15,
+            'probation_days_worked'   => isset($p['probation_days_worked']) ? max(0, (int)$p['probation_days_worked']) : 0,
             'probation_start_date'    => !empty($p['probation_start_date']) ? $p['probation_start_date'] : (!empty($p['join_date']) ? $p['join_date'] : ''),
             'probation_end_date'      => !empty($p['probation_end_date']) ? $p['probation_end_date'] : '',
             'official_start_date'     => !empty($p['official_start_date']) ? $p['official_start_date'] : '',
             'attendance_days'         => isset($p['attendance_days']) ? (int)$p['attendance_days'] : null,
+            'probation_already_marked_today' => !empty($p['last_attendance_date']) && $p['last_attendance_date'] === date('Y-m-d'),
             'profile_pic'             => !empty($p['profile_pic']) ? $p['profile_pic'] : ''
         ];
 
@@ -154,7 +158,6 @@ try {
             } catch (\Throwable $e) {
                 $profile['activity_status'] = 1;
             }
-        }
     }
 
     // 2. Fallback to employees table

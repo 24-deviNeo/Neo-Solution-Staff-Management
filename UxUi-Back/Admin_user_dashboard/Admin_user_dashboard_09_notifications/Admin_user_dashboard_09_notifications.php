@@ -542,6 +542,7 @@
       }
 
       #Admin_user_dashboard_09_notifications .content-header {
+        flex-direction: column !important;
         align-items: stretch !important;
         padding: 0 !important;
         gap: 8px !important;
@@ -559,8 +560,18 @@
         line-height: 1.3 !important;
       }
 
+      #Admin_user_dashboard_09_notifications .notification-header-actions {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        flex-shrink: 0 !important;
+        width: 100% !important;
+        gap: 6px !important;
+      }
+
       #Admin_user_dashboard_09_notifications .mark-read-btn {
         align-self: center !important;
+        width: auto !important;
+        white-space: nowrap !important;
         padding: 7px 9px !important;
         font-size: 11px !important;
         border-radius: 7px !important;
@@ -631,8 +642,13 @@
         align-items: stretch !important;
       }
 
-      #Admin_user_dashboard_09_notifications .mark-read-btn {
+      #Admin_user_dashboard_09_notifications .notification-header-actions {
         width: 100% !important;
+      }
+
+      #Admin_user_dashboard_09_notifications .mark-read-btn {
+        min-width: 0 !important;
+        flex: 1 1 0 !important;
       }
     }
   </style>
@@ -672,8 +688,13 @@
           <div class="header-title">
             <p id="notifCount">3 unread notifications</p>
           </div>
-          <button class="mark-read-btn" id="markAllReadBtn" type="button">Mark all as read</button>
+          <div class="notification-header-actions">
+            <button class="mark-read-btn employee-message-toggle" id="employeeMessageToggle" type="button" aria-controls="employeeMessageBox" aria-expanded="false">Compose message</button>
+            <button class="mark-read-btn" id="markAllReadBtn" type="button">Mark all as read</button>
+          </div>
         </div>
+
+        <?php include_once __DIR__ . '/../../Notifications/employee_message_box.php'; ?>
 
         <div class="notifications-list" id="notificationsContainer">
         </div>

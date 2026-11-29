@@ -156,10 +156,11 @@ if ($User_Account_Check_obj->check_user_name()) {
             $_SESSION['user_role'] = $user_role;
             $_SESSION['ac_type'] = $User_Account_Check_obj->get_ac_type() ?: $user_role;
         } else {
-            if (empty($url_home)) {
-                $url_home = 'UxUi/Employee_user_dashboard.php';
-                $user_role = 'Employee';
-            }
+            // Employee accounts always land on the employee portal after login.
+            // Ignore stale/custom access-level home URLs that can send them back
+            // to the login or another portal page.
+            $url_home = 'UxUi/Employee_user_dashboard.php';
+            $user_role = 'Employee';
             $_SESSION['user_role'] = $user_role;
             $_SESSION['ac_type'] = $user_role;
 
@@ -216,7 +217,10 @@ if ($User_Account_Check_obj->check_user_name()) {
                 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci");
 
                 // Only query employee tables for non-admin accounts
-                $chkEmpProf = $lconn->query("SELECT * FROM `employee_profiles` WHERE `user_id` = '{$safeUid}' OR (`email` != '' AND `email` = '{$safeUemail}') LIMIT 1");
+                $chkEmpProf = $lconn->query("SELECT * FROM `employee_profiles` WHERE `user_id` = '{$safeUid}' ORDER BY `id` DESC LIMIT 1");
+                if (!$chkEmpProf || $chkEmpProf->num_rows === 0) {
+                    $chkEmpProf = $lconn->query("SELECT * FROM `employee_profiles` WHERE `email` = '{$safeUemail}' ORDER BY `id` DESC LIMIT 1");
+                }
                 if ($chkEmpProf && $ep = $chkEmpProf->fetch_assoc()) {
                     if (!empty($ep['full_name'])) $_SESSION['full_name'] = $ep['full_name'];
                     if (!empty($ep['job_title'])) $_SESSION['job_title'] = $ep['job_title'];
@@ -276,6 +280,7 @@ if ($User_Account_Check_obj->check_user_name()) {
         $state['error'] = "0";
         $state['url_home'] = $url_home;
         $state['user_role'] = $user_role;
+        $state['redirect_url'] = get_dashboard_redirect_url();
 
         // Check if employee account requires mobile OTP verification
         if (!$isAdmin) {

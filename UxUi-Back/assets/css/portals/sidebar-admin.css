@@ -2,19 +2,19 @@
    ADMIN SIDEBAR (PERFECT FIT + AUTO-SCROLL SAFEGUARD)
 ========================================================= */
 :root {
-    --sb-navy: #14204d;
-    --sb-navy-dark: #0d1536;
-    --sb-blue: #2563eb;
-    --sb-blue-light: #eff6ff;
-    --sb-blue-border: #bfdbfe;
-    --sb-text: #334155;
-    --sb-text-muted: #64748b;
+    --sb-navy: #6D5745;
+    --sb-navy-dark: #4E3E31;
+    --sb-blue: #8A715D;
+    --sb-blue-light: #F4EFEB;
+    --sb-blue-border: #E6E1D8;
+    --sb-text: #1F1D1B;
+    --sb-text-muted: #746C65;
     --sb-bg: #ffffff;
-    --sb-card-bg: #f8fafc;
-    --sb-border: #e2e8f0;
-    --sb-red: #ef4444;
-    --sb-red-bg: #fff5f5;
-    --sb-red-border: #fecaca;
+    --sb-card-bg: #FAF8F5;
+    --sb-border: #E6E1D8;
+    --sb-red: #BA4343;
+    --sb-red-bg: #FBEFEF;
+    --sb-red-border: #F5D3D3;
 }
 
 .admin-sidebar {
@@ -124,14 +124,18 @@
 
 .user-status-dot {
     position: absolute;
-    bottom: -1px;
-    right: -1px;
-    width: 8px;
-    height: 8px;
+    bottom: 1px;
+    right: 1px;
+    width: 8px !important;
+    min-width: 8px !important;
+    height: 8px !important;
+    min-height: 8px !important;
     border-radius: 50%;
     background: #10b981;
-    border: 2px solid #ffffff;
-    box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.3);
+    border: 1px solid #ffffff;
+    box-shadow: none;
+    padding: 0 !important;
+    box-sizing: content-box;
 }
 
 .sidebar-user-info {
@@ -180,8 +184,8 @@
     min-height: 0;
     display: flex !important;
     flex-direction: column !important;
-    justify-content: space-evenly !important;
-    gap: 4px;
+    justify-content: flex-start !important;
+    gap: 8px;
     overflow-y: auto !important;
     overflow-x: hidden !important;
     scrollbar-width: thin;
@@ -269,6 +273,110 @@
     background: #2563eb;
     color: #ffffff;
     box-shadow: 0 3px 8px rgba(37, 99, 235, 0.35);
+}
+
+/* Dropdown / Submenu Styles for Staff Info */
+.sidebar-group {
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+}
+
+.sidebar-dropdown-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    cursor: pointer;
+}
+
+.sidebar-link-content {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+}
+
+.sidebar-chevron {
+    font-size: 11px;
+    color: #94a3b8;
+    transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), color 0.15s ease;
+    margin-right: 4px;
+}
+
+.sidebar-group.open .sidebar-chevron {
+    transform: rotate(180deg);
+    color: #2563eb;
+}
+
+.sidebar-group.has-active > .sidebar-link {
+    background: #f1f5f9;
+    color: #1e293b;
+    font-weight: 700;
+}
+
+.sidebar-group.has-active > .sidebar-link i {
+    background: #e2e8f0;
+    color: #2563eb;
+}
+
+.sidebar-submenu {
+    display: none;
+    flex-direction: column;
+    gap: 2px;
+    margin: 3px 0 3px 14px;
+    padding-left: 12px;
+    border-left: 2px solid #e2e8f0;
+    transition: all 0.2s ease;
+}
+
+.sidebar-group.open .sidebar-submenu {
+    display: flex;
+}
+
+.sidebar-sublink {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 6px 10px;
+    border-radius: 6px;
+    text-decoration: none;
+    color: #64748b;
+    font-size: 12.5px;
+    font-weight: 600;
+    transition: all 0.15s ease;
+    cursor: pointer;
+    border: 1px solid transparent;
+    user-select: none;
+}
+
+.sidebar-sublink i {
+    font-size: 12px;
+    width: 18px;
+    text-align: center;
+    color: #94a3b8;
+    transition: color 0.15s ease;
+}
+
+.sidebar-sublink:hover {
+    background: #f8fafc;
+    color: #0f172a;
+    transform: translateX(2px);
+}
+
+.sidebar-sublink:hover i {
+    color: #2563eb;
+}
+
+.sidebar-sublink.active {
+    background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+    color: #1d4ed8;
+    font-weight: 700;
+    border-color: #bfdbfe;
+}
+
+.sidebar-sublink.active i {
+    color: #2563eb;
 }
 
 /* Bottom Logout */
@@ -367,25 +475,55 @@
     font-size: 1rem;
 }
 
+.admin-sidebar-edge-trigger {
+    display: none;
+}
+
 @media (max-width: 900px) {
-    .admin-sidebar {
+    /* Mobile web keeps the sidebar as a slide-in drawer. App shells use bottom navigation. */
+    html:not(.app-view) .admin-sidebar {
         width: 290px;
         max-width: 84vw;
         height: 100vh;
+        height: 100dvh;
         max-height: 100vh;
+        max-height: 100dvh;
         transform: translateX(-100%);
         overflow: hidden !important;
-        z-index: 999999;
-        box-shadow: 10px 0 40px -10px rgba(15, 23, 42, 0.25);
-        border-radius: 0 20px 20px 0;
+        /* Keep the drawer above the dimming overlay so it remains visible and clickable. */
+        z-index: 1000000;
+        box-shadow: 10px 0 40px -10px rgba(15, 23, 42, .25);
+        border-radius: 0 16px 16px 0;
     }
 
-    .admin-sidebar.mobile-open {
+    html:not(.app-view) .admin-sidebar.mobile-open {
         transform: translateX(0);
     }
 
-    .sidebar-close-btn {
-        display: inline-flex;
+    html:not(.app-view) .sidebar-close-btn {
+        display: inline-flex !important;
+    }
+
+    html:not(.app-view) .admin-sidebar-edge-trigger {
+        position: fixed;
+        z-index: 999997;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        display: block;
+        width: 14px;
+        touch-action: pan-y;
+    }
+
+    html.app-view .admin-sidebar,
+    html.app-view #sidebarOverlay,
+    html.app-view .sidebar-overlay,
+    html.app-view .admin-sidebar-edge-trigger,
+    html.app-view .menu-btn,
+    html.app-view .sidebar-close-btn,
+    html.app-view .erp-open-sidebar-btn,
+    html.app-view .mobile-menu-btn {
+        display: none !important;
     }
 
     .sidebar-brand {
@@ -429,5 +567,9 @@
         margin-left: 0 !important;
         width: 100% !important;
         max-width: 100% !important;
+    }
+
+    html:not(.app-view) :is(.menu-btn, .erp-open-sidebar-btn, .mobile-menu-btn) {
+        display: inline-flex !important;
     }
 }

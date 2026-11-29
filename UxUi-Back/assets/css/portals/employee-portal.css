@@ -1,22 +1,22 @@
 :root {
-    --navy: #14204d;
-    --navy-2: #1c2b63;
-    --blue: #3b5bdb;
-    --blue-light: #dbe4ff;
-    --blue-lighter: #eef2ff;
-    --green: #12b76a;
-    --green-bg: #e3f9ee;
-    --amber: #f5a623;
-    --amber-bg: #fdf1dc;
-    --red: #f0576a;
-    --red-bg: #fde8ec;
-    --ink: #1a1f36;
-    --muted: #6b7280;
-    --border: #e8eaf0;
-    --bg: #f5f6fa;
+    --navy: #6D5745;
+    --navy-2: #8A715D;
+    --blue: #8A715D;
+    --blue-light: #F4EFEB;
+    --blue-lighter: #FAF7F4;
+    --green: #4E825F;
+    --green-bg: #EDF6F0;
+    --amber: #C88D4B;
+    --amber-bg: #FDF6EE;
+    --red: #BA4343;
+    --red-bg: #FBEFEF;
+    --ink: #1F1D1B;
+    --muted: #746C65;
+    --border: #E6E1D8;
+    --bg: #F4F1EC;
     --card: #ffffff;
     --radius: 16px;
-    --shadow: 0 1px 2px rgba(20, 25, 60, .04), 0 8px 24px rgba(20, 25, 60, .04);
+    --shadow: 0 2px 6px rgba(110, 87, 69, .04), 0 8px 24px rgba(110, 87, 69, .06);
 }
 
 html,
@@ -277,19 +277,20 @@ header.topbar,
     box-shadow: 0 2px 8px rgba(20, 25, 60, .04) !important;
 }
 
-[id^="Employee_user_dashboard_"] .banner {
-    padding: 18px 22px !important;
+body :is([id^="Employee_user_dashboard_"]):not(#_) .banner {
+    padding: var(--erp-card-padding) !important;
     margin-bottom: 16px !important;
     border-radius: 14px !important;
 }
 
-[id^="Employee_user_dashboard_"] .stat-card {
-    padding: 14px 16px !important;
+body :is([id^="Employee_user_dashboard_"]):not(#_) .stat-card {
+    padding: var(--erp-stat-card-padding) !important;
+    gap: 10px !important;
 }
 
-[id^="Employee_user_dashboard_"] .card,
-[id^="Employee_user_dashboard_"] .settings-card {
-    padding: 16px 18px !important;
+body :is([id^="Employee_user_dashboard_"]):not(#_) .card,
+body :is([id^="Employee_user_dashboard_"]):not(#_) .settings-card {
+    padding: var(--erp-card-padding) !important;
 }
 
 [id^="Employee_user_dashboard_"] .table-card,
@@ -355,6 +356,20 @@ header.topbar,
         padding: 0 12px 80px !important;
         box-sizing: border-box !important;
         overflow-x: hidden !important;
+    }
+
+    /* Prevent nested submodules in profile hub from duplicating horizontal page padding */
+    #Employee_user_dashboard_profile_hub [id^="Employee_user_dashboard_"],
+    #Employee_user_dashboard_profile_hub .emp-main,
+    #Employee_user_dashboard_profile_hub .main,
+    #Employee_user_dashboard_profile_hub .emp-prof-container,
+    #Employee_user_dashboard_profile_hub .docs-container {
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
     }
 
     .menu-btn,
@@ -512,6 +527,10 @@ header.topbar,
         padding: 0 10px 28px !important;
     }
 
+    body :is([id^="Employee_user_dashboard_"]):not(#_) .stat-card {
+        gap: 8px !important;
+    }
+
     [id^="Employee_user_dashboard_"] .stats-grid,
     [id^="Employee_user_dashboard_"] .stats,
     [id^="Employee_user_dashboard_"] .charts-row,
@@ -644,6 +663,28 @@ body :is(
     overflow: hidden !important;
     text-overflow: ellipsis !important;
     white-space: nowrap !important;
+}
+
+body :is([id^="Employee_user_dashboard_"]):not(#_) {
+    padding-left: var(--erp-page-gutter) !important;
+    padding-right: var(--erp-page-gutter) !important;
+    box-sizing: border-box !important;
+}
+
+body :is([id^="Employee_user_dashboard_"]):not(#_) .emp-leave-container {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+}
+
+/* Prevent nested submodules and containers in profile hub from duplicating web view gutter */
+body #Employee_user_dashboard_profile_hub :is([id^="Employee_user_dashboard_"]),
+body #Employee_user_dashboard_profile_hub .employee-info-hub-container,
+body #Employee_user_dashboard_profile_hub .employee-profile-module,
+body #Employee_user_dashboard_profile_hub .emp-prof-container,
+body #Employee_user_dashboard_profile_hub .docs-container,
+body #Employee_user_dashboard_profile_hub .main {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
 }
 
 @media (min-width: 901px) {
@@ -1046,4 +1087,49 @@ body .employee-dashboard-content :is(
     ) .topbar :is(.admin-pill, .emp-pill, .profile-pill) > span {
         display: none !important;
     }
+}
+
+body .employee-dashboard-content :is([id^="Employee_user_dashboard_"]):not(#_) .topbar {
+    width: calc(100% + var(--erp-page-gutter) + var(--erp-page-gutter)) !important;
+    max-width: none !important;
+    margin: 0 !important;
+    transform: translateX(calc(0px - var(--erp-page-gutter))) !important;
+}
+
+body .employee-dashboard-content #Employee_user_dashboard_01 .topbar + .banner {
+    margin-top: 12px !important;
+}
+
+body .employee-dashboard-content #Employee_user_dashboard_01 .main > .banner {
+    margin-bottom: 12px !important;
+}
+
+body .employee-dashboard-content :is([id^="Employee_user_dashboard_"]):not(#_) .topbar + * {
+    margin-top: 12px !important;
+}
+
+/* Keep the shared footer at the bottom on short employee pages. */
+html,
+body {
+    min-height: 100vh !important;
+    min-height: 100dvh !important;
+}
+
+body {
+    display: flex !important;
+    flex-direction: column !important;
+}
+
+body .employee-dashboard-content {
+    flex: 1 0 auto !important;
+    min-height: 0 !important;
+}
+
+body .employee-dashboard-content [id^="Employee_user_dashboard_"]:not([style*="display: none"]):not([style*="display:none"]) {
+    min-height: 0 !important;
+    height: auto !important;
+}
+
+body .erp-footer {
+    margin-top: auto !important;
 }

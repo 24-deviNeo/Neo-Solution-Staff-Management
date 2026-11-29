@@ -27,8 +27,13 @@ $db->get_result("CREATE TABLE IF NOT EXISTS `daily_employee_work_plans` (
     `job_title` varchar(150) DEFAULT NULL,
     `plan_date` date NOT NULL,
     `plan_text` text NOT NULL,
+    `planned_tasks_json` longtext DEFAULT NULL,
     `status` varchar(30) NOT NULL DEFAULT 'submitted',
     `started_at` datetime DEFAULT NULL,
+    `shift_ended_at` datetime DEFAULT NULL,
+    `evening_update` text DEFAULT NULL,
+    `task_status` varchar(30) DEFAULT NULL,
+    `task_id` int DEFAULT NULL,
     `submitted_at` datetime NOT NULL,
     `updated_at` datetime NOT NULL,
     PRIMARY KEY (`id`),
@@ -39,6 +44,11 @@ $db->get_result("CREATE TABLE IF NOT EXISTS `daily_employee_work_plans` (
 @$db->get_result("ALTER TABLE `daily_employee_work_plans` ADD COLUMN IF NOT EXISTS `employee_name` varchar(255) DEFAULT NULL");
 @$db->get_result("ALTER TABLE `daily_employee_work_plans` ADD COLUMN IF NOT EXISTS `department` varchar(150) DEFAULT NULL");
 @$db->get_result("ALTER TABLE `daily_employee_work_plans` ADD COLUMN IF NOT EXISTS `job_title` varchar(150) DEFAULT NULL");
+@$db->get_result("ALTER TABLE `daily_employee_work_plans` ADD COLUMN IF NOT EXISTS `planned_tasks_json` longtext DEFAULT NULL");
+@$db->get_result("ALTER TABLE `daily_employee_work_plans` ADD COLUMN IF NOT EXISTS `shift_ended_at` datetime DEFAULT NULL");
+@$db->get_result("ALTER TABLE `daily_employee_work_plans` ADD COLUMN IF NOT EXISTS `evening_update` text DEFAULT NULL");
+@$db->get_result("ALTER TABLE `daily_employee_work_plans` ADD COLUMN IF NOT EXISTS `task_status` varchar(30) DEFAULT NULL");
+@$db->get_result("ALTER TABLE `daily_employee_work_plans` ADD COLUMN IF NOT EXISTS `task_id` int DEFAULT NULL");
 
 // Determine user ID
 $userId = 0;
@@ -58,7 +68,10 @@ $profileName = '';
 $profileDept = '';
 $profileRole = '';
 
-$pRes = $db->get_result("SELECT id, full_name, department, job_title FROM `employee_profiles` WHERE user_id = {$userId} OR id = {$userId} LIMIT 1");
+$pRes = $db->get_result("SELECT id, full_name, department, job_title FROM `employee_profiles` WHERE user_id = {$userId} ORDER BY id DESC LIMIT 1");
+if (!$pRes || $pRes->num_rows === 0) {
+    $pRes = $db->get_result("SELECT id, full_name, department, job_title FROM `employee_profiles` WHERE id = {$userId} LIMIT 1");
+}
 if ($pRes && ($p = $pRes->fetch_assoc())) {
     $profileId = (int)$p['id'];
     $profileName = trim((string)($p['full_name'] ?? ''));
@@ -72,6 +85,13 @@ if ($pRes && ($p = $pRes->fetch_assoc())) {
         $profileDept = trim((string)($e['department'] ?? ''));
         $profileRole = trim((string)($e['role'] ?? ''));
     }
+}
+
+// Store the latest work-plan date counted toward probation. The end-of-shift
+// update is the confirmation that both today's plan and work update were sent.
+$probationDateColumn = $db->get_result("SHOW COLUMNS FROM `employee_profiles` WHERE `Field` = 'probation_last_counted_date'");
+if ($probationDateColumn && $probationDateColumn->num_rows === 0) {
+    $db->get_result("ALTER TABLE `employee_profiles` ADD COLUMN `probation_last_counted_date` DATE DEFAULT NULL");
 }
 
 if ($profileName === '' && !empty($_SESSION['user_name'])) {
@@ -96,9 +116,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
 if (file_exists(__DIR__ . '/../../../imports/need/SystemNotifications.php')) {
     include_once __DIR__ . '/../../../imports/need/SystemNotifications.php';
 }
-if (file_exists(__DIR__ . '/../../../Controllers/Main/Task_Management/task_management_ADD_UPDATE.php')) {
-    include_once __DIR__ . '/../../../Controllers/Main/Task_Management/task_management_ADD_UPDATE.php';
-}
+include_once __DIR__ . '/../../Tasks/ProjectTaskStore.php';
 
 $action = isset($_POST['action']) ? trim((string)$_POST['action']) : '';
 $now = date('Y-m-d H:i:s');
@@ -110,22 +128,37 @@ $profileSql = $profileId > 0 ? (string)$profileId : 'NULL';
 // Action 1: Evening Shift End Wrap-Up (Simple, clean, sync to tasks)
 if ($action === 'shift_end_update' || isset($_POST['evening_update'])) {
     $eveningUpdate = trim((string)($_POST['evening_update'] ?? ''));
+    if ($eveningUpdate === '') {
+        http_response_code(422);
+        echo json_encode(['status' => 'error', 'message' => 'Please enter your work update before submitting the shift.']);
+        exit;
+    }
     $taskStatus = trim((string)($_POST['task_status'] ?? 'Completed'));
     if ($taskStatus !== 'Pending' && $taskStatus !== 'Completed') {
         $taskStatus = 'Completed';
     }
+    $taskStatusSql = addslashes($taskStatus);
     $progress = ($taskStatus === 'Completed') ? 100 : 0;
 
     // Check existing work plan
-    $checkRes = $db->get_result("SELECT id, plan_text, task_id FROM `daily_employee_work_plans` WHERE (user_id = {$userId} OR employee_profile_id = {$profileId}) AND plan_date = '{$today}' LIMIT 1");
+    $checkRes = $db->get_result("SELECT id, plan_text, task_id, status FROM `daily_employee_work_plans` WHERE (user_id = {$userId} OR employee_profile_id = {$profileId}) AND plan_date = '{$today}' LIMIT 1");
     $planRow = $checkRes ? $checkRes->fetch_assoc() : null;
+    $planStatus = strtolower(trim((string)($planRow['status'] ?? '')));
+    if (!$planRow || trim((string)($planRow['plan_text'] ?? '')) === '' || !in_array($planStatus, ['active', 'completed'], true)) {
+        http_response_code(422);
+        echo json_encode([
+            'status' => 'error',
+            'message' => 'Use Submit Plan & Start Work before submitting a shift update.'
+        ]);
+        exit;
+    }
+
     $planId = $planRow ? (int)$planRow['id'] : 0;
     $existingPlanText = $planRow ? trim((string)$planRow['plan_text']) : '';
     $existingTaskId = $planRow && !empty($planRow['task_id']) ? (int)$planRow['task_id'] : 0;
 
     $finalEveningText = $eveningUpdate !== '' ? $eveningUpdate : ($existingPlanText ?: 'Shift work wrapped up.');
     $eveningSql = addslashes($finalEveningText);
-    $taskStatusSql = addslashes($taskStatus);
 
     // Derive concise task title from morning plan or default
     $firstLine = '';
@@ -137,10 +170,7 @@ if ($action === 'shift_end_update' || isset($_POST['evening_update'])) {
     if (mb_strlen($taskTitle) > 50) {
         $taskTitle = mb_substr($taskTitle, 0, 47) . '...';
     }
-    $taskTitleSql = addslashes($taskTitle);
-
     $fullDescription = "Plan: " . ($existingPlanText ?: 'Daily Work') . "\n\nShift End Update: " . $finalEveningText;
-    $fullDescSql = addslashes($fullDescription);
 
     // 1. Update or create daily_employee_work_plans record
     if ($planId > 0) {
@@ -163,46 +193,42 @@ if ($action === 'shift_end_update' || isset($_POST['evening_update'])) {
         }
     }
 
-    // 2. Sync to system_tasks
-    $taskId = 0;
-    if ($existingTaskId > 0) {
-        $chk = $db->get_result("SELECT id FROM `system_tasks` WHERE id = {$existingTaskId} LIMIT 1");
-        if ($chk && $chk->num_rows > 0) {
-            $taskId = $existingTaskId;
-            $db->get_result("UPDATE `system_tasks` SET
-                `title` = '{$taskTitleSql}',
-                `description` = '{$fullDescSql}',
-                `department` = '{$deptSql}',
-                `assigned_to` = '{$nameSql}',
-                `status` = '{$taskStatusSql}',
-                `progress` = {$progress}
-                WHERE id = {$taskId}");
-        }
-    }
-
-    if ($taskId === 0) {
-        $insSql = "INSERT INTO `system_tasks`
-            (`title`, `description`, `department`, `assigned_to`, `mode`, `priority`, `status`, `deadline`, `progress`, `created_at`)
-            VALUES
-            ('{$taskTitleSql}', '{$fullDescSql}', '{$deptSql}', '{$nameSql}', 'Online', 'Medium', '{$taskStatusSql}', '{$today}', {$progress}, '{$now}')";
-        if ($db->get_result($insSql)) {
-            $tRes = $db->get_result("SELECT LAST_INSERT_ID() AS id");
-            if ($tRes && $tr = $tRes->fetch_assoc()) {
-                $taskId = (int)$tr['id'];
-            }
-        }
-    }
-
-    // Mirror to task_management
-    if (class_exists('task_management_ADD_UPDATE')) {
-        $taskMgmtObj = new task_management_ADD_UPDATE();
-        $taskMgmtObj->set_data($taskTitle, $profileDept ?: 'Engineering', $profileName, 'Online', $today, 'Medium', $taskStatus);
-        $taskMgmtObj->process_new_record();
-    }
+    // 2. Sync the employee plan with the normalized project task tables.
+    $taskStore = new ProjectTaskStore();
+    $taskId = $taskStore->saveTask([
+        'id' => $existingTaskId,
+        'title' => $taskTitle,
+        'description' => $fullDescription,
+        'department' => $profileDept ?: 'Engineering',
+        'assigned_to' => $profileName,
+        'mode' => 'Online',
+        'priority' => 'Medium',
+        'deadline' => $today,
+        'progress' => $progress,
+        'status' => $taskStatus
+    ]);
 
     // Link task_id in daily_employee_work_plans
     if ($taskId > 0 && $planId > 0) {
         $db->get_result("UPDATE `daily_employee_work_plans` SET `task_id` = {$taskId} WHERE id = {$planId}");
+    }
+
+    // Count a probation workday once per employee per date, only after both
+    // the daily plan and a non-empty shift update have been submitted.
+    $probationProgress = null;
+    $probationProfileResult = $db->get_result("SELECT `id`, `probation_required`, `probation_status`, `probation_period_days`, `probation_days_worked`, `probation_start_date`, `probation_last_counted_date` FROM `employee_profiles` WHERE `id` = {$profileId} LIMIT 1");
+    $probationProfile = $probationProfileResult ? $probationProfileResult->fetch_assoc() : null;
+    if ($probationProfile && (int)($probationProfile['probation_required'] ?? 0) === 1 && preg_match('/^in progress$/i', trim((string)($probationProfile['probation_status'] ?? '')))) {
+        $requiredDays = max(1, (int)($probationProfile['probation_period_days'] ?? 15));
+        $workedDays = max(0, (int)($probationProfile['probation_days_worked'] ?? 0));
+        $probationStartDate = (string)($probationProfile['probation_start_date'] ?? '');
+        $alreadyCountedToday = (string)($probationProfile['probation_last_counted_date'] ?? '') === $today;
+        if (!$alreadyCountedToday && $probationStartDate !== '' && $today >= $probationStartDate && $workedDays < $requiredDays) {
+            $workedDays++;
+            $newProbationStatus = $workedDays >= $requiredDays ? 'Pending Approval' : 'In Progress';
+            $db->get_result("UPDATE `employee_profiles` SET `probation_days_worked` = {$workedDays}, `probation_last_counted_date` = '{$today}', `probation_status` = '{$newProbationStatus}' WHERE `id` = {$profileId} AND `probation_required` = 1 AND `probation_status` = 'In Progress' AND (`probation_last_counted_date` IS NULL OR `probation_last_counted_date` <> '{$today}')");
+            $probationProgress = ['worked' => $workedDays, 'required' => $requiredDays, 'status' => $newProbationStatus];
+        }
     }
 
     // Notify Admin
@@ -237,9 +263,10 @@ if ($action === 'shift_end_update' || isset($_POST['evening_update'])) {
 
     echo json_encode([
         'status' => 'success',
-        'message' => "Shift update saved and added to tasks as {$taskStatus}!",
+        'message' => 'Shift update saved.',
         'task_id' => $taskId,
         'task_status' => $taskStatus,
+        'probation_progress' => $probationProgress,
         'data' => $updatedPlanRes ? $updatedPlanRes->fetch_assoc() : null
     ]);
     exit;
@@ -291,7 +318,7 @@ if ($planText === '' && !empty($tasksList)) {
 
 $planTextSql = addslashes($planText);
 $plannedTasksJsonSql = addslashes(json_encode($tasksList));
-$status = $startWork ? 'active' : 'submitted';
+$status = $startWork ? 'active' : 'draft';
 $statusSql = addslashes($status);
 $startedSql = $startWork ? "'{$now}'" : 'NULL';
 

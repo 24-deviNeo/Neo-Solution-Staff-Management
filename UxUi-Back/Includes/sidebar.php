@@ -29,39 +29,26 @@ $current_page = basename($_SERVER['PHP_SELF']);
             <span>Employees</span>
         </a>
 
-        <a role="button" tabindex="0" onclick="if(typeof Super_Admin_user_dashboard_03_OPEN==='function'){ Super_Admin_user_dashboard_03_OPEN(); } else if(typeof Admin_user_dashboard_03_OPEN==='function'){ Admin_user_dashboard_03_OPEN(); } if(typeof closeAdminSidebar==='function'){ closeAdminSidebar(); }"
-           data-page="documents"
-           class="sidebar-link">
-            <i class="fa-solid fa-folder-open"></i>
-            <span>Documents</span>
-        </a>
-
-        <a role="button" tabindex="0" onclick="if(typeof Super_Admin_user_dashboard_04_OPEN==='function'){ Super_Admin_user_dashboard_04_OPEN(); } else if(typeof Admin_user_dashboard_04_OPEN==='function'){ Admin_user_dashboard_04_OPEN(); } if(typeof closeAdminSidebar==='function'){ closeAdminSidebar(); }"
-           data-page="bank_details"
-           class="sidebar-link">
-            <i class="fa-solid fa-building-columns"></i>
-            <span>Bank Details</span>
-        </a>
-
-        <a role="button" tabindex="0" onclick="if(typeof Super_Admin_user_dashboard_05_OPEN==='function'){ Super_Admin_user_dashboard_05_OPEN(); } else if(typeof Admin_user_dashboard_05_OPEN==='function'){ Admin_user_dashboard_05_OPEN(); } if(typeof closeAdminSidebar==='function'){ closeAdminSidebar(); }"
-           data-page="departments"
-           class="sidebar-link">
-            <i class="fa-solid fa-sitemap"></i>
-            <span>Departments</span>
-        </a>
-
-        <a role="button" tabindex="0" onclick="if(typeof Super_Admin_user_dashboard_06_OPEN==='function'){ Super_Admin_user_dashboard_06_OPEN(); } else if(typeof Admin_user_dashboard_06_OPEN==='function'){ Admin_user_dashboard_06_OPEN(); } if(typeof closeAdminSidebar==='function'){ closeAdminSidebar(); }"
-           data-page="job_roles"
-           class="sidebar-link">
-            <i class="fa-solid fa-briefcase"></i>
-            <span>Job Roles</span>
-        </a>
-
         <a role="button" tabindex="0" onclick="if(typeof Super_Admin_user_dashboard_07_OPEN==='function'){ Super_Admin_user_dashboard_07_OPEN(); } else if(typeof Admin_user_dashboard_07_OPEN==='function'){ Admin_user_dashboard_07_OPEN(); } if(typeof closeAdminSidebar==='function'){ closeAdminSidebar(); }"
            data-page="task_management"
            class="sidebar-link">
             <i class="fa-solid fa-clipboard-check"></i>
-            <span>Task Management</span>
+            <span>Projects</span>
+        </a>
+
+        <a role="button" tabindex="0" onclick="if(typeof Super_Admin_user_dashboard_11_OPEN==='function'){ Super_Admin_user_dashboard_11_OPEN(); } else if(typeof Admin_user_dashboard_11_OPEN==='function'){ Admin_user_dashboard_11_OPEN(); } if(typeof closeAdminSidebar==='function'){ closeAdminSidebar(); }"
+           data-page="daily_work_plan"
+           class="sidebar-link">
+            <i class="fa-solid fa-list-check"></i>
+            <span>Daily Work Plans</span>
+        </a>
+
+        <!-- Staff Info Button: Opens Staff Info Hub Page -->
+        <a role="button" tabindex="0" onclick="if(typeof Super_Admin_user_dashboard_12_OPEN==='function'){ Super_Admin_user_dashboard_12_OPEN(); } else if(typeof Admin_user_dashboard_12_OPEN==='function'){ Admin_user_dashboard_12_OPEN(); } if(typeof closeAdminSidebar==='function'){ closeAdminSidebar(); }"
+           data-page="staff_info"
+           class="sidebar-link">
+            <i class="fa-solid fa-id-card-clip"></i>
+            <span>Staff Info</span>
         </a>
 
         <a role="button" tabindex="0" onclick="if(typeof Super_Admin_user_dashboard_08_OPEN==='function'){ Super_Admin_user_dashboard_08_OPEN(); } else if(typeof Admin_user_dashboard_08_OPEN==='function'){ Admin_user_dashboard_08_OPEN(); } if(typeof closeAdminSidebar==='function'){ closeAdminSidebar(); }"
@@ -69,13 +56,6 @@ $current_page = basename($_SERVER['PHP_SELF']);
            class="sidebar-link">
             <i class="fa-solid fa-calendar-check"></i>
             <span>Leave Requests</span>
-        </a>
-
-        <a role="button" tabindex="0" onclick="if(typeof Super_Admin_user_dashboard_09_OPEN==='function'){ Super_Admin_user_dashboard_09_OPEN(); } else if(typeof Admin_user_dashboard_09_OPEN==='function'){ Admin_user_dashboard_09_OPEN(); } if(typeof closeAdminSidebar==='function'){ closeAdminSidebar(); }"
-           data-page="notifications"
-           class="sidebar-link">
-            <i class="fa-solid fa-bell"></i>
-            <span>Notifications</span>
         </a>
 
         <a role="button" tabindex="0" onclick="if(typeof Super_Admin_user_dashboard_10_OPEN==='function'){ Super_Admin_user_dashboard_10_OPEN(); } else if(typeof Admin_user_dashboard_10_OPEN==='function'){ Admin_user_dashboard_10_OPEN(); } if(typeof closeAdminSidebar==='function'){ closeAdminSidebar(); }"
@@ -99,14 +79,29 @@ $current_page = basename($_SERVER['PHP_SELF']);
 </aside>
 
 <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeAdminSidebar()"></div>
+<div class="admin-sidebar-edge-trigger" id="adminSidebarEdgeTrigger" aria-hidden="true"></div>
 
 <script>
+    var adminSidebarCloseTimer = null;
+
     function closeAdminSidebar() {
         var sb = document.getElementById('adminSidebar');
         var ov = document.getElementById('sidebarOverlay');
+        if (adminSidebarCloseTimer) window.clearTimeout(adminSidebarCloseTimer);
         if (sb) sb.classList.remove('mobile-open');
         if (ov) ov.classList.remove('active');
         document.body.style.overflow = '';
+    }
+
+    function toggleStaffInfoSubmenu(e) {
+        if (e) {
+            e.preventDefault();
+            e.stopPropagation();
+        }
+        var group = document.getElementById('staffInfoGroup');
+        if (group) {
+            group.classList.toggle('open');
+        }
     }
 
     function openAdminSidebar() {
@@ -115,6 +110,7 @@ $current_page = basename($_SERVER['PHP_SELF']);
         if (!sb) return;
 
         if (window.matchMedia('(max-width: 900px)').matches) {
+            /* Keep this idempotent: dashboard modules may also bind the same button. */
             sb.classList.add('mobile-open');
             if (ov) ov.classList.add('active');
             document.body.style.overflow = 'hidden';
@@ -123,6 +119,39 @@ $current_page = basename($_SERVER['PHP_SELF']);
 
         document.body.classList.toggle('admin-sidebar-hidden');
     }
+
+    (function bindAdminMobileSidebarReveal() {
+        var sidebar = document.getElementById('adminSidebar');
+        var edge = document.getElementById('adminSidebarEdgeTrigger');
+        if (!sidebar || !edge) return;
+
+        edge.addEventListener('pointerenter', function (event) {
+            if (event.pointerType === 'mouse' && window.matchMedia('(max-width: 900px)').matches) {
+                if (!sidebar.classList.contains('mobile-open')) openAdminSidebar();
+            }
+        });
+
+        edge.addEventListener('touchstart', function (event) {
+            if (event.touches.length && event.touches[0].clientX <= 18 && !sidebar.classList.contains('mobile-open')) {
+                openAdminSidebar();
+            }
+        }, { passive: true });
+
+        sidebar.addEventListener('pointerleave', function (event) {
+            if (event.pointerType !== 'mouse' || !window.matchMedia('(max-width: 900px)').matches) return;
+            adminSidebarCloseTimer = window.setTimeout(function () {
+                if (!sidebar.matches(':hover')) closeAdminSidebar();
+            }, 180);
+        });
+
+        sidebar.addEventListener('pointerenter', function () {
+            if (adminSidebarCloseTimer) window.clearTimeout(adminSidebarCloseTimer);
+        });
+
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape' && sidebar.classList.contains('mobile-open')) closeAdminSidebar();
+        });
+    })();
 
     if (typeof window.logoutUser !== 'function') {
         window.logoutUser = function() {

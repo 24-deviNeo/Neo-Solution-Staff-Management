@@ -1,18 +1,24 @@
 <script type="text/javascript">
   // Expose session user_id for document request filtering
-  window.empSessionUserId = <?php echo isset($_SESSION['user_id']) ? (int)$_SESSION['user_id'] : 0; ?>;
+  window.empSessionUserId = <?php echo (int)(!empty($_SESSION['main_user_login_id']) ? $_SESSION['main_user_login_id'] : ($_SESSION['user_id'] ?? 0)); ?>;
 
   function setEmployeeSidebarActive(pageName) {
 
-    document.querySelectorAll('.sidebar-link').forEach(function(item){
-      var isMatch = item.getAttribute('data-page') === pageName;
+    document.querySelectorAll('.sidebar-link, .employee-bottom-nav-link').forEach(function(item){
+      var itemPage = item.getAttribute('data-page');
+      var isMatch = itemPage === pageName
+        || (itemPage === 'my_profile' && (pageName === 'leave_requests' || pageName === 'profile_sub' || pageName === 'documents_sub' || pageName === 'bank_sub' || pageName === 'leave_sub') && window.matchMedia('(max-width: 900px)').matches);
       item.classList.toggle('active', isMatch);
     });
+    try {
+      sessionStorage.setItem('employeePortalActivePage', pageName);
+    } catch (e) {}
   }
 
   function Employee_user_dashboard_close_all() {
     var ids = [
       "Employee_user_dashboard_01",
+      "Employee_user_dashboard_profile_hub",
       "Employee_user_dashboard_02_my_profile",
       "Employee_user_dashboard_03_personal_details",
       "Employee_user_dashboard_04_documents",
@@ -144,53 +150,166 @@
     }
   }
 
-  function Employee_user_dashboard_02_OPEN() {
+  function openEmployeeProfileHub(tabName) {
     Employee_user_dashboard_close_all();
-    var el = document.getElementById("Employee_user_dashboard_02_my_profile");
+    var el = document.getElementById("Employee_user_dashboard_profile_hub");
     if (el) el.style.display = "";
     setEmployeeSidebarActive('my_profile');
     window.syncGlobalEmployeeData();
-    if (typeof window.fetchEmployeeProfileData === 'function') {
-      window.fetchEmployeeProfileData();
-    }
+    window.switchEmployeeProfileTab(tabName);
   }
+
+  function Employee_user_dashboard_02_OPEN() {
+    openEmployeeProfileHub('hub');
+  }
+
+  window.switchEmployeeProfileTab = function(tabName) {
+    var titles = {
+      hub: 'My Information Hub',
+      profile: 'My Profile',
+      documents: 'Documents',
+      bank: (window.innerWidth <= 600) ? 'Bank Details' : 'Bank Details & Payment Receipts',
+      leave: 'Leave Requests'
+    };
+
+    var titleEl = document.getElementById('employeeProfileHubTitle');
+    var backBtn = document.getElementById('employeeHubBackBtn');
+    var menuBtn = document.getElementById('menuBtn_ProfileHub');
+
+    var tabs = {
+      hub: {
+        pane: 'employeeProfileCategoriesPane'
+      },
+      profile: {
+        pane: 'employeeProfilePane',
+        section: 'Employee_user_dashboard_02_my_profile',
+        load: function() {
+          var el = document.getElementById('Employee_user_dashboard_02_my_profile');
+          if (el) el.style.display = 'block';
+          if (typeof window.fetchEmployeeProfileData === 'function') {
+            window.fetchEmployeeProfileData();
+          }
+        }
+      },
+      documents: {
+        pane: 'employeeProfileDocumentsPane',
+        section: 'Employee_user_dashboard_04_documents',
+        load: function() {
+          var el = document.getElementById('Employee_user_dashboard_04_documents');
+          if (el) el.style.display = 'block';
+          if (typeof window.loadUploadedEmployeeDocs === 'function') {
+            window.loadUploadedEmployeeDocs();
+          }
+          if (typeof window.loadEmpPendingDocRequests === 'function') {
+            window.loadEmpPendingDocRequests();
+          }
+        }
+      },
+      bank: {
+        pane: 'employeeProfileBankPane',
+        section: 'Employee_user_dashboard_05_bank_details',
+        load: function() {
+          var el = document.getElementById('Employee_user_dashboard_05_bank_details');
+          if (el) el.style.display = 'block';
+          if (typeof window.loadEmployeeBankDetails === 'function') {
+            window.loadEmployeeBankDetails();
+          }
+        }
+      },
+      leave: {
+        pane: 'employeeProfileLeavePane',
+        section: 'Employee_user_dashboard_08_leave_request',
+        load: function() {
+          var leaveEl = document.getElementById('Employee_user_dashboard_08_leave_request');
+          if (leaveEl) leaveEl.style.display = 'block';
+          
+          if (typeof window.initLeaveDateConstraints === 'function') {
+            window.initLeaveDateConstraints();
+          }
+          if (typeof window.fetchEmpLeaveHistory === 'function') {
+            window.fetchEmpLeaveHistory();
+          }
+        }
+      }
+    };
+    var activeTab = tabs[tabName] ? tabName : 'profile';
+    try {
+      sessionStorage.setItem('employeePortalActivePage', 'profile_' + activeTab);
+    } catch (e) {}
+
+    if (titleEl) {
+      titleEl.textContent = titles[activeTab] || 'My Information';
+    }
+
+    if (activeTab === 'hub') {
+      if (backBtn) backBtn.style.display = 'none';
+      if (menuBtn) menuBtn.style.display = '';
+    } else {
+      if (backBtn) backBtn.style.display = 'inline-flex';
+      if (menuBtn) menuBtn.style.display = 'none';
+    }
+
+    Object.keys(tabs).forEach(function(key) {
+      var pane = document.getElementById(tabs[key].pane);
+      var section = tabs[key].section ? document.getElementById(tabs[key].section) : null;
+      var isActive = key === activeTab;
+      if (pane) pane.style.display = isActive ? (key === 'hub' ? 'flex' : 'block') : 'none';
+      if (section && key !== activeTab) section.style.display = 'none';
+    });
+
+    if (tabs[activeTab].load && typeof tabs[activeTab].load === 'function') {
+      tabs[activeTab].load();
+    }
+    if (activeTab === 'documents' && typeof window.loadEmpPendingDocRequests === 'function') {
+      window.loadEmpPendingDocRequests();
+    }
+
+    // Smooth scroll to top of profile hub
+    var hubContainer = document.getElementById('Employee_user_dashboard_profile_hub');
+    if (hubContainer && typeof hubContainer.scrollIntoView === 'function') {
+      hubContainer.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    // Keep the sidebar and bottom navigation in sync at every screen size.
+    setEmployeeSidebarActive(activeTab === 'hub' ? 'my_profile' : (activeTab === 'leave' ? 'leave_requests' : 'my_profile'));
+    try {
+      sessionStorage.setItem('employeePortalActivePage', 'profile_' + activeTab);
+    } catch (e) {}
+  };
 
   function Employee_user_dashboard_03_OPEN() {
     Employee_user_dashboard_02_OPEN();
   }
 
   function Employee_user_dashboard_04_OPEN() {
-    Employee_user_dashboard_close_all();
-    var el = document.getElementById("Employee_user_dashboard_04_documents");
-    if (el) el.style.display = "";
-    setEmployeeSidebarActive('documents');
-    window.syncGlobalEmployeeData();
-    if (typeof window.fetchEmployeeDocumentsList === 'function') {
-      window.fetchEmployeeDocumentsList();
-    }
+    openEmployeeProfileHub('documents');
   }
 
   function Employee_user_dashboard_05_OPEN() {
-    Employee_user_dashboard_close_all();
-    var el = document.getElementById("Employee_user_dashboard_05_bank_details");
-    if (el) el.style.display = "";
-    setEmployeeSidebarActive('bank_details');
-    window.syncGlobalEmployeeData();
-    if (typeof window.loadEmployeeBankDetails === 'function') {
-      window.loadEmployeeBankDetails();
-    }
+    openEmployeeProfileHub('bank');
   }
 
   function Employee_user_dashboard_06_OPEN() {
     Employee_user_dashboard_02_OPEN();
   }
 
-  function Employee_user_dashboard_07_OPEN() {
+  function Employee_user_dashboard_07_OPEN(statusFilter) {
     Employee_user_dashboard_close_all();
     var el = document.getElementById("Employee_user_dashboard_07_daily_work_plan");
-    if (el) el.style.display = "";
+    if (el) {
+      el.style.display = "block";
+      var workplanTopbar = el.querySelector('.workplan-page-header');
+      if (workplanTopbar) workplanTopbar.style.display = 'flex';
+    }
     setEmployeeSidebarActive('daily_work_plan');
     window.syncGlobalEmployeeData();
+    var searchInput = document.getElementById('workplanSearch');
+    var statusSelect = document.getElementById('workplanStatusFilter');
+    if (searchInput) searchInput.value = '';
+    if (statusSelect) {
+      statusSelect.value = statusFilter || 'all';
+      statusSelect.dispatchEvent(new Event('change', { bubbles: true }));
+    }
     if (typeof window.loadDailyPlan === 'function') {
       window.loadDailyPlan();
     }
@@ -200,17 +319,8 @@
   }
 
   function Employee_user_dashboard_08_OPEN() {
-    Employee_user_dashboard_close_all();
-    var el = document.getElementById("Employee_user_dashboard_08_leave_request");
-    if (el) el.style.display = "";
+    openEmployeeProfileHub('leave');
     setEmployeeSidebarActive('leave_requests');
-    window.syncGlobalEmployeeData();
-    if (typeof window.initLeaveDateConstraints === 'function') {
-      window.initLeaveDateConstraints();
-    }
-    if (typeof window.fetchEmpLeaveHistory === 'function') {
-      window.fetchEmpLeaveHistory();
-    }
   }
 
   function Employee_user_dashboard_09_OPEN() {

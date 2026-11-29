@@ -30,9 +30,15 @@ if (isset($_GET['relogin']) || isset($_GET['logout']) || isset($_GET['action']) 
     if (isset($_COOKIE['main_user_account_cook'])) {
         setcookie('main_user_account_cook', '', time() - 3600, '/');
     }
-} else {
-    redirect_if_logged_in();
 }
+
+// A valid remembered session skips the credential form and goes straight to
+// the role's dashboard without displaying the login success page.
+if (is_logged_in()) {
+    header('Location: ' . get_dashboard_redirect_url());
+    exit;
+}
+
 $is_auth_page = true;
 ?>
 <!DOCTYPE html>
@@ -43,7 +49,6 @@ $is_auth_page = true;
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, nofollow">
     <title>Portal Login | NEO Solution</title>
-    <link rel="icon" type="image/png" href="https://www.svgrepo.com/show/373594/favicon.svg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -57,8 +62,8 @@ $is_auth_page = true;
     <!-- Header component -->
     <?php
     include_once '../../imports/Company_Info/Company_Info_Variable_List.php';
-    include_once '../../View-List/Main/Google-Login/Main_User_Google_Login_Config.php';
-    include_once '../../View-List/Main/Microsoft-Login/Main_User_Microsoft_Login_Config.php';
+    $company_obj = new Company_Info_Variable_List();
+    // Google and Microsoft sign-in are disabled.
     include_once '../../UxUi-Back/Common/header.php';
     ?>
 

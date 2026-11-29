@@ -2,6 +2,13 @@
 (function () {
   document.addEventListener('DOMContentLoaded', () => {
 
+    const probationRequiredSelect = document.getElementById('editEmpProbationRequired');
+    const probationStatusSelect = document.getElementById('editEmpProbationStatus');
+    probationRequiredSelect?.addEventListener('change', function () {
+      if (this.value === '1' && probationStatusSelect.value === 'Not Required') probationStatusSelect.value = 'In Progress';
+      if (this.value === '0' && probationStatusSelect.value === 'In Progress') probationStatusSelect.value = 'Not Required';
+    });
+
     // ---- Mobile Sidebar Toggle ----
     const menuBtn = document.getElementById('menuBtn_02') || document.getElementById('menuBtn');
     if (menuBtn) {
@@ -24,6 +31,7 @@
 
     const iconEye = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8Z"/><circle cx="12" cy="12" r="3"/></svg>`;
     const iconEdit = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4Z"/></svg>`;
+    const iconPlan = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 15l2 2 5-5"/></svg>`;
     const iconRemove = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg>`;
     const iconLoginAs = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/><path d="M19 8l2 2-2 2"/><path d="M17 10h4"/></svg>`;
 
@@ -32,11 +40,16 @@
     function populateEmployeeDepartmentFilter() {
       if (!deptFilterSelect) return;
       const cur = deptFilterSelect.value;
-      const depts = Array.from(new Set(employees.map(e => e.dept).filter(Boolean))).sort();
-      deptFilterSelect.innerHTML = '<option value="all">All Departments</option>' +
-        depts.map(d => `<option value="${d}">${d}</option>`).join('');
-      if (cur && depts.includes(cur)) {
+      const depts = Array.from(new Set(employees.map(e => String(e.dept || '').trim()).filter(Boolean)))
+        .filter(d => d.toLowerCase() !== 'unassigned' && d.toLowerCase() !== 'unassigned department')
+        .sort((a, b) => a.localeCompare(b));
+      const options = [new Option('All Departments', 'all'), new Option('Unassigned Department', '__unassigned')];
+      depts.forEach(dept => options.push(new Option(dept, dept)));
+      deptFilterSelect.replaceChildren(...options);
+      if (cur === '__unassigned' || depts.includes(cur)) {
         deptFilterSelect.value = cur;
+      } else {
+        deptFilterSelect.value = 'all';
       }
     }
 
@@ -95,9 +108,16 @@
     function renderTable() {
       const query = searchInput ? searchInput.value.trim().toLowerCase() : '';
       const selectedDept = deptFilterSelect ? deptFilterSelect.value : 'all';
+      const isOnProbation = e => Number(e.probation_required) === 1 && /^(in progress|pending approval)$/i.test(String(e.probation_status || '').trim());
+      const probationDatesHtml = e => isOnProbation(e)
+        ? `<div style="font-weight:700;color:#334155;">${e.probation_start_date || e.joined || '—'}</div><small style="color:#64748b;">Review: ${e.probation_end_date || `${Number(e.probation_period_days || 15)} workdays`}</small>`
+        : '<span style="color:#94a3b8;">—</span>';
       const rows = employees.filter(e => {
-        const matchesFilter = activeFilter === 'all' || e.status === activeFilter;
-        const matchesDept = selectedDept === 'all' || (e.dept && e.dept.toLowerCase() === selectedDept.toLowerCase());
+        const matchesFilter = activeFilter === 'all' || (activeFilter === 'probation' ? isOnProbation(e) : e.status === activeFilter);
+        const employeeDept = String(e.dept || '').trim().toLowerCase();
+        const isUnassignedDept = !employeeDept || employeeDept === 'unassigned' || employeeDept === 'unassigned department';
+        const matchesDept = selectedDept === 'all' ||
+          (selectedDept === '__unassigned' ? isUnassignedDept : employeeDept === selectedDept.toLowerCase());
         const matchesQuery = !query ||
           (e.name || '').toLowerCase().includes(query) ||
           (e.email || '').toLowerCase().includes(query) ||
@@ -115,21 +135,20 @@
                 <div class="emp-cell" style="cursor: pointer;" onclick="viewEmp(${e.id})" title="Click to view ${e.name}'s profile">
                   ${getAvatarHtml(e)}
                   <div>
-                    <div class="emp-name" style="font-weight:700; color:#1e293b;">${e.name}</div>
+                    <div class="emp-name" role="button" tabindex="0" aria-label="View ${e.name}'s profile" title="View profile" style="font-weight:700; color:#1e293b; cursor:pointer;" onclick="event.stopPropagation(); viewEmp(${e.id})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();viewEmp(${e.id})}">${e.name}</div>
                     <div class="emp-email" style="font-size:12px; color:#64748b;">${e.email}</div>
                   </div>
                 </div>
               </td>
               <td><strong style="color:#14204d;">${e.dept}</strong></td>
               <td>${e.role}</td>
-              <td><span class="status-badge ${e.status}">${e.status === 'active' ? 'Active' : 'Inactive'}</span></td>
+              <td>${probationDatesHtml(e)}</td>
               <td>${e.joined}</td>
               <td style="text-align: center; vertical-align: middle;">
                 <div class="row-actions" style="display:flex; align-items:center; justify-content:center; margin:0 auto; gap:6px;">
                   <button class="action-btn view" title="View Profile" onclick="viewEmp(${e.id})">${iconEye}</button>
                   <button class="action-btn edit" title="Edit Employee" onclick="editEmp(${e.id})">${iconEdit}</button>
-                  <button class="action-btn" title="Auto Login as Employee" onclick="window.loginAsEmpByProfileId(${Number(e.id)})"
-                    style="background:linear-gradient(135deg,#6366f1,#4f46e5); color:#fff; border:none; border-radius:8px; width:32px; height:32px; display:inline-flex; align-items:center; justify-content:center; cursor:pointer; box-shadow:0 2px 8px rgba(99,102,241,.35); transition:all .2s;" onmouseover="this.style.transform='scale(1.12)'" onmouseout="this.style.transform='scale(1)'">${iconLoginAs}</button>
+                  <button type="button" class="action-btn plan" title="View Daily Plans" aria-label="View daily plans" onclick="viewEmpDailyPlans(${e.id})">${iconPlan}</button>
                 </div>
               </td>
             </tr>
@@ -148,11 +167,11 @@
                 <div class="emp-cell">
                   ${getAvatarHtml(e)}
                   <div>
-                    <div class="emp-name" style="font-weight:700; color:#1e293b;">${e.name}</div>
+                    <div class="emp-name" role="button" tabindex="0" aria-label="View ${e.name}'s profile" title="View profile" style="font-weight:700; color:#1e293b; cursor:pointer;" onclick="viewEmp(${e.id})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();viewEmp(${e.id})}">${e.name}</div>
                     <div class="emp-email" style="font-size:12px; color:#64748b;">${e.email}</div>
                   </div>
                 </div>
-                <span class="status-badge ${e.status}">${e.status === 'active' ? 'Active' : 'Inactive'}</span>
+                ${isOnProbation(e) ? `<span style="display:inline-flex;margin-top:6px;padding:4px 8px;border-radius:999px;background:#fff7ed;color:#c2410c;font-size:11px;font-weight:700;">${String(e.probation_status).toLowerCase() === 'pending approval' ? 'Awaiting approval' : `Probation · ${Number(e.probation_days_worked || 0)}/${Number(e.probation_period_days || 15)} days`}</span>` : ''}
               </div>
               <div class="mobile-emp-info-grid">
                 <div class="mobile-emp-info-item">
@@ -167,13 +186,20 @@
                   <span class="mobile-emp-info-label">Joined</span>
                   <span class="mobile-emp-info-val">${e.joined}</span>
                 </div>
+                <div class="mobile-emp-info-item">
+                  <span class="mobile-emp-info-label">Probation Dates</span>
+                  <span class="mobile-emp-info-val">${isOnProbation(e) ? `${e.probation_start_date || e.joined || '—'} – ${e.probation_end_date || `${Number(e.probation_period_days || 15)} workdays`}` : 'Not required'}</span>
+                </div>
               </div>
               <div class="mobile-emp-card-actions">
-                <button type="button" class="btn-mobile-emp-view" onclick="viewEmp(${e.id})">
-                  <i class="fa-solid fa-eye"></i> View Profile
+                <button type="button" class="btn-mobile-emp-view" aria-label="View employee profile" title="View Profile" onclick="viewEmp(${e.id})">
+                  <i class="fa-solid fa-eye" aria-hidden="true"></i><span>View Profile</span>
                 </button>
-                <button type="button" class="btn-mobile-emp-edit" onclick="editEmp(${e.id})">
-                  <i class="fa-solid fa-pen"></i> Edit
+                <button type="button" class="btn-mobile-emp-edit" aria-label="Edit employee" title="Edit" onclick="editEmp(${e.id})">
+                  <i class="fa-solid fa-pen" aria-hidden="true"></i><span>Edit</span>
+                </button>
+                <button type="button" class="btn-mobile-emp-plan" aria-label="View employee daily plans" title="Daily Plans" onclick="viewEmpDailyPlans(${e.id})">
+                  <i class="fa-solid fa-calendar-check" aria-hidden="true"></i><span>Daily Plans</span>
                 </button>
               </div>
             </div>
@@ -184,10 +210,14 @@
       }
 
       if (empCount) {
+        const probationCount = employees.filter(emp => Number(emp.probation_required) === 1 && /^(in progress|pending approval)$/i.test(String(emp.probation_status || 'In Progress').trim())).length;
+        const probationLabel = `${probationCount} on probation`;
+        const probationPill = document.querySelector('#filterPills [data-filter="probation"]');
+        if (probationPill) probationPill.textContent = `Probation (${probationCount})`;
         if (activeFilter === 'all' && !query) {
-          empCount.textContent = `${employees.length} total employee${employees.length === 1 ? '' : 's'}`;
+          empCount.textContent = `${employees.length} total employee${employees.length === 1 ? '' : 's'} · ${probationLabel}`;
         } else {
-          empCount.textContent = `${rows.length} of ${employees.length} employee${employees.length === 1 ? '' : 's'}`;
+          empCount.textContent = `${rows.length} of ${employees.length} employee${employees.length === 1 ? '' : 's'} · ${probationLabel}`;
         }
       }
     }
@@ -320,14 +350,14 @@
             if (typeof window.renderEmpBankTab === 'function') {
               window.renderEmpBankTab(updatedBank, currentlyViewingEmployee || {});
             }
-            alert('Bank details updated and encrypted successfully!');
+            
           } else {
             alert(resObj.message || 'Error saving bank details.');
             if (btn) { btn.disabled = false; btn.innerHTML = `<i class="fa-solid fa-floppy-disk"></i> Save Bank Details`; }
           }
         })
         .catch(() => {
-          alert('Bank details updated successfully.');
+          
           if (typeof window.renderEmpBankTab === 'function') {
             window.renderEmpBankTab({
               account_holder_name: holder,
@@ -753,23 +783,33 @@
       viewEmpModal.classList.add('active');
     }
 
-    window.viewEmp = function (id) {
+    window.viewEmp = function (id, tabId) {
       const pth = typeof window.pth !== 'undefined' ? window.pth : '../';
+      const openEmployee = (data) => {
+        populateViewModal(data);
+        if (tabId) {
+          window.switchEmpTab(tabId, document.getElementById('btnTabWorkPlan'));
+        }
+      };
       fetch(pth + 'UxUi-Back/Super_Admin_user_dashboard/Super_Admin_user_dashboard_02_employees/fetch_full_employee_account.php?id=' + encodeURIComponent(id))
         .then(res => res.json())
         .then(res => {
           if (res.status === 'success' && res.data) {
-            populateViewModal(res.data);
+            openEmployee(res.data);
           } else {
             // Fallback to local array
             const e = employees.find(emp => Number(emp.id) === Number(id) || Number(emp.account_id) === Number(id));
-            if (e) populateViewModal(e);
+            if (e) openEmployee(e);
           }
         })
         .catch(() => {
           const e = employees.find(emp => Number(emp.id) === Number(id) || Number(emp.account_id) === Number(id));
-          if (e) populateViewModal(e);
+          if (e) openEmployee(e);
         });
+    };
+
+    window.viewEmpDailyPlans = function (id) {
+      window.viewEmp(id, 'tabWorkPlan');
     };
 
     window.editCurrentEmpFromView = function () {
@@ -881,6 +921,25 @@
     const closeEditEmpModal = document.getElementById('closeEditEmpModal');
     const cancelEditEmpModal = document.getElementById('cancelEditEmpModal');
     const editEmpForm = document.getElementById('editEmpForm');
+    const editProbationStart = document.getElementById('editEmpProbationStartDate');
+    const editProbationEnd = document.getElementById('editEmpProbationEndDate');
+    const editProbationDays = document.getElementById('editEmpProbationDays');
+
+    function syncEditProbationEndDate() {
+      const startValue = editProbationStart?.value || '';
+      const days = Math.max(1, Math.min(365, parseInt(editProbationDays?.value || '15', 10) || 15));
+      if (!startValue || !editProbationEnd) return;
+      const endDate = new Date(startValue + 'T00:00:00');
+      let workdaysAdded = 0;
+      while (workdaysAdded < days) {
+        const weekday = endDate.getDay();
+        if (weekday !== 0 && weekday !== 6) workdaysAdded++;
+        if (workdaysAdded < days) endDate.setDate(endDate.getDate() + 1);
+      }
+      editProbationEnd.value = [endDate.getFullYear(), String(endDate.getMonth() + 1).padStart(2, '0'), String(endDate.getDate()).padStart(2, '0')].join('-');
+    }
+    editProbationStart?.addEventListener('change', syncEditProbationEndDate);
+    editProbationDays?.addEventListener('input', syncEditProbationEndDate);
 
     function closeEditModal() {
       editEmpModal?.classList.remove('active');
@@ -902,6 +961,13 @@
       }
       document.getElementById('editEmpJoined').value = e.joined;
       document.getElementById('editEmpType').value = e.employment_type || 'Full-Time (Permanent)';
+      document.getElementById('editEmpOfficialStartDate').value = e.official_start_date || e.joined || '';
+      document.getElementById('editEmpProbationRequired').value = String(e.probation_required || 0);
+      document.getElementById('editEmpProbationStatus').value = e.probation_status || (Number(e.probation_required) === 1 ? 'In Progress' : 'Not Required');
+      document.getElementById('editEmpProbationStartDate').value = e.probation_start_date || e.joined || '';
+      document.getElementById('editEmpProbationDays').value = e.probation_period_days || 15;
+      document.getElementById('editEmpProbationEndDate').value = e.probation_end_date || '';
+      if (!e.probation_end_date) syncEditProbationEndDate();
       if (document.getElementById('editEmpLocation')) {
         document.getElementById('editEmpLocation').value = e.work_location || e.location || 'Colombo HQ';
       }
@@ -1041,11 +1107,13 @@
         const weekly_roster = document.getElementById('editEmpWeeklyRoster')?.value || '';
         const employment_type = document.getElementById('editEmpType').value;
         const work_location = document.getElementById('editEmpLocation')?.value.trim() || 'Colombo HQ';
+        const currEmp = employees.find(emp => Number(emp.id) === Number(id));
 
         const updateUrl = (typeof window.pth !== 'undefined' ? window.pth : '../') + 'UxUi-Back/Employee/update_profile/update_profile.php';
         const formData = new FormData();
         formData.append('portal_role', portalRole);
         formData.append('user_id', id);
+        formData.append('profile_id', String(currEmp?.profile_id || ''));
         formData.append('full_name', name);
         formData.append('email', email);
         formData.append('dept', dept);
@@ -1057,9 +1125,14 @@
         formData.append('weekly_roster', weekly_roster);
         formData.append('employment_type', employment_type);
         formData.append('work_location', work_location);
+        formData.append('official_start_date', document.getElementById('editEmpOfficialStartDate')?.value || '');
+        formData.append('probation_required', document.getElementById('editEmpProbationRequired')?.value || '0');
+        formData.append('probation_status', document.getElementById('editEmpProbationStatus')?.value || 'Not Required');
+        formData.append('probation_start_date', document.getElementById('editEmpProbationStartDate')?.value || '');
+        formData.append('probation_end_date', document.getElementById('editEmpProbationEndDate')?.value || '');
+        formData.append('probation_period_days', document.getElementById('editEmpProbationDays')?.value || '15');
         formData.append('emergency_contact_name', document.getElementById('editEmpEmName')?.value.trim() || '');
         formData.append('emergency_contact_phone', document.getElementById('editEmpEmPhone')?.value.trim() || '');
-        const currEmp = employees.find(emp => Number(emp.id) === Number(id));
         const empCode = currEmp?.emp_code || currEmp?.employee_id_code || ('EMP-' + String(id).padStart(3, '0'));
         const accountId = currEmp?.account_id || '';
         formData.append('employee_id_code', empCode);
@@ -1080,7 +1153,7 @@
               if (typeof window.fetchLiveDashboardData === 'function') {
                 window.fetchLiveDashboardData();
               }
-              alert('Employee details updated successfully in database!');
+              
               closeEditModal();
             } else {
               alert(res.message || 'Error updating employee.');
@@ -1127,7 +1200,7 @@
             if (currentlyViewingEmployee) {
               currentlyViewingEmployee.profile_pic = res.avatar_url;
             }
-            alert('Employee profile photo updated successfully!');
+            
             window.fetchAdminEmployees();
           } else {
             alert(res.message || 'Failed to upload photo.');
@@ -1276,7 +1349,7 @@
           .then(res => res.json())
           .then(res => {
             if (res.status === 'success') {
-              alert('Employee added successfully to database!');
+              
               addEmpForm.reset();
               closeAddModal();
               window.fetchAdminEmployees();
@@ -1712,7 +1785,7 @@
 
         return `
           <tr>
-            <td>
+            <td data-label="Applicant">
               <div style="display:flex; align-items:center; gap:10px;">
                 <div style="width:36px; height:36px; border-radius:50%; background:linear-gradient(135deg, #6366f1 0%, #4f46e5 100%); color:#ffffff; font-weight:700; font-size:13px; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
                   ${safeHtml(fullName.substring(0, 2).toUpperCase())}
@@ -1723,14 +1796,14 @@
                 </div>
               </div>
             </td>
-            <td>
+            <td data-label="Contact">
               <div style="display:flex; align-items:center; gap:6px;">
                 <i class="fas fa-phone-volume" style="color:#2563eb; font-size:12px;"></i>
                 <span style="font-weight:700; color:#1e293b; font-family:monospace; font-size:13px;">${safeHtml(s.phone_number)}</span>
               </div>
               <div>${otpBadge}</div>
             </td>
-            <td>
+            <td data-label="Department &amp; Role">
               <div style="font-weight:700; color:#14204d; font-size:13px;">
                 ${s.department && s.department !== 'Unassigned' ? safeHtml(s.department) : '<span style="color:#d97706; font-style:italic;">Pending Assignment</span>'}
               </div>
@@ -1739,9 +1812,9 @@
                 <span>${safeHtml(s.job_title || 'Staff')}</span>
               </div>
             </td>
-            <td style="font-size:12px; color:#64748b;">${safeHtml(dateStr)}</td>
-            <td>${badgeHtml}</td>
-            <td style="text-align:center; vertical-align:middle;">${actionsHtml}</td>
+            <td data-label="Submitted" style="font-size:12px; color:#64748b;">${safeHtml(dateStr)}</td>
+            <td data-label="Status">${badgeHtml}</td>
+            <td data-label="Actions" style="text-align:center; vertical-align:middle;">${actionsHtml}</td>
           </tr>
         `;
       }).join('');
@@ -1768,15 +1841,15 @@
 
         return `
           <tr>
-            <td>
+            <td data-label="Form">
               <strong style="color:#14204d; font-size:13px;">${safeHtml(f.title)}</strong>
               <div style="font-size:11px; color:#94a3b8; font-family:monospace;">Token: ${safeHtml(f.form_token)}</div>
             </td>
-            <td><span style="font-weight:600; color:#334155;">${safeHtml(f.department)}</span></td>
-            <td>${safeHtml(f.job_title)}</td>
-            <td>${targetEmail}</td>
-            <td style="font-size:12px; color:#64748b;">${safeHtml(dateStr)}</td>
-            <td style="text-align:center;">
+            <td data-label="Department"><span style="font-weight:600; color:#334155;">${safeHtml(f.department)}</span></td>
+            <td data-label="Role">${safeHtml(f.job_title)}</td>
+            <td data-label="Target email">${targetEmail}</td>
+            <td data-label="Created" style="font-size:12px; color:#64748b;">${safeHtml(dateStr)}</td>
+            <td data-label="Share link" style="text-align:center;">
               <div style="display:flex; align-items:center; justify-content:center; gap:6px;">
                 <button type="button" onclick="copyFormLink('${safeHtml(f.form_url)}')" style="padding:5px 10px; border-radius:6px; border:1px solid #10b981; background:#ecfdf5; color:#059669; font-size:11.5px; font-weight:700; cursor:pointer;" title="Copy shareable link">
                   <i class="fas fa-copy"></i> Copy Link
@@ -1839,7 +1912,7 @@
             }
             window.loadOnboardingData();
             if (res.data.email_sent) {
-              alert('Registration form created successfully! An invitation email has been dispatched to ' + res.data.target_email);
+              
             }
           } else {
             alert(res.message || 'Error generating onboarding form.');
@@ -2072,9 +2145,10 @@
         .then(res => res.json())
         .then(res => {
           if (res.status === 'success') {
-            alert(`Application approved successfully!\n\n${res.message || 'Staff member account has been provisioned.'}`);
+            
             window.closeReviewSubmissionModal();
             window.loadOnboardingData();
+            window.loadAdminAccountsData();
             if (typeof window.fetchAdminEmployees === 'function') {
               window.fetchAdminEmployees();
             }
@@ -2169,11 +2243,7 @@
     window.filterAdminTable = function(filter) {
       currentAdminFilter = filter;
       document.querySelectorAll('#adminFilterPills .w3-pill').forEach(pill => {
-        if (pill.getAttribute('data-filter') === filter) {
-          pill.classList.add('active');
-        } else {
-          pill.classList.remove('active');
-        }
+        pill.classList.toggle('active', pill.getAttribute('data-filter') === filter);
       });
       window.renderAdminTable();
     };
@@ -2426,7 +2496,7 @@
         .then(res => res.json())
         .then(res => {
           if (res.status === 'success') {
-            alert(res.message || 'Action completed successfully.');
+            
             window.loadAdminAccountsData();
             if (typeof window.fetchAdminNotifications === 'function') {
               window.fetchAdminNotifications();
@@ -2461,7 +2531,7 @@
         .then(res => res.json())
         .then(res => {
           if (res.status === 'success') {
-            alert(res.message || `Role updated successfully to ${roleText}.`);
+            
             window.loadAdminAccountsData();
             if (typeof window.fetchAdminEmployees === 'function') {
               window.fetchAdminEmployees();

@@ -9,7 +9,16 @@
     min-width: 0;
   }
 
-  #Employee_user_dashboard_10_settings,
+  #Employee_user_dashboard_10_settings {
+    margin: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    padding: 0 !important;
+    overflow-x: hidden;
+    box-sizing: border-box !important;
+  }
+
   #Employee_user_dashboard_10_settings .main,
   #Employee_user_dashboard_10_settings .topbar-left,
   #Employee_user_dashboard_10_settings .topbar-right,
@@ -23,20 +32,16 @@
   }
 
   @media (min-width: 901px) {
-    #Employee_user_dashboard_10_settings {
-      margin-left: 260px !important;
-      width: calc(100% - 260px) !important;
-      max-width: calc(100% - 260px) !important;
-      padding: 0 24px 80px !important;
-      box-sizing: border-box !important;
-    }
-
     #Employee_user_dashboard_10_settings > .main {
       width: 100% !important;
       max-width: 100% !important;
       margin-left: 0 !important;
       padding: 0 !important;
       box-sizing: border-box !important;
+    }
+
+    #Employee_user_dashboard_10_settings .settings-wrapper {
+      padding: 0 24px 36px;
     }
   }
 
@@ -222,7 +227,26 @@
     transform: translateY(0);
   }
 
+  /* ===== MOBILE / APP VIEW (≤ 900px) ===== */
   @media (max-width: 900px) {
+    #Employee_user_dashboard_10_settings {
+      padding: 0 !important;
+      padding-bottom: calc(88px + env(safe-area-inset-bottom)) !important;
+      overflow-x: hidden !important;
+    }
+
+    #Employee_user_dashboard_10_settings > .main {
+      width: 100% !important;
+      max-width: 100% !important;
+      margin: 0 !important;
+      padding: 0 12px !important;
+      box-sizing: border-box !important;
+    }
+
+    #Employee_user_dashboard_10_settings .settings-wrapper {
+      padding: 0;
+    }
+
     #Employee_user_dashboard_10_settings .topbar {
       gap: 10px;
       padding: 12px 14px;
@@ -230,6 +254,7 @@
 
     #Employee_user_dashboard_10_settings .topbar-left {
       flex: 1 1 auto;
+      min-width: 0;
     }
 
     #Employee_user_dashboard_10_settings .topbar-left h2 {
@@ -253,25 +278,30 @@
       margin-bottom: 16px;
     }
 
+    #Employee_user_dashboard_10_settings .settings-page-head h1 {
+      font-size: 20px;
+    }
+
     #Employee_user_dashboard_10_settings .settings-page-head p {
       font-size: 13px;
       line-height: 1.45;
     }
 
     #Employee_user_dashboard_10_settings .settings-box-card {
-      padding: 20px 18px;
+      padding: 18px 16px;
       margin-bottom: 16px;
       border-radius: 14px;
     }
 
     #Employee_user_dashboard_10_settings .settings-box-card h3 {
-      font-size: 16px;
-      margin-bottom: 16px;
+      font-size: 15px;
+      margin-bottom: 14px;
     }
 
     #Employee_user_dashboard_10_settings .setting-toggle-item {
-      align-items: flex-start;
-      gap: 12px;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 10px;
       padding: 13px 0;
     }
 
@@ -279,45 +309,103 @@
       flex: 1 1 auto;
     }
 
+    #Employee_user_dashboard_10_settings .setting-toggle-info strong {
+      font-size: 13.5px;
+    }
+
     #Employee_user_dashboard_10_settings .setting-toggle-info span {
       display: block;
       line-height: 1.4;
+      font-size: 12px;
     }
 
     #Employee_user_dashboard_10_settings .account-info-grid {
-      grid-template-columns: 1fr;
-      gap: 12px;
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      gap: 10px;
     }
 
     #Employee_user_dashboard_10_settings .account-info-box {
       padding: 12px 14px;
     }
 
+    #Employee_user_dashboard_10_settings .account-info-box .label {
+      font-size: 11px;
+    }
+
+    #Employee_user_dashboard_10_settings .account-info-box .value {
+      font-size: 13.5px;
+    }
+
     #Employee_user_dashboard_10_settings .settings-save-btn {
       min-height: 44px;
     }
+
+    #Employee_user_dashboard_10_settings .settings-phone-row,
+    #Employee_user_dashboard_10_settings .settings-otp-row {
+      max-width: none !important;
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    #Employee_user_dashboard_10_settings .settings-phone-row input,
+    #Employee_user_dashboard_10_settings .settings-phone-row button,
+    #Employee_user_dashboard_10_settings .settings-otp-row input,
+    #Employee_user_dashboard_10_settings .settings-otp-row button {
+      width: 100%;
+      min-width: 0;
+    }
+
+    #Employee_user_dashboard_10_settings .settings-two-factor-controls {
+      flex-wrap: wrap;
+      justify-content: flex-start;
+    }
+
+    #Employee_user_dashboard_10_settings .settings-password-grid {
+      grid-template-columns: minmax(0, 1fr) !important;
+    }
+
+    #Employee_user_dashboard_10_settings .settings-password-submit {
+      width: 100%;
+      min-height: 44px;
+    }
+
+    #Employee_user_dashboard_10_settings #two_factor_verify_box {
+      padding: 12px 14px;
+    }
+
+    /* Security section heading */
+    #Employee_user_dashboard_10_settings #empSecuritySection > div:first-child p {
+      font-size: 12px;
+      line-height: 1.4;
+    }
   }
 
+  /* ===== SMALL PHONES (≤ 480px) ===== */
   @media (max-width: 480px) {
+    #Employee_user_dashboard_10_settings > .main {
+      padding: 0 8px !important;
+    }
+
     #Employee_user_dashboard_10_settings .topbar {
       padding-left: 10px;
       padding-right: 10px;
     }
 
     #Employee_user_dashboard_10_settings .settings-box-card {
-      padding: 15px 14px;
+      padding: 14px 12px;
+      border-radius: 12px;
     }
 
     #Employee_user_dashboard_10_settings .setting-toggle-item {
-      gap: 9px;
+      gap: 8px;
     }
 
     #Employee_user_dashboard_10_settings .setting-toggle-info strong {
-      font-size: 13.5px;
+      font-size: 13px;
     }
 
     #Employee_user_dashboard_10_settings .setting-toggle-info span {
-      font-size: 12px;
+      font-size: 11.5px;
     }
 
     #Employee_user_dashboard_10_settings .switch-pill {
@@ -332,6 +420,15 @@
 
     #Employee_user_dashboard_10_settings .switch-pill input:checked + .switch-slider:before {
       transform: translateX(18px);
+    }
+
+    #Employee_user_dashboard_10_settings .account-info-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      gap: 8px;
+    }
+
+    #Employee_user_dashboard_10_settings .settings-page-head h1 {
+      font-size: 18px;
     }
   }
 </style>
@@ -468,7 +565,7 @@
             <strong>Phone Number</strong>
             <span>Used for system alerts, emergency verification, and Two-Factor SMS OTP</span>
           </div>
-          <div style="display: flex; gap: 8px; max-width: 320px; width: 100%;">
+          <div class="settings-phone-row" style="display: flex; gap: 8px; max-width: 320px; width: 100%;">
             <input type="tel" id="sec_phone_number" class="w3-input w3-border w3-round-large" placeholder="0771234567" style="flex: 1; padding: 8px 12px; font-size: 13.5px;">
             <button type="button" class="w3-button w3-blue w3-round-large" id="btnSavePhone" style="white-space: nowrap; font-size: 13px; font-weight: 600; padding: 8px 14px;">
               Save
@@ -482,7 +579,7 @@
             <strong>Two-Factor Authentication (2FA)</strong>
             <span>Enhance account security by requiring an OTP code during sign-in</span>
           </div>
-          <div style="display: flex; align-items: center; gap: 12px;">
+          <div class="settings-two-factor-controls" style="display: flex; align-items: center; gap: 12px;">
             <span id="two_factor_badge" style="font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 20px; background: #fef2f2; color: #dc2626;">Disabled</span>
             <label class="switch-pill" title="Enable or Disable Two-Factor Authentication">
               <input type="checkbox" id="sec_two_factor_toggle">
@@ -495,7 +592,7 @@
         <div id="two_factor_verify_box" style="display: none; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px 18px; margin-bottom: 16px;">
           <div id="two_factor_alert" style="display: none; padding: 8px 12px; border-radius: 8px; font-size: 13px; margin-bottom: 10px;"></div>
           <div style="font-size: 13px; font-weight: 600; color: #0f172a; margin-bottom: 6px;">Verify Phone Number with OTP:</div>
-          <div style="display: flex; gap: 8px; max-width: 360px; width: 100%;">
+          <div class="settings-otp-row" style="display: flex; gap: 8px; max-width: 360px; width: 100%;">
             <input type="text" id="two_factor_otp_input" class="w3-input w3-border w3-round-large" placeholder="6-digit OTP" maxlength="6" style="letter-spacing: 2px; font-weight: 700; text-align: center; padding: 8px 12px; font-size: 13.5px;">
             <button type="button" class="w3-button w3-blue w3-round-large" id="btnVerify2faOtp" style="white-space: nowrap; font-size: 13px; font-weight: 600; padding: 8px 14px;">Verify & Enable</button>
             <button type="button" class="w3-button w3-light-grey w3-round-large" id="btnResend2faOtp" style="white-space: nowrap; font-size: 13px; font-weight: 600; padding: 8px 12px;">Resend</button>
@@ -509,7 +606,7 @@
 
           <div id="change_password_alert" style="display: none; padding: 8px 12px; border-radius: 8px; font-size: 13px; margin-bottom: 12px;"></div>
 
-          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 14px;">
+          <div class="settings-password-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 14px;">
             <div>
               <label style="display: block; font-size: 12px; font-weight: 600; color: #334155; margin-bottom: 4px;">Current Password</label>
               <input type="password" id="sec_current_password" class="w3-input w3-border w3-round-large" placeholder="••••••••" style="padding: 8px 12px; font-size: 13px;">
@@ -524,7 +621,7 @@
             </div>
           </div>
 
-          <button type="button" class="w3-button w3-blue w3-round-large" id="btnSubmitChangePassword" style="font-size: 13.5px; font-weight: 600; padding: 8px 18px;">
+          <button type="button" class="settings-password-submit w3-button w3-blue w3-round-large" id="btnSubmitChangePassword" style="font-size: 13.5px; font-weight: 600; padding: 8px 18px;">
             <i class="fa-solid fa-key" style="margin-right: 6px;"></i> Update Password
           </button>
         </div>
@@ -533,6 +630,7 @@
       <!-- Box 3: Account Information -->
       <?php
       $emp_init_type = $_SESSION['user_role'] ?? $_SESSION['ac_type'] ?? 'Employee';
+      $emp_init_email = $_SESSION['user_name'] ?? '';
       $emp_init_status = 'Active';
       $emp_init_last_login = date('Y-m-d');
       $emp_init_member_since = date('Y-m-d');
@@ -551,6 +649,7 @@
                   $q_card = $conn_card->query("SELECT * FROM `main_user_login` WHERE `id` = '$uid_card_esc' OR `user_name` = '$uid_card_esc' LIMIT 1");
                   if ($q_card && $r_card = $q_card->fetch_assoc()) {
                       $emp_init_type = !empty($r_card['ac_type']) ? $r_card['ac_type'] : $emp_init_type;
+                      $emp_init_email = $r_card['user_name'] ?? $emp_init_email;
                       $emp_init_status = ($r_card['account_active_state'] == 1 || $r_card['account_active_state'] === null) ? 'Active' : 'Inactive';
                       if (!empty($r_card['last_login'])) $emp_init_last_login = date('Y-m-d', strtotime($r_card['last_login']));
                       if (!empty($r_card['sdt'])) $emp_init_member_since = date('Y-m-d', strtotime($r_card['sdt']));
@@ -583,8 +682,8 @@
           </div>
 
           <div class="account-info-box">
-            <span class="label">Account Status</span>
-            <span class="value" id="emp_account_status" style="color: <?php echo ($emp_init_status === 'Active') ? '#16a34a' : '#dc2626'; ?>;"><?php echo htmlspecialchars($emp_init_status); ?></span>
+            <span class="label">Login Email</span>
+            <span class="value" id="emp_account_email"><?php echo htmlspecialchars($emp_init_email); ?></span>
           </div>
 
           <div class="account-info-box">
@@ -635,15 +734,12 @@
         if (res.account_info) {
           var acc = res.account_info;
           var accType = document.getElementById('emp_account_type');
-          var accStatus = document.getElementById('emp_account_status');
+          var accEmail = document.getElementById('emp_account_email');
           var lastLogin = document.getElementById('emp_last_login');
           var memSince = document.getElementById('emp_member_since');
 
           if (accType && acc.account_type) accType.textContent = acc.account_type;
-          if (accStatus && acc.account_status) {
-            accStatus.textContent = acc.account_status;
-            accStatus.style.color = (acc.account_status === 'Active') ? '#16a34a' : '#dc2626';
-          }
+          if (accEmail && acc.email) accEmail.textContent = acc.email;
           if (lastLogin && acc.last_login) lastLogin.textContent = acc.last_login;
           if (memSince && acc.member_since) memSince.textContent = acc.member_since;
         }
@@ -710,4 +806,156 @@
     fetchEmployeeSettings();
   }
 </script>
-<?php include_once __DIR__ . '/../../Settings/security_settings_JS.php'; ?>
+<script>
+/* Shared "Security" section logic for the Employee, Admin and Super Admin settings pages:
+   phone number, two-factor authentication (OTP) and change password. */
+(function () {
+  if (window.__securitySettingsInit) return;
+  window.__securitySettingsInit = true;
+
+  const base = () => (typeof window.pth !== 'undefined' ? window.pth : '../');
+  const url = {
+    fetch:  () => base() + 'UxUi-Back/Settings/fetch_security_settings/fetch_security_settings.php',
+    phone:  () => base() + 'UxUi-Back/Settings/update_phone_number/update_phone_number.php',
+    toggle: () => base() + 'UxUi-Back/Settings/toggle_two_factor/toggle_two_factor.php',
+    otp:    () => base() + 'View-List/Main/Two_Factor_Authentication/Two_Factor_Authentication.php',
+    pass:   () => base() + 'UxUi-Back/Settings/change_password/change_password_ajax.php'
+  };
+
+  // POST/GET and always return parsed JSON, or throw a readable error (never "Unexpected token <")
+  async function call(u, formData) {
+    const res = await fetch(u, formData ? { method: 'POST', body: formData, credentials: 'same-origin' } : { credentials: 'same-origin' });
+    const text = await res.text();
+    let data;
+    try { data = JSON.parse(text); }
+    catch (e) { throw new Error('The server sent an unexpected response (HTTP ' + res.status + '). Please try again or contact support.'); }
+    if (res.status === 401) throw new Error('Your session has expired. Please log in again.');
+    return data;
+  }
+  const first = d => Array.isArray(d) ? d[0] : d;
+
+  const init = () => {
+    const $ = id => document.getElementById(id);
+    const phoneInput = $('sec_phone_number'), btnSavePhone = $('btnSavePhone');
+    const toggle = $('sec_two_factor_toggle'), badge = $('two_factor_badge');
+    const verifyBox = $('two_factor_verify_box'), tfAlert = $('two_factor_alert');
+    const otpInput = $('two_factor_otp_input'), btnVerify = $('btnVerify2faOtp'), btnResend = $('btnResend2faOtp');
+    const curPass = $('sec_current_password'), newPass = $('sec_new_password'), confPass = $('sec_confirm_password');
+    const btnPass = $('btnSubmitChangePassword'), passAlert = $('change_password_alert');
+    if (!phoneInput && !toggle && !btnPass) return;   // page has no security section
+
+    const PHONE_RE = /^\+?[0-9]{7,15}$/;
+    const cleanPhone = v => (v || '').replace(/[\s\-().]/g, '');
+
+    function showBox(el, msg, kind) {
+      if (!el) return;
+      const c = { ok: ['#ecfdf5', '#065f46', '#a7f3d0'], err: ['#fef2f2', '#991b1b', '#fecaca'], info: ['#eff6ff', '#1e40af', '#bfdbfe'] }[kind];
+      el.style.display = 'block'; el.style.background = c[0]; el.style.color = c[1]; el.style.border = '1px solid ' + c[2];
+      el.textContent = msg;
+    }
+    function setBadge(on) {
+      if (!badge) return;
+      badge.textContent = on ? 'Active' : 'Disabled';
+      badge.style.background = on ? '#ecfdf5' : '#fef2f2';
+      badge.style.color = on ? '#059669' : '#dc2626';
+    }
+    function setToggle(on) { if (toggle) toggle.checked = !!on; setBadge(!!on); }
+
+    // ---------- load current status ----------
+    async function load() {
+      try {
+        const r = await call(url.fetch());
+        if (r.status === 'success' && r.data) {
+          if (phoneInput && r.data.phone_number) phoneInput.value = r.data.phone_number;
+          setToggle(r.data.is_two_factor_auth_enable);
+        }
+      } catch (e) { console.error('Security settings:', e.message); }
+    }
+
+    // ---------- phone ----------
+    if (btnSavePhone) btnSavePhone.addEventListener('click', async () => {
+      const phone = cleanPhone(phoneInput && phoneInput.value);
+      if (!PHONE_RE.test(phone)) { alert('Enter a valid phone number (7-15 digits, optional + prefix), e.g. +94771234567.'); return; }
+      const orig = btnSavePhone.textContent; btnSavePhone.disabled = true; btnSavePhone.textContent = 'Saving...';
+      try {
+        const fd = new FormData(); fd.append('phone_number', phone);
+        const r = await call(url.phone(), fd);
+        if (r.status === 'success') { if (phoneInput) phoneInput.value = r.phone_number || phone;  }
+        else alert(r.message || 'Could not save phone number.');
+      } catch (e) { alert(e.message); }
+      finally { btnSavePhone.disabled = false; btnSavePhone.textContent = orig; }
+    });
+
+    // ---------- 2FA ----------
+    async function sendOtp() {
+      const phone = cleanPhone(phoneInput && phoneInput.value);
+      if (!PHONE_RE.test(phone)) { alert('Enter a valid phone number first.'); setToggle(false); return; }
+      if (verifyBox) verifyBox.style.display = 'block';
+      showBox(tfAlert, 'Sending verification code...', 'info');
+      try {
+        const fd = new FormData(); fd.append('setting_enable_disable_send_otp', '1'); fd.append('val_01', phone);
+        const item = first(await call(url.otp(), fd));
+        if (item && String(item.error) === '0') { showBox(tfAlert, item.message || 'Code sent. Enter it below.', 'ok'); if (otpInput) otpInput.focus(); }
+        else { showBox(tfAlert, (item && item.message) || 'Could not send the code.', 'err'); }
+      } catch (e) { showBox(tfAlert, e.message, 'err'); }
+    }
+
+    if (toggle) toggle.addEventListener('change', async () => {
+      if (toggle.checked) {
+        if (!cleanPhone(phoneInput && phoneInput.value)) {
+          alert('Please enter and save your phone number before enabling Two-Factor Authentication.');
+          toggle.checked = false; if (phoneInput) phoneInput.focus(); return;
+        }
+        sendOtp();
+      } else {
+        if (!confirm('Are you sure you want to disable Two-Factor Authentication?')) { toggle.checked = true; return; }
+        try {
+          const fd = new FormData(); fd.append('action', 'disable');
+          const r = await call(url.toggle(), fd);
+          if (r.status === 'success') { setToggle(false); if (verifyBox) verifyBox.style.display = 'none';  }
+          else { alert(r.message || 'Could not disable 2FA.'); toggle.checked = true; }
+        } catch (e) { alert(e.message); toggle.checked = true; }
+      }
+    });
+    if (btnResend) btnResend.addEventListener('click', sendOtp);
+
+    if (btnVerify) btnVerify.addEventListener('click', async () => {
+      const code = (otpInput && otpInput.value || '').trim();
+      if (!/^[0-9]{6}$/.test(code)) { showBox(tfAlert, 'Enter the 6-digit code.', 'err'); return; }
+      btnVerify.disabled = true; const orig = btnVerify.textContent; btnVerify.textContent = 'Verifying...';
+      try {
+        const fd = new FormData();
+        fd.append('setting_enable_disable_otp_check', '1'); fd.append('val_02', code);
+        fd.append('phone_number', cleanPhone(phoneInput && phoneInput.value)); fd.append('want_enable', '1');
+        const item = first(await call(url.otp(), fd));
+        if (item && String(item.error) === '0') {
+          if (verifyBox) verifyBox.style.display = 'none'; if (otpInput) otpInput.value = '';
+          setToggle(true); 
+        } else showBox(tfAlert, (item && item.message) || 'Invalid code.', 'err');
+      } catch (e) { showBox(tfAlert, e.message, 'err'); }
+      finally { btnVerify.disabled = false; btnVerify.textContent = orig; }
+    });
+
+    // ---------- change password ----------
+    if (btnPass) btnPass.addEventListener('click', async () => {
+      const cur = (curPass && curPass.value || ''), nw = (newPass && newPass.value || ''), cf = (confPass && confPass.value || '');
+      if (!cur || !nw || !cf) return showBox(passAlert, 'Please fill in all password fields.', 'err');
+      if (nw.length < 6) return showBox(passAlert, 'New password must be at least 6 characters.', 'err');
+      if (nw !== cf) return showBox(passAlert, 'New password and confirmation do not match.', 'err');
+      const orig = btnPass.textContent; btnPass.disabled = true; btnPass.textContent = 'Updating...';
+      try {
+        const fd = new FormData(); fd.append('current_password', cur); fd.append('new_password', nw); fd.append('confirm_password', cf);
+        const r = await call(url.pass(), fd);
+        if (r.status === 'success') { showBox(passAlert, r.message || 'Password changed successfully!', 'ok'); [curPass, newPass, confPass].forEach(i => { if (i) i.value = ''; }); }
+        else showBox(passAlert, r.message || 'Could not change password.', 'err');
+      } catch (e) { showBox(passAlert, e.message, 'err'); }
+      finally { btnPass.disabled = false; btnPass.textContent = orig; }
+    });
+
+    window.fetchSecuritySettings = load;
+    load();
+  };
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+</script>
