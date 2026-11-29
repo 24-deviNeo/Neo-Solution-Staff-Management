@@ -106,6 +106,10 @@ require_login(['superadmin', 'super admin', 'super_admin', 'admin']);
             onclick="Super_Admin_user_dashboard_07_OPEN();">
             <i class="fa-solid fa-diagram-project"></i><span>Projects</span>
         </button>
+        <button type="button" class="admin-bottom-nav-link" data-page="daily_work_plan"
+            onclick="Super_Admin_user_dashboard_11_OPEN();">
+            <i class="fa-solid fa-list-check"></i><span>Daily Work Plans</span>
+        </button>
         <button type="button" class="admin-bottom-nav-link" data-page="staff_info"
             onclick="Super_Admin_user_dashboard_12_OPEN();">
             <i class="fa-solid fa-id-card-clip"></i><span>Staff Info</span>
