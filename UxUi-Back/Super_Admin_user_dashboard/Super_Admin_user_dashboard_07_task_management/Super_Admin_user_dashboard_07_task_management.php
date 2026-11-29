@@ -1485,7 +1485,7 @@
       #Super_Admin_user_dashboard_07_task_management .task-layout-tabs { width:100%; }
       #Super_Admin_user_dashboard_07_task_management .task-layout-tab { flex:1; }
       #Super_Admin_user_dashboard_07_task_management .project-controls-row {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
         gap: 8px;
       }
       #Super_Admin_user_dashboard_07_task_management .project-search-box,
