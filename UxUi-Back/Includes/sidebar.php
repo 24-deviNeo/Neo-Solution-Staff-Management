@@ -33,7 +33,7 @@ $current_page = basename($_SERVER['PHP_SELF']);
            data-page="task_management"
            class="sidebar-link">
             <i class="fa-solid fa-clipboard-check"></i>
-            <span>Project Management</span>
+            <span>Projects</span>
         </a>
 
         <a role="button" tabindex="0" onclick="if(typeof Super_Admin_user_dashboard_11_OPEN==='function'){ Super_Admin_user_dashboard_11_OPEN(); } else if(typeof Admin_user_dashboard_11_OPEN==='function'){ Admin_user_dashboard_11_OPEN(); } if(typeof closeAdminSidebar==='function'){ closeAdminSidebar(); }"
