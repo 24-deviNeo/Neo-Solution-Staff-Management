@@ -296,7 +296,11 @@
   function Employee_user_dashboard_07_OPEN(statusFilter) {
     Employee_user_dashboard_close_all();
     var el = document.getElementById("Employee_user_dashboard_07_daily_work_plan");
-    if (el) el.style.display = "";
+    if (el) {
+      el.style.display = "block";
+      var workplanTopbar = el.querySelector('.workplan-page-header');
+      if (workplanTopbar) workplanTopbar.style.display = 'flex';
+    }
     setEmployeeSidebarActive('daily_work_plan');
     window.syncGlobalEmployeeData();
     var searchInput = document.getElementById('workplanSearch');
