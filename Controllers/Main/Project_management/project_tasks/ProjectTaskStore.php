@@ -42,6 +42,14 @@ class ProjectTaskStore
             `task_employee_id` int DEFAULT NULL, PRIMARY KEY (`id`),
             KEY `idx_project_tasks_project` (`project_id`), KEY `idx_project_tasks_employee` (`task_employee_id`)
         ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
+        $this->db->query("CREATE TABLE IF NOT EXISTS `task_attachments` (
+            `id` int NOT NULL AUTO_INCREMENT, `task_id` int NOT NULL,
+            `original_name` varchar(255) NOT NULL, `stored_name` varchar(255) NOT NULL,
+            `file_path` varchar(500) NOT NULL, `mime_type` varchar(100) NOT NULL,
+            `file_size` int unsigned NOT NULL DEFAULT 0,
+            `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+            PRIMARY KEY (`id`), KEY `idx_task_attachments_task` (`task_id`)
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
         foreach ([
             'deadline' => 'timestamp NULL DEFAULT NULL',
             'description' => 'varchar(45) DEFAULT NULL',
@@ -267,7 +275,9 @@ class ProjectTaskStore
             CASE WHEN t.is_completed=1 THEN 'Completed' WHEN t.progress>0 THEN 'In Progress' ELSE 'Pending' END AS status
             FROM project_tasks t LEFT JOIN project p ON p.id=t.project_id
             LEFT JOIN task_employee te ON te.id=t.task_employee_id LEFT JOIN employees e ON e.id=te.employees_id WHERE t.id=? LIMIT 1");
-        $stmt->bind_param('i',$id); $stmt->execute(); $row=$stmt->get_result()->fetch_assoc(); return $row ?: null;
+        $stmt->bind_param('i',$id); $stmt->execute(); $row=$stmt->get_result()->fetch_assoc();
+        if ($row) $row['attachments'] = $this->getTaskAttachments($id);
+        return $row ?: null;
     }
 
     public function getTasks(array $filters = []): array
@@ -280,7 +290,28 @@ class ProjectTaskStore
         if (!empty($filters['search'])) { $s=$this->db->real_escape_string((string)$filters['search']); $sql .= " AND (t.title LIKE '%{$s}%' OR t.description LIKE '%{$s}%')"; }
         if (!empty($filters['status']) && strtolower((string)$filters['status'])!=='all') { $s=$this->db->real_escape_string((string)$filters['status']); $sql .= " AND (CASE WHEN t.is_completed=1 THEN 'Completed' WHEN t.progress>0 THEN 'In Progress' ELSE 'Pending' END)='{$s}'"; }
         if (!empty($filters['department']) && strtolower((string)$filters['department'])!=='all') { $s=$this->db->real_escape_string((string)$filters['department']); $sql .= " AND t.department='{$s}'"; }
-        $sql .= ' ORDER BY t.created_at DESC,t.id DESC'; return $this->rows($this->db->query($sql));
+        $sql .= ' ORDER BY t.created_at DESC,t.id DESC';
+        $tasks = $this->rows($this->db->query($sql));
+        foreach ($tasks as &$task) $task['attachments'] = $this->getTaskAttachments((int)$task['id']);
+        unset($task);
+        return $tasks;
+    }
+
+    public function addTaskAttachment(int $taskId, string $originalName, string $storedName, string $filePath, string $mimeType, int $fileSize): int
+    {
+        $stmt = $this->db->prepare('INSERT INTO task_attachments (task_id,original_name,stored_name,file_path,mime_type,file_size) VALUES (?,?,?,?,?,?)');
+        $stmt->bind_param('issssi', $taskId, $originalName, $storedName, $filePath, $mimeType, $fileSize);
+        $stmt->execute();
+        return (int)$this->db->insert_id;
+    }
+
+    public function getTaskAttachments(int $taskId): array
+    {
+        if ($taskId <= 0) return [];
+        $stmt = $this->db->prepare('SELECT id,original_name,file_path,mime_type,file_size,created_at FROM task_attachments WHERE task_id=? ORDER BY id DESC');
+        $stmt->bind_param('i', $taskId);
+        $stmt->execute();
+        return $this->rows($stmt->get_result());
     }
 
     public function updateTaskStatus(int $id, string $status): array
