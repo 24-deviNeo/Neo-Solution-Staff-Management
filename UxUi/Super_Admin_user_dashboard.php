@@ -76,6 +76,9 @@ require_login(['superadmin', 'super admin', 'super_admin', 'admin']);
             include_once __DIR__ . '/../UxUi-Back/Super_Admin_user_dashboard/Super_Admin_user_dashboard_06_job_roles/JS/Super_Admin_user_dashboard_06_job_roles_JS.php';
 
             include_once __DIR__ . '/../UxUi-Back/Super_Admin_user_dashboard/Super_Admin_user_dashboard_07_task_management/Super_Admin_user_dashboard_07_task_management.php';
+            $dailyWorkPageId = 'Super_Admin_user_dashboard_11_daily_work_plan';
+            include_once __DIR__ . '/../UxUi-Back/Includes/daily_work_plan_page.php';
+            unset($dailyWorkPageId);
             include_once __DIR__ . '/../UxUi-Back/Super_Admin_user_dashboard/Super_Admin_user_dashboard_07_task_management/JS/Super_Admin_user_dashboard_07_task_management_JS.php';
 
             include_once __DIR__ . '/../UxUi-Back/Super_Admin_user_dashboard/Super_Admin_user_dashboard_08_leave_requests/Super_Admin_user_dashboard_08_leave_requests.php';
@@ -101,7 +104,7 @@ require_login(['superadmin', 'super admin', 'super_admin', 'admin']);
         </button>
         <button type="button" class="admin-bottom-nav-link" data-page="task_management"
             onclick="Super_Admin_user_dashboard_07_OPEN();">
-            <i class="fa-solid fa-clipboard-check"></i><span>Tasks</span>
+            <i class="fa-solid fa-diagram-project"></i><span>Projects</span>
         </button>
         <button type="button" class="admin-bottom-nav-link" data-page="staff_info"
             onclick="Super_Admin_user_dashboard_12_OPEN();">
