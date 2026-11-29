@@ -1411,7 +1411,10 @@
       #Admin_user_dashboard_07_task_management .task-project-picker select { width:100%; min-width:0; }
       #Admin_user_dashboard_07_task_management .task-layout-tabs { width:100%; }
       #Admin_user_dashboard_07_task_management .task-layout-tab { flex:1; }
-      #Admin_user_dashboard_07_task_management .project-controls-row { grid-template-columns:1fr; gap:8px; }
+      #Admin_user_dashboard_07_task_management .project-controls-row {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+        gap: 8px !important;
+      }
       #Admin_user_dashboard_07_task_management .project-search-box,
       #Admin_user_dashboard_07_task_management .project-employee-filter { min-height:42px; }
       #Admin_user_dashboard_07_task_management .task-board-columns { grid-template-columns:1fr; gap:10px; }
