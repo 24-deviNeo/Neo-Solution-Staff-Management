@@ -49,6 +49,17 @@ try {
     if ($updaterRole === 'employee' && isset($_POST['status'])) {
         $task = $store->updateTaskStatus($id, $task['status']);
     } else {
+        if ($task['project_id'] > 0 && $task['employee_user_id'] > 0) {
+            $projectAssigneeIds = array_map(
+                static fn(array $member): int => (int)($member['account_id'] ?? 0),
+                $store->getProjectEmployees($task['project_id'])
+            );
+            if (!in_array($task['employee_user_id'], $projectAssigneeIds, true)) {
+                http_response_code(400);
+                echo json_encode(['status' => 'error', 'message' => 'Tasks can only be assigned to employees assigned to this project.']);
+                exit;
+            }
+        }
         $store->saveTask($task);
     }
 
