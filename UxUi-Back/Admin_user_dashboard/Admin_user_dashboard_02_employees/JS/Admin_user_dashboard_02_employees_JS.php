@@ -1398,14 +1398,28 @@
     if (searchInput) searchInput.addEventListener('input', renderTable);
 
     if (filterPills.length > 0) {
+      // Pill click: update active filter and sync dropdown
       filterPills.forEach(pill => {
         pill.addEventListener('click', () => {
           filterPills.forEach(p => p.classList.remove('active'));
           pill.classList.add('active');
           activeFilter = pill.dataset.filter || 'all';
+          // Sync dropdown selection
+          const sel = document.getElementById('filterSelect');
+          if (sel) sel.value = activeFilter;
           renderTable();
         });
       });
+      // Dropdown change: update pills
+      const filterSelect = document.getElementById('filterSelect');
+      if (filterSelect) {
+        filterSelect.addEventListener('change', () => {
+          const val = filterSelect.value;
+          filterPills.forEach(p => p.classList.toggle('active', p.dataset.filter === val));
+          activeFilter = val;
+          renderTable();
+        });
+      }
     }
 
     // ---- Shift & Working Days Selection Helpers ----
