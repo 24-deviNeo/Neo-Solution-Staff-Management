@@ -216,6 +216,7 @@
 
   .w3-filter-pills {
     display: flex;
+    flex-wrap: wrap;
     gap: 8px;
   }
   .w3-pill {
@@ -228,7 +229,10 @@
     color: #475569;
     cursor: pointer;
     white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
     transition: all 0.15s ease;
+    box-sizing: border-box;
   }
   .w3-pill.active {
     background-color: var(--navy);
@@ -861,19 +865,24 @@
     .w3-filter-pills {
       flex: 1 1 auto !important;
       display: flex !important;
+      flex-wrap: wrap !important;
       min-width: 0 !important;
-      gap: 3px !important;
-      overflow: hidden !important;
+      gap: 6px !important;
+      overflow: visible !important;
       padding-bottom: 0 !important;
       box-sizing: border-box !important;
     }
     .w3-filter-pills .w3-pill {
-      flex: 1 1 0 !important;
+      flex: 0 1 auto !important;
       min-width: 0 !important;
-      padding: 7px 4px !important;
+      padding: 7px 12px !important;
       text-align: center !important;
       font-size: 11.5px !important;
       box-sizing: border-box !important;
+      white-space: nowrap !important;
+      overflow: hidden !important;
+      text-overflow: ellipsis !important;
+      max-width: 100% !important;
     }
 
     .w3-table-card { display: none !important; }
@@ -1232,6 +1241,23 @@
       min-width: 0 !important;
       font-size: 12px !important;
     }
+    #sectionAdminAccounts .admin-accounts-filter-row .w3-filter-pills {
+      display: flex !important;
+      flex-wrap: wrap !important;
+      gap: 6px !important;
+      overflow: visible !important;
+      width: 100% !important;
+    }
+    #sectionAdminAccounts .admin-accounts-filter-row .w3-filter-pills .w3-pill {
+      flex: 0 1 auto !important;
+      min-width: 0 !important;
+      padding: 7px 12px !important;
+      font-size: 12px !important;
+      white-space: nowrap !important;
+      overflow: hidden !important;
+      text-overflow: ellipsis !important;
+      max-width: 100% !important;
+    }
     #sectionAdminAccounts .admin-account-stats-grid {
       grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
       gap: 6px !important;
@@ -1547,7 +1573,7 @@
 
       <!-- Toolbar -->
       <div class="w3-toolbar admin-accounts-toolbar" style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; margin-bottom:14px;">
-        <div class="admin-accounts-filter-row" style="display:flex; align-items:center; gap:12px; flex-wrap:wrap; flex:1; min-width:280px;">
+        <div class="admin-accounts-filter-row" style="display:flex; align-items:center; gap:12px; flex-wrap:wrap; flex:1; min-width:0;">
           <div class="w3-search-box">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
             <input type="search" id="adminSearchInput" name="account-search" placeholder="Search accounts by name or email..." autocomplete="new-password" autocapitalize="off" spellcheck="false" readonly onfocus="this.removeAttribute('readonly')" oninput="renderAdminTable()">
