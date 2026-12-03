@@ -299,11 +299,30 @@ class dashboard_details_LIST
                 COALESCE(NULLIF(w.job_title, ''), NULLIF(p.job_title, ''), NULLIF(e.job_roles, ''), '') AS job_title,
                 COALESCE(p.id, e.id, w.employee_profile_id, w.user_id) AS profile_id
             FROM `daily_employee_work_plans` w
-            LEFT JOIN `employee_profiles` p ON (p.id = w.employee_profile_id OR p.user_id = w.user_id)
-            LEFT JOIN `employees` e ON (e.id = w.employee_profile_id OR e.id = w.user_id OR e.main_user_login_id = w.user_id)
+            LEFT JOIN `employee_profiles` p ON p.id = COALESCE(
+                (SELECT p1.id FROM `employee_profiles` p1 WHERE p1.id = w.employee_profile_id LIMIT 1),
+                (SELECT p2.id FROM `employee_profiles` p2 WHERE p2.user_id = w.user_id ORDER BY p2.id DESC LIMIT 1)
+            )
+            LEFT JOIN `employees` e ON e.id = COALESCE(
+                (SELECT e1.id FROM `employees` e1 WHERE e1.id = w.employee_profile_id LIMIT 1),
+                (SELECT e2.id FROM `employees` e2 WHERE e2.main_user_login_id = w.user_id LIMIT 1),
+                (SELECT e3.id FROM `employees` e3 WHERE e3.id = w.user_id LIMIT 1)
+            )
             LEFT JOIN `main_user_login` l ON l.id = w.user_id
             WHERE w.plan_date = '{$today}'
-            GROUP BY w.id
+              AND NOT EXISTS (
+                SELECT 1 FROM `daily_employee_work_plans` newer
+                WHERE newer.plan_date = w.plan_date
+                  AND (
+                    newer.user_id = w.user_id
+                    OR (w.employee_profile_id IS NOT NULL AND newer.employee_profile_id = w.employee_profile_id)
+                    OR (w.employee_profile_id IS NOT NULL AND newer.user_id = w.employee_profile_id)
+                    OR (newer.employee_profile_id IS NOT NULL AND newer.employee_profile_id = w.user_id)
+                    OR EXISTS (SELECT 1 FROM `employee_profiles` ep WHERE ep.id = w.employee_profile_id AND ep.user_id = newer.user_id)
+                    OR EXISTS (SELECT 1 FROM `employee_profiles` ep WHERE ep.id = newer.employee_profile_id AND ep.user_id = w.user_id)
+                  )
+                  AND (newer.updated_at > w.updated_at OR (newer.updated_at = w.updated_at AND newer.id > w.id))
+              )
             ORDER BY w.updated_at DESC, w.id DESC";
         $res = $data_base_obj->get_result($query);
         if ($res && $res->num_rows > 0) {
