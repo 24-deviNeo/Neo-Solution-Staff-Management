@@ -27,6 +27,7 @@
     const empCount = document.getElementById('empCount');
     const searchInput = document.getElementById('searchInput');
     const filterPills = document.querySelectorAll('#filterPills .w3-pill, #filterPills .pill');
+    const employeeStatusFilter = document.getElementById('employeeStatusFilter');
     let activeFilter = 'all';
 
     const iconEye = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8Z"/><circle cx="12" cy="12" r="3"/></svg>`;
@@ -1397,15 +1398,35 @@
     // ---- Search and Filter Listeners ----
     if (searchInput) searchInput.addEventListener('input', renderTable);
 
+    if (employeeStatusFilter) {
+      employeeStatusFilter.addEventListener('change', () => {
+        activeFilter = employeeStatusFilter.value || 'all';
+        renderTable();
+      });
+    }
     if (filterPills.length > 0) {
+      // Pill click: update active filter and sync dropdown
       filterPills.forEach(pill => {
         pill.addEventListener('click', () => {
           filterPills.forEach(p => p.classList.remove('active'));
           pill.classList.add('active');
           activeFilter = pill.dataset.filter || 'all';
+          // Sync dropdown selection
+          const sel = document.getElementById('filterSelect');
+          if (sel) sel.value = activeFilter;
           renderTable();
         });
       });
+      // Dropdown change: update pills
+      const filterSelect = document.getElementById('filterSelect');
+      if (filterSelect) {
+        filterSelect.addEventListener('change', () => {
+          const val = filterSelect.value;
+          filterPills.forEach(p => p.classList.toggle('active', p.dataset.filter === val));
+          activeFilter = val;
+          renderTable();
+        });
+      }
     }
 
     // ---- Shift & Working Days Selection Helpers ----

@@ -982,8 +982,8 @@
             </div>
           </section> -->
 
-          <!-- Section 2: Leave Email & SMTP Setup -->
-          <section class="settings-card" id="smtpSettingsSection">
+          <!-- Section 2: Leave Email & SMTP Setup (hidden from Super Admin) -->
+          <section class="settings-card" id="smtpSettingsSection" style="display:none !important;">
             <div style="display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #f1f5f9; padding-bottom: 10px; margin-bottom: 16px;">
               <div>
                 <h3 style="margin: 0; border-bottom: none; padding-bottom: 0;">Leave Email & SMTP Configuration</h3>

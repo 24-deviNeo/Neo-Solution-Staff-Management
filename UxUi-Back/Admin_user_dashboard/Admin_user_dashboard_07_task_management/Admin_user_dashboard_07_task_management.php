@@ -261,6 +261,7 @@
     .project-card-actions button, .project-detail-actions button, .project-details-back { border:1px solid #dbe3ee; border-radius:9px; background:#fff; color:#14204d; padding:9px 13px; font:inherit; font-size:12px; font-weight:700; cursor:pointer; }
     .project-card-actions button:last-child, .project-detail-actions button:last-child { border-color:#14204d; background:#14204d; color:#fff; }
     #projectDetailsPanel { grid-column:1/-1; padding:20px; border:1px solid #e2e8f0; border-radius:16px; background:#fff; box-shadow:0 3px 12px rgba(20,32,77,.05); }
+    #projectDetailsPanel[hidden] { display:none !important; }
     #projectDetailsDisplay { min-width:0; }
     #projectDetailsDisplay .project-details-grid { display:block; }
     #projectDetailsDisplay .project-details-grid .project-details-block { width:min(100%,240px); margin:0 0 14px auto; padding:12px; border-color:#dbe8fb; background:#f4f8ff; }
@@ -1974,7 +1975,7 @@
           <div id="projectDetailsDisplay">
             <div class="project-details-header">
               <div><h2 id="projectDetailsTitle">Project details</h2><p id="projectDetailsDescription"></p></div>
-              <div class="project-detail-actions"><button type="button" id="projectDetailsEditBtn">Edit</button><button type="button" id="projectDetailsAddTaskBtn">Add Task</button></div>
+              <div class="project-detail-actions"><button type="button" id="projectDetailsAssignEmployeesBtn">Assign Employees</button><button type="button" id="projectDetailsEditBtn">Edit</button><button type="button" id="projectDetailsAddTaskBtn">Add Task</button></div>
             </div>
             <div class="project-details-grid">
               <section class="project-details-block"><h3>Deadline</h3><p id="projectDetailsDeadline">Not set</p></section>
@@ -1989,6 +1990,12 @@
             <div class="w3-form-group"><label for="projectDetailsEditDeadline">Deadline</label><input id="projectDetailsEditDeadline" name="deadline" type="date"></div>
             <div class="w3-form-group"><label>Project employees</label><details class="project-employee-dropdown" id="projectDetailsEmployeeDropdown"><summary id="projectDetailsEmployeeDropdownButton">Search and select employees</summary><div class="project-employee-dropdown-panel"><input type="search" id="projectDetailsEmployeeSearch" placeholder="Search employees by name or email" autocomplete="off"><div class="project-employee-dropdown-options" id="projectDetailsEmployeeOptions" role="group" aria-label="Project employees"></div></div></details><small id="projectDetailsEmployeeSelection"></small></div>
             <div class="project-detail-actions"><button type="button" id="cancelProjectDetailsEditBtn">Cancel</button><button type="submit">Save Changes</button></div>
+          </form>
+          <form id="projectAssignEmployeesForm" hidden>
+            <h2>Assign employees</h2>
+            <input type="hidden" name="employees[]" value="">
+            <div class="w3-form-group"><label>Search and select employees</label><input type="search" id="projectAssignEmployeeSearch" placeholder="Search employees by name or email" autocomplete="off"><div class="project-employee-dropdown-options" id="projectAssignEmployeeOptions" role="group" aria-label="Select project employees"></div><small id="projectAssignEmployeeSelection"></small></div>
+            <div class="project-detail-actions"><button type="button" id="cancelProjectAssignEmployeesBtn">Cancel</button><button type="submit">Save Assigned Employees</button></div>
           </form>
         </section>
 
@@ -2128,7 +2135,6 @@
               <textarea name="description" rows="3" maxlength="250" placeholder="Optional project details"></textarea>
             </div>
             <div class="w3-form-group"><label>Deadline</label><input type="date" name="deadline" id="projectFormDeadline"></div>
-            <div class="w3-form-group"><label>Assign employees to project</label><details class="project-employee-dropdown" id="createProjectEmployeeDropdown"><summary id="createProjectEmployeeDropdownButton">Search and select employees</summary><div class="project-employee-dropdown-panel"><input type="search" id="createProjectEmployeeSearch" placeholder="Search employees by name or email" autocomplete="off"><div class="project-employee-dropdown-options" id="createProjectEmployees" role="group" aria-label="Project employees"></div></div></details><small id="createProjectEmployeeSelection">Select employees who can receive tasks in this project.</small></div>
           </div>
           <div class="w3-modal-footer">
             <button type="button" class="w3-btn-cancel" id="cancelCreateProjectModal">Cancel</button>

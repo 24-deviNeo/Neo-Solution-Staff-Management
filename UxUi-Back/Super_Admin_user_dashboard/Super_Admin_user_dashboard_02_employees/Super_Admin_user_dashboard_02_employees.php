@@ -216,6 +216,7 @@
 
   .w3-filter-pills {
     display: flex;
+    flex-wrap: wrap;
     gap: 8px;
   }
   .w3-pill {
@@ -228,7 +229,10 @@
     color: #475569;
     cursor: pointer;
     white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
     transition: all 0.15s ease;
+    box-sizing: border-box;
   }
   .w3-pill.active {
     background-color: var(--navy);
@@ -861,19 +865,24 @@
     .w3-filter-pills {
       flex: 1 1 auto !important;
       display: flex !important;
+      flex-wrap: wrap !important;
       min-width: 0 !important;
-      gap: 3px !important;
-      overflow: hidden !important;
+      gap: 6px !important;
+      overflow: visible !important;
       padding-bottom: 0 !important;
       box-sizing: border-box !important;
     }
     .w3-filter-pills .w3-pill {
-      flex: 1 1 0 !important;
+      flex: 0 1 auto !important;
       min-width: 0 !important;
-      padding: 7px 4px !important;
+      padding: 7px 12px !important;
       text-align: center !important;
       font-size: 11.5px !important;
       box-sizing: border-box !important;
+      white-space: nowrap !important;
+      overflow: hidden !important;
+      text-overflow: ellipsis !important;
+      max-width: 100% !important;
     }
 
     .w3-table-card { display: none !important; }
@@ -1232,6 +1241,23 @@
       min-width: 0 !important;
       font-size: 12px !important;
     }
+    #sectionAdminAccounts .admin-accounts-filter-row .w3-filter-pills {
+      display: flex !important;
+      flex-wrap: wrap !important;
+      gap: 6px !important;
+      overflow: visible !important;
+      width: 100% !important;
+    }
+    #sectionAdminAccounts .admin-accounts-filter-row .w3-filter-pills .w3-pill {
+      flex: 0 1 auto !important;
+      min-width: 0 !important;
+      padding: 7px 12px !important;
+      font-size: 12px !important;
+      white-space: nowrap !important;
+      overflow: hidden !important;
+      text-overflow: ellipsis !important;
+      max-width: 100% !important;
+    }
     #sectionAdminAccounts .admin-account-stats-grid {
       grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
       gap: 6px !important;
@@ -1266,8 +1292,8 @@
     }
     #sectionAllEmployees .employee-list-controls {
       display: grid !important;
-      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) !important;
-      align-items: center !important;
+      grid-template-columns: minmax(0, 1fr) !important;
+      align-items: stretch !important;
       gap: 8px !important;
       width: 100% !important;
       min-width: 0 !important;
@@ -1282,14 +1308,67 @@
     }
     #sectionAllEmployees .employee-list-controls .w3-search-box { grid-column: 1 !important; padding: 0 10px !important; }
     #sectionAllEmployees .employee-list-controls .w3-search-box input { width: 100% !important; min-width: 0 !important; font-size: 12px !important; }
-    #sectionAllEmployees .employee-list-controls .w3-toolbar-filter-row { display: contents !important; }
-    #sectionAllEmployees .employee-list-controls #empDepartmentFilter {
-      grid-column: 2 !important;
-      flex: none !important;
-      padding: 0 8px !important;
-      font-size: 11px !important;
+    #sectionAllEmployees .employee-list-controls .w3-toolbar-filter-row {
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: stretch !important;
+      grid-column: 1 !important;
+      width: 100% !important;
+      min-width: 0 !important;
+      gap: 8px !important;
     }
-    #sectionAllEmployees .employee-list-controls #filterPills { grid-column: 1 / -1 !important; }
+    #sectionAllEmployees .employee-list-controls #empDepartmentFilter {
+      grid-column: 1 !important;
+      flex: 0 0 44px !important;
+      padding: 0 14px !important;
+      font-size: 13px !important;
+      text-overflow: ellipsis !important;
+    }
+    #sectionAllEmployees .employee-list-controls #filterPills {
+      grid-column: 1 !important;
+      width: 100% !important;
+      min-width: 0 !important;
+      flex-wrap: wrap !important;
+      row-gap: 8px !important;
+    }
+  }
+  #sectionAllEmployees .w3-filter-pills { display: none !important; }
+  #sectionAllEmployees .employee-list-controls .w3-toolbar-filter-row {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    gap: 8px !important;
+  }
+  #sectionAllEmployees .employee-list-controls #empDepartmentFilter,
+  #sectionAllEmployees .employee-list-controls #employeeStatusFilter {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    height: 44px !important;
+    flex: none !important;
+    box-sizing: border-box !important;
+  }
+  #sectionAllEmployees .employee-status-filter {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    height: 44px;
+    padding: 0 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 999px;
+    background: #fff;
+    color: #1e293b;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    box-sizing: border-box;
+  }
+  @media (max-width: 600px) {
+    #sectionAllEmployees .employee-list-controls .w3-toolbar-filter-row {
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      width: 100% !important;
+    }
   }
   @media (max-width: 600px) {
     #sectionAdminAccounts .admin-accounts-filter-row {
@@ -1366,12 +1445,12 @@
             <select id="empDepartmentFilter" style="padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 999px; font-size: 13px; font-weight: 600; color: #1e293b; background: #ffffff; outline: none; cursor: pointer; box-shadow: 0 1px 2px rgba(0,0,0,0.03);">
               <option value="all">All Departments</option>
             </select>
-            <div class="w3-filter-pills" id="filterPills">
-              <div class="w3-pill active" data-filter="all">All</div>
-              <div class="w3-pill" data-filter="active">Active</div>
-              <div class="w3-pill" data-filter="inactive">Inactive</div>
-              <div class="w3-pill" data-filter="probation">Probation</div>
-            </div>
+            <select id="employeeStatusFilter" class="employee-status-filter" aria-label="Filter employees by status">
+              <option value="all">All</option>
+              <option value="active">Active</option>
+              <option value="inactive">Inactive</option>
+              <option value="probation">Probation</option>
+            </select>
           </div>
         </div>
       </div>
@@ -1547,7 +1626,7 @@
 
       <!-- Toolbar -->
       <div class="w3-toolbar admin-accounts-toolbar" style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; margin-bottom:14px;">
-        <div class="admin-accounts-filter-row" style="display:flex; align-items:center; gap:12px; flex-wrap:wrap; flex:1; min-width:280px;">
+        <div class="admin-accounts-filter-row" style="display:flex; align-items:center; gap:12px; flex-wrap:wrap; flex:1; min-width:0;">
           <div class="w3-search-box">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
             <input type="search" id="adminSearchInput" name="account-search" placeholder="Search accounts by name or email..." autocomplete="new-password" autocapitalize="off" spellcheck="false" readonly onfocus="this.removeAttribute('readonly')" oninput="renderAdminTable()">
