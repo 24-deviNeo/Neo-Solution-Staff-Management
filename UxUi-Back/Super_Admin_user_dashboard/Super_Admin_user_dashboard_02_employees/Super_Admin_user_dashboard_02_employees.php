@@ -1333,10 +1333,26 @@
     }
   }
   #sectionAllEmployees .w3-filter-pills { display: none !important; }
+  #sectionAllEmployees .employee-list-controls .w3-toolbar-filter-row {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    gap: 8px !important;
+  }
+  #sectionAllEmployees .employee-list-controls #empDepartmentFilter,
+  #sectionAllEmployees .employee-list-controls #employeeStatusFilter {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    height: 44px !important;
+    flex: none !important;
+    box-sizing: border-box !important;
+  }
   #sectionAllEmployees .employee-status-filter {
     display: block !important;
-    width: 190px;
-    min-width: 160px;
+    width: 100% !important;
+    min-width: 0 !important;
     height: 44px;
     padding: 0 14px;
     border: 1px solid #cbd5e1;
@@ -1349,7 +1365,10 @@
     box-sizing: border-box;
   }
   @media (max-width: 600px) {
-    #sectionAllEmployees .employee-status-filter { width: 100%; }
+    #sectionAllEmployees .employee-list-controls .w3-toolbar-filter-row {
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      width: 100% !important;
+    }
   }
   @media (max-width: 600px) {
     #sectionAdminAccounts .admin-accounts-filter-row {
