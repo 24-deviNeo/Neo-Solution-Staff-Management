@@ -417,9 +417,9 @@
     // ---- State for Projects & Employees ----
     let allProjects = [];
     let allEmployees = [];
+    const selectedProjectAssignmentIds = new Set();
     let projectTaskEmployees = [];
     const selectedTaskAssigneeIds = new Set();
-    const selectedCreateProjectEmployeeIds = new Set();
     const selectedEditProjectEmployeeIds = new Set();
 
     function renderProjects() {
@@ -536,6 +536,10 @@
         if(descriptionNode) descriptionNode.textContent=currentProjectDetails.description||'No description provided.';
         if(deadlineNode) deadlineNode.textContent=currentProjectDetails.deadline?String(currentProjectDetails.deadline).slice(0,10):'No deadline set';
         const members=currentProjectDetails.members||[];
+        selectedProjectAssignmentIds.clear();
+        members.forEach(person=>{const id=String(person.account_id||person.user_id||person.id||'');if(id)selectedProjectAssignmentIds.add(id);});
+        renderEmployeeMultiSelect('projectAssignEmployeeOptions',allEmployees,selectedProjectAssignmentIds,'projectAssignEmployeeSelection','','employees[]');
+        document.getElementById('projectAssignEmployeesForm').hidden=true;
         if(employeesNode) employeesNode.innerHTML=members.length?members.map(person=>`<div class="project-details-employee"><span>${escapeActivityText(person.name||'Employee')}</span><small>${escapeActivityText(person.email||'')}</small></div>`).join(''):'<p>No employees assigned yet.</p>';
         const projectTasks=Array.isArray(currentProjectDetails.tasks)?currentProjectDetails.tasks:[];
         if(projectTaskCountNode)projectTaskCountNode.textContent=`(${projectTasks.length})`;
@@ -559,15 +563,32 @@
       projectDetailsPanel.hidden=true; projectListPanel?.classList.remove('task-view-content-hidden'); projectControlsRow?.classList.remove('task-view-content-hidden'); currentProjectDetails=null; setProjectEditMode(false);
     });
     document.getElementById('projectDetailsEditBtn')?.addEventListener('click',()=>setProjectEditMode(true));
+    document.getElementById('projectDetailsAssignEmployeesBtn')?.addEventListener('click',()=>{
+      document.getElementById('projectDetailsDisplay').hidden=true;
+      document.getElementById('projectDetailsEditForm').hidden=true;
+      document.getElementById('projectAssignEmployeesForm').hidden=false;
+      document.getElementById('projectAssignEmployeeSearch')?.focus();
+    });
+    document.getElementById('projectAssignEmployeeSearch')?.addEventListener('input',event=>filterEmployeePicker('projectAssignEmployeeOptions',event.target.value));
+    document.getElementById('cancelProjectAssignEmployeesBtn')?.addEventListener('click',()=>{document.getElementById('projectAssignEmployeesForm').hidden=true;document.getElementById('projectDetailsDisplay').hidden=false;});
+    document.getElementById('projectAssignEmployeesForm')?.addEventListener('submit',event=>{
+      event.preventDefault(); if(!currentProjectDetails)return;
+      const formData=new FormData(event.currentTarget); formData.set('project_id',String(currentProjectDetails.id));
+      const url=(typeof window.pth!=='undefined'?window.pth:'../')+'View-List/Task_management/project_employee_ADD_UPDATE.php';
+      fetch(url,{method:'POST',body:formData,credentials:'same-origin'}).then(r=>r.json()).then(response=>{
+        if(response.status!=='success')throw new Error(response.message||'Unable to save project employees.');
+        window.loadProjectsAndEmployees(()=>{renderProjects();window.openProjectDetails(currentProjectDetails.id);});
+      }).catch(error=>showTaskMessage(error.message||'Unable to save project employees.'));
+    });
     document.getElementById('projectDetailsAddTaskBtn')?.addEventListener('click',()=>openCreateModal());
     document.getElementById('projectDetailsTasks')?.addEventListener('click', event => {
       if (!event.target.closest('[data-project-task]')) return;
-      window.openProjectTasks();
+      window.openProjectTasks(currentProjectDetails?.id);
     });
     document.getElementById('projectDetailsTasks')?.addEventListener('keydown', event => {
       if ((event.key !== 'Enter' && event.key !== ' ') || !event.target.closest('[data-project-task]')) return;
       event.preventDefault();
-      window.openProjectTasks();
+      window.openProjectTasks(currentProjectDetails?.id);
     });
     document.getElementById('cancelProjectDetailsEditBtn')?.addEventListener('click',()=>setProjectEditMode(false));
     document.getElementById('projectDetailsEditForm')?.addEventListener('submit',event=>{
@@ -579,10 +600,10 @@
         window.loadProjectsAndEmployees(()=>{renderProjects();window.openProjectDetails(currentProjectDetails.id);});
       }).catch(error=>showTaskMessage(error.message||'Unable to update project.'));
     });
-    window.openProjectTasks = function() {
-      activeProjectId = '';
+    window.openProjectTasks = function(projectId = '') {
+      activeProjectId = String(projectId || '');
       showTaskManagementView('assigned');
-      if (taskProjectFilter) { taskProjectFilter.value = 'all'; renderTaskTable(); }
+      if (taskProjectFilter) { taskProjectFilter.value = activeProjectId && Array.from(taskProjectFilter.options).some(option => option.value === activeProjectId) ? activeProjectId : 'all'; renderTaskTable(); }
       else renderTaskTable();
     };
 
@@ -673,7 +694,6 @@
         populateTaskProjectFilter();
         populateProjectEmployeeFilter();
         populateCreateTaskEmployees();
-        renderEmployeeMultiSelect('createProjectEmployees',allEmployees,selectedCreateProjectEmployeeIds,'createProjectEmployeeSelection','createProjectEmployeeDropdownButton','employees[]');
         renderProjects();
 
         if (typeof callback === 'function') callback();
@@ -756,7 +776,6 @@
     }
 
     document.getElementById('createTaskEmployeeSearch')?.addEventListener('input', filterCreateTaskEmployees);
-    document.getElementById('createProjectEmployeeSearch')?.addEventListener('input',event=>filterEmployeePicker('createProjectEmployees',event.target.value));
     document.getElementById('projectDetailsEmployeeSearch')?.addEventListener('input',event=>filterEmployeePicker('projectDetailsEmployeeOptions',event.target.value));
     document.getElementById('createTaskForm')?.addEventListener('reset', () => {
       selectedTaskAssigneeIds.clear();
@@ -940,10 +959,6 @@
     function closeCreateProjectModal() {
       createProjectModal?.classList.remove('active');
       createProjectForm?.reset();
-      selectedCreateProjectEmployeeIds.clear();
-      renderEmployeeMultiSelect('createProjectEmployees',allEmployees,selectedCreateProjectEmployeeIds,'createProjectEmployeeSelection','createProjectEmployeeDropdownButton','employees[]');
-      selectedCreateProjectEmployeeIds.clear();
-      renderEmployeeMultiSelect('createProjectEmployees',allEmployees,selectedCreateProjectEmployeeIds,'createProjectEmployeeSelection','createProjectEmployeeDropdownButton','employees[]');
       document.getElementById('projectFormId').value='';
       const modalTitle=createProjectModal?.querySelector('.w3-modal-header h3');
       const submitButton=createProjectForm?.querySelector('[type="submit"]');
@@ -959,7 +974,6 @@
 
     createProjectForm?.addEventListener('submit', event => {
       event.preventDefault();
-      if(selectedCreateProjectEmployeeIds.size===0){showTaskMessage('Assign at least one employee to the project before saving.');return;}
       const editing=Boolean(document.getElementById('projectFormId')?.value);
       const createProjectUrl = (typeof window.pth !== 'undefined' ? window.pth : '../') + (editing ? 'View-List/Task_management/project_ADD_UPDATE.php' : 'UxUi-Back/Tasks/create_project/create_project.php');
       fetch(createProjectUrl, { method: 'POST', body: new FormData(createProjectForm) })
@@ -972,11 +986,8 @@
           closeCreateProjectModal();
           if(editing){window.loadProjectsAndEmployees(()=>{renderProjects();window.openProjectDetails(response.data.id);});return;}
           window.loadProjectsAndEmployees(() => {
-            activeProjectId = String(response.data.id);
-            if (taskProjectFilter) taskProjectFilter.value = activeProjectId;
-            showTaskManagementView('assigned');
-            renderTaskTable();
-            openCreateModal();
+            renderProjects();
+            window.openProjectDetails(response.data.id);
           });
         })
         .catch(error => {
@@ -988,8 +999,6 @@
     document.getElementById('openCreateProjectPageBtn')?.addEventListener('click', () => {
       window.loadProjectsAndEmployees(() => {
         createProjectForm?.reset();
-        selectedCreateProjectEmployeeIds.clear();
-        renderEmployeeMultiSelect('createProjectEmployees',allEmployees,selectedCreateProjectEmployeeIds,'createProjectEmployeeSelection','createProjectEmployeeDropdownButton','employees[]');
         document.getElementById('projectFormId').value='';
         const modalTitle=createProjectModal?.querySelector('.w3-modal-header h3');
         const submitButton=createProjectForm?.querySelector('[type="submit"]');

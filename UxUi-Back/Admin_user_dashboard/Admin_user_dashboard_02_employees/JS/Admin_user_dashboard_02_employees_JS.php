@@ -27,6 +27,7 @@
     const empCount = document.getElementById('empCount');
     const searchInput = document.getElementById('searchInput');
     const filterPills = document.querySelectorAll('#filterPills .w3-pill, #filterPills .pill');
+    const employeeStatusFilter = document.getElementById('employeeStatusFilter');
     let activeFilter = 'all';
 
     const iconEye = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8Z"/><circle cx="12" cy="12" r="3"/></svg>`;
@@ -1397,6 +1398,12 @@
     // ---- Search and Filter Listeners ----
     if (searchInput) searchInput.addEventListener('input', renderTable);
 
+    if (employeeStatusFilter) {
+      employeeStatusFilter.addEventListener('change', () => {
+        activeFilter = employeeStatusFilter.value || 'all';
+        renderTable();
+      });
+    }
     if (filterPills.length > 0) {
       // Pill click: update active filter and sync dropdown
       filterPills.forEach(pill => {

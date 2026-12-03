@@ -101,12 +101,28 @@ if ($profileName === '') {
     $profileName = 'Employee';
 }
 
+// Resolve both login and profile IDs for this employee. Older rows may have
+// been saved using either identifier, so all reads and writes must match both.
+$identityUserIds = [$userId];
+$identityProfileIds = [$profileId];
+$identityRes = $db->get_result("SELECT user_id, id FROM `employee_profiles` WHERE user_id = {$userId} OR id = {$profileId}");
+if ($identityRes) {
+    while ($identity = $identityRes->fetch_assoc()) {
+        $identityUserIds[] = (int)($identity['user_id'] ?? 0);
+        $identityProfileIds[] = (int)($identity['id'] ?? 0);
+    }
+}
+$identityUserIds = array_values(array_unique(array_filter($identityUserIds, static fn($id) => $id > 0)));
+$identityProfileIds = array_values(array_unique(array_filter($identityProfileIds, static fn($id) => $id > 0)));
+$userIdList = implode(',', $identityUserIds);
+$profileIdList = implode(',', $identityProfileIds);
+
 $today = date('Y-m-d');
 
 // GET: Retrieve today's work plan
 if ($_SERVER['REQUEST_METHOD'] === 'GET') {
     $result = $db->get_result("SELECT id, user_id, employee_profile_id, employee_name, department, job_title, plan_text, status, started_at, shift_ended_at, submitted_at, updated_at, evening_update, task_status, task_id
-        FROM `daily_employee_work_plans` WHERE (user_id = {$userId} OR employee_profile_id = {$profileId}) AND plan_date = '{$today}' LIMIT 1");
+        FROM `daily_employee_work_plans` WHERE (user_id IN ({$userIdList}) OR employee_profile_id IN ({$profileIdList})) AND plan_date = '{$today}' ORDER BY id ASC LIMIT 1");
     $plan = $result ? $result->fetch_assoc() : null;
     echo json_encode(['status' => 'success', 'data' => $plan ?: null, 'date' => $today]);
     exit;
@@ -125,6 +141,17 @@ $deptSql = addslashes($profileDept ?: 'Engineering');
 $roleSql = addslashes($profileRole);
 $profileSql = $profileId > 0 ? (string)$profileId : 'NULL';
 
+// Both IDs can identify the same employee. Reuse an existing row before
+// inserting so legacy rows keyed by either ID cannot create a second plan.
+function findTodaysWorkPlan($db, int $userId, int $profileId, string $today): ?array
+{
+    $result = $db->get_result("SELECT id, plan_text, task_id, status FROM `daily_employee_work_plans`
+        WHERE (user_id IN ({$userIdList}) OR employee_profile_id IN ({$profileIdList}))
+          AND plan_date = '{$today}'
+        ORDER BY id ASC LIMIT 1");
+    return $result ? ($result->fetch_assoc() ?: null) : null;
+}
+
 // Action 1: Evening Shift End Wrap-Up (Simple, clean, sync to tasks)
 if ($action === 'shift_end_update' || isset($_POST['evening_update'])) {
     $eveningUpdate = trim((string)($_POST['evening_update'] ?? ''));
@@ -141,8 +168,7 @@ if ($action === 'shift_end_update' || isset($_POST['evening_update'])) {
     $progress = ($taskStatus === 'Completed') ? 100 : 0;
 
     // Check existing work plan
-    $checkRes = $db->get_result("SELECT id, plan_text, task_id, status FROM `daily_employee_work_plans` WHERE (user_id = {$userId} OR employee_profile_id = {$profileId}) AND plan_date = '{$today}' LIMIT 1");
-    $planRow = $checkRes ? $checkRes->fetch_assoc() : null;
+    $planRow = findTodaysWorkPlan($db, $userId, $profileId, $today);
     $planStatus = strtolower(trim((string)($planRow['status'] ?? '')));
     if (!$planRow || trim((string)($planRow['plan_text'] ?? '')) === '' || !in_array($planStatus, ['active', 'completed'], true)) {
         http_response_code(422);
@@ -322,6 +348,21 @@ $status = $startWork ? 'active' : 'draft';
 $statusSql = addslashes($status);
 $startedSql = $startWork ? "'{$now}'" : 'NULL';
 
+$existingPlan = findTodaysWorkPlan($db, $userId, $profileId, $today);
+if ($existingPlan) {
+    $existingPlanId = (int)$existingPlan['id'];
+    $db->get_result("UPDATE `daily_employee_work_plans` SET
+        `plan_text` = '{$planTextSql}',
+        `planned_tasks_json` = '{$plannedTasksJsonSql}',
+        `employee_name` = '{$nameSql}',
+        `department` = '{$deptSql}',
+        `job_title` = '{$roleSql}',
+        `status` = IF(`started_at` IS NULL, '{$statusSql}', `status`),
+        `started_at` = COALESCE(`started_at`, {$startedSql}),
+        `updated_at` = '{$now}'
+        WHERE `id` = {$existingPlanId}");
+} else {
+
 $query = "INSERT INTO `daily_employee_work_plans`
     (`user_id`, `employee_profile_id`, `employee_name`, `department`, `job_title`, `plan_date`, `plan_text`, `planned_tasks_json`, `status`, `started_at`, `submitted_at`, `updated_at`)
     VALUES ({$userId}, {$profileSql}, '{$nameSql}', '{$deptSql}', '{$roleSql}', '{$today}', '{$planTextSql}', '{$plannedTasksJsonSql}', '{$statusSql}', {$startedSql}, '{$now}', '{$now}')
@@ -340,13 +381,14 @@ if (!$db->get_result($query)) {
     echo json_encode(['status' => 'error', 'message' => 'Unable to save the daily work plan.']);
     exit;
 }
+}
 
 if ($startWork && function_exists('update_daily_employee_presence')) {
     update_daily_employee_presence();
 }
 
 $result = $db->get_result("SELECT id, user_id, employee_profile_id, employee_name, department, job_title, plan_text, planned_tasks_json, status, started_at, shift_ended_at, submitted_at, updated_at, evening_update, task_status, task_id
-    FROM `daily_employee_work_plans` WHERE (user_id = {$userId} OR employee_profile_id = {$profileId}) AND plan_date = '{$today}' LIMIT 1");
+    FROM `daily_employee_work_plans` WHERE (user_id IN ({$userIdList}) OR employee_profile_id IN ({$profileIdList})) AND plan_date = '{$today}' ORDER BY id ASC LIMIT 1");
 $plan = $result ? $result->fetch_assoc() : null;
 if ($plan) {
     $plan['planned_tasks'] = $tasksList;

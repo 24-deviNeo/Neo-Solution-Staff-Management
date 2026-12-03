@@ -1292,8 +1292,8 @@
     }
     #sectionAllEmployees .employee-list-controls {
       display: grid !important;
-      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) !important;
-      align-items: center !important;
+      grid-template-columns: minmax(0, 1fr) !important;
+      align-items: stretch !important;
       gap: 8px !important;
       width: 100% !important;
       min-width: 0 !important;
@@ -1308,14 +1308,48 @@
     }
     #sectionAllEmployees .employee-list-controls .w3-search-box { grid-column: 1 !important; padding: 0 10px !important; }
     #sectionAllEmployees .employee-list-controls .w3-search-box input { width: 100% !important; min-width: 0 !important; font-size: 12px !important; }
-    #sectionAllEmployees .employee-list-controls .w3-toolbar-filter-row { display: contents !important; }
-    #sectionAllEmployees .employee-list-controls #empDepartmentFilter {
-      grid-column: 2 !important;
-      flex: none !important;
-      padding: 0 8px !important;
-      font-size: 11px !important;
+    #sectionAllEmployees .employee-list-controls .w3-toolbar-filter-row {
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: stretch !important;
+      grid-column: 1 !important;
+      width: 100% !important;
+      min-width: 0 !important;
+      gap: 8px !important;
     }
-    #sectionAllEmployees .employee-list-controls #filterPills { grid-column: 1 / -1 !important; }
+    #sectionAllEmployees .employee-list-controls #empDepartmentFilter {
+      grid-column: 1 !important;
+      flex: 0 0 44px !important;
+      padding: 0 14px !important;
+      font-size: 13px !important;
+      text-overflow: ellipsis !important;
+    }
+    #sectionAllEmployees .employee-list-controls #filterPills {
+      grid-column: 1 !important;
+      width: 100% !important;
+      min-width: 0 !important;
+      flex-wrap: wrap !important;
+      row-gap: 8px !important;
+    }
+  }
+  #sectionAllEmployees .w3-filter-pills { display: none !important; }
+  #sectionAllEmployees .employee-status-filter {
+    display: block !important;
+    width: 190px;
+    min-width: 160px;
+    height: 44px;
+    padding: 0 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 999px;
+    background: #fff;
+    color: #1e293b;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    box-sizing: border-box;
+  }
+  @media (max-width: 600px) {
+    #sectionAllEmployees .employee-status-filter { width: 100%; }
   }
   @media (max-width: 600px) {
     #sectionAdminAccounts .admin-accounts-filter-row {
@@ -1392,12 +1426,12 @@
             <select id="empDepartmentFilter" style="padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 999px; font-size: 13px; font-weight: 600; color: #1e293b; background: #ffffff; outline: none; cursor: pointer; box-shadow: 0 1px 2px rgba(0,0,0,0.03);">
               <option value="all">All Departments</option>
             </select>
-            <div class="w3-filter-pills" id="filterPills">
-              <div class="w3-pill active" data-filter="all">All</div>
-              <div class="w3-pill" data-filter="active">Active</div>
-              <div class="w3-pill" data-filter="inactive">Inactive</div>
-              <div class="w3-pill" data-filter="probation">Probation</div>
-            </div>
+            <select id="employeeStatusFilter" class="employee-status-filter" aria-label="Filter employees by status">
+              <option value="all">All</option>
+              <option value="active">Active</option>
+              <option value="inactive">Inactive</option>
+              <option value="probation">Probation</option>
+            </select>
           </div>
         </div>
       </div>
